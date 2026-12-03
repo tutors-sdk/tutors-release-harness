@@ -1,6 +1,6 @@
 # The integration contract
 
-Contract version: `1.64.0`
+Contract version: `1.65.0`
 
 This is what `tutors-sdk/tutors-mono-repo` (or anything else) may build
 against. Everything here is derived from the code, and
@@ -2223,6 +2223,15 @@ tag found. A reader that names a commit none of these match is drift too, and th
 runs it in a `production` job before the A/A, and Main to RC through `harness preview resolve`.
 
 ## Changes
+
+### 1.65.0 (minor; item and lab step cards in the catalogue harvest)
+
+The release note is [releases/1.65.0.md](releases/1.65.0.md). A minor: each topic card of `tutors-card-catalogue/1`
+gains `items`, the things the topic holds with a page of their own on tutors.dev (talks, labs, notes, tutorials,
+notebooks, quizzes, whiteboards, panel talks and videos), each with its type, folder, title, summary, picture or icon,
+link and, for a lab, its `steps`. The schema name is unchanged: a reader of 1.64.0's file ignores the new field.
+`catalogue-cards.json` is now written on one line. `report.json`, a release candidate's Gate and every existing exit
+code are unchanged.
 
 ### 1.64.0 (minor; the catalogue's courses as cards for Tutors Studio)
 

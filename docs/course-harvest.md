@@ -1,8 +1,16 @@
 # Course harvest: the catalogue as cards (since 1.64.0)
 
 `harness course harvest` turns the courses on [catalogue.tutors.dev](https://catalogue.tutors.dev) into **cards** that
-Tutors Studio offers lecturers in its card registry, so a lecturer can put a link to a good course or topic into their
-own course.
+Tutors Studio offers lecturers in its card registry, so a lecturer can put a link to a good course, topic, talk, lab or
+lab step into their own course.
+
+## Granularity (since 1.65.0)
+
+A card comes at four sizes, each with its own tutors.dev page: a **course**, a **topic**, an **item** in a topic with a
+page of its own (talk, lab, note, tutorial, notebook, quiz, whiteboard, panel talk, video) and a **lab step**. Items are
+found under a topic's units and sides too; hidden ones, archives and web links that leave the course are left out.
+Studio lets a lecturer choose the size they search at. The file is written on one line, since indenting the items and
+steps would double it.
 
 ## What it reads
 
@@ -24,7 +32,7 @@ courses whose tutors.json can't be read or asks students to sign in.
   "schema": "tutors-card-catalogue/1",
   "source": "https://catalogue.tutors.dev",
   "harvestedAt": "2026-12-03T06:23:00.000Z",
-  "harness": { "version": "1.64.0" },
+  "harness": { "version": "1.65.0" },
   "courses": [
     {
       "id": "web-dev-2",
@@ -38,7 +46,19 @@ courses whose tutors.json can't be read or asks students to sign in.
       "lastVisit": "2026-12-01T10:00:00Z",
       "licence": null,                                  // an SPDX identifier from the course's properties, or null
       "reuse": "link",                                  // "link" with no licence, "licensed" with one
-      "topics": [ { "id": "topic-01", "path": "unit-1/topic-01", "title": "…", "summary": "…", "img": "…", "icon": null, "link": "https://tutors.dev/topic/web-dev-2/unit-1/topic-01" } ]
+      "topics": [
+        {
+          "id": "topic-01", "path": "unit-1/topic-01", "title": "…", "summary": "…", "img": "…", "icon": null,
+          "link": "https://tutors.dev/topic/web-dev-2/unit-1/topic-01",
+          "items": [                                    // since 1.65.0: what the topic holds with a page of its own
+            {
+              "id": "book-lab", "type": "lab", "path": "unit-1/topic-01/book-lab", "title": "…", "summary": "…",
+              "img": null, "icon": null, "link": "https://tutors.dev/lab/web-dev-2/unit-1/topic-01/book-lab",
+              "steps": [ { "id": "01", "title": "…", "link": "https://tutors.dev/lab/web-dev-2/unit-1/topic-01/book-lab/01" } ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "passed": [ { "id": "…", "reason": "private" } ]
