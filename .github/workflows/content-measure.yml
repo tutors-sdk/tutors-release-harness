@@ -1,0 +1,42 @@
+# Temporary (thread "Harvest catalogue courses into Studio cards"): how big is the content of every course the
+# catalogue lists? Captures each course (depth 0) and reports bytes by course and by file type. Not for merging.
+name: Content measure
+on:
+  pull_request:
+    paths: [".github/workflows/content-measure.yml"]
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Capture every course
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/tutors-sdk/tutors-release-harness/cards/catalogue-cards.json -o cards.json
+          jq -r '.courses[].id' cards.json > ids.txt
+          wc -l ids.txt
+          mkdir -p cap
+          xargs -P 6 -I{} sh -c 'timeout 600 pnpm -s harness course capture --course {} --out cap/{} --depth 0 --concurrency 6 --force --json > /dev/null 2>&1 || echo "failed {}"' < ids.txt
+      - name: Sizes
+        if: always()
+        run: |
+          echo "total: $(du -sb cap | cut -f1) bytes"
+          echo "files: $(find cap -type f | wc -l)"
+          echo "--- by extension (MB)"
+          find cap -type f -printf '%s %f\n' | awk '{n=split($2,a,"."); e=(n>1?tolower(a[n]):"none"); s[e]+=$1; c[e]++} END {for (e in s) printf "%10.1f MB %7d %s\n", s[e]/1048576, c[e], e}' | sort -rn | head -30
+          echo "--- largest courses (MB)"
+          du -sm cap/* | sort -rn | head -25
+          echo "--- largest files"
+          find cap -type f -printf '%s %p\n' | sort -rn | head -15
+          echo "--- distinct content (sha256 dedup)"
+          find cap -type f ! -name 'course-capture.json' ! -name 'courses.json' -exec sha256sum {} + | sort | awk '{ if ($1!=p) { print $2 } p=$1 }' | xargs -d '\n' du -cb | tail -1
