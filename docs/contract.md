@@ -1,6 +1,6 @@
 # The integration contract
 
-Contract version: `1.65.0`
+Contract version: `1.66.0`
 
 This is what `tutors-sdk/tutors-mono-repo` (or anything else) may build
 against. Everything here is derived from the code, and
@@ -2223,6 +2223,14 @@ tag found. A reader that names a commit none of these match is drift too, and th
 runs it in a `production` job before the A/A, and Main to RC through `harness preview resolve`.
 
 ## Changes
+
+### 1.66.0 (minor; card content for Tutors Studio, and a capture back to source)
+
+The release note is [releases/1.66.0.md](releases/1.66.0.md). A minor: `harness course harvest --content <folder>`
+writes each course's content as `<id>.json` (`tutors-card-content/1`), which `catalogue-harvest.yml` publishes under
+`content/` on the `cards` branch, and a new subcommand, `harness course source` (not stable), turns a captured course
+back into the folder a lecturer writes. `report.json`, a release candidate's Gate and every existing exit code are
+unchanged.
 
 ### 1.65.0 (minor; item and lab step cards in the catalogue harvest)
 

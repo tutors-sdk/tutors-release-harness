@@ -1,5 +1,7 @@
 import { parseCourseRef, type CourseRef } from "./ref.ts";
 import type { FetchLike } from "./capture.ts";
+import { courseAssets } from "./assets.ts";
+import { sourceFiles } from "./source.ts";
 
 /**
  * `harness course harvest` (since 1.64.0, docs/course-harvest.md): the courses on catalogue.tutors.dev as reusable
@@ -98,6 +100,29 @@ export interface CardCatalogue {
   passed: { id: string; reason: string }[];
 }
 
+export const CONTENT_SCHEMA = "tutors-card-content/1";
+
+/**
+ * A course's content for Tutors Studio (since 1.66.0): its writing as the source files a lecturer writes
+ * (src/course/source.ts), and the path of every file it serves from its own host (pictures, PDFs, archives), which
+ * Studio downloads from `origin` when a card is added. One file per course, `content/<id>.json` on the cards branch.
+ */
+export interface CourseContent {
+  schema: typeof CONTENT_SCHEMA;
+  id: string;
+  origin: string;
+  files: Record<string, string>;
+  assets: string[];
+}
+
+/** A course's content from its tutors.json. Pure. */
+export function contentOf(tree: Lo, ref: CourseRef): CourseContent {
+  const files: Record<string, string> = {};
+  for (const file of sourceFiles(tree)) files[file.path] = file.content;
+  const assets = [...new Set(courseAssets(tree).assets.map((a) => a.path))].filter((path) => !(path in files)).sort();
+  return { schema: CONTENT_SCHEMA, id: ref.id, origin: ref.origin, files, assets };
+}
+
 /** Reads the catalogue's rows: in Chromium in a run, from a file or a fake in the tests. */
 export type CatalogueReader = () => Promise<CatalogueRow[]>;
 
@@ -112,6 +137,8 @@ export interface HarvestOptions {
   now?: () => Date;
   log?: (line: string) => void;
   timeoutMs?: number;
+  /** Since 1.66.0: each course's content (contentOf) is handed here as it is read, to be written. */
+  content?: (content: CourseContent) => void;
 }
 
 const USER_AGENT = "tutors-release-harness course harvest (+https://github.com/tutors-sdk/tutors-release-harness)";
@@ -314,7 +341,10 @@ export async function harvestCatalogue(o: HarvestOptions): Promise<CardCatalogue
       const i = next++;
       const { row, ref } = take[i]!;
       const { tree, reason } = await readTree(ref, o);
-      if (tree) cards[i] = courseCard(row, tree, ref);
+      if (tree) {
+        cards[i] = courseCard(row, tree, ref);
+        o.content?.(contentOf(tree, ref));
+      }
       else passed.push({ id: ref.id, reason: reason ?? "unreadable" });
       const items = tree ? cards[i]!.topics.reduce((n, t) => n + t.items.length, 0) : 0;
       log(`${tree ? "card  " : "passed"} ${ref.id}${tree ? ` (${cards[i]!.topics.length} topics, ${items} items)` : `: ${reason}`}`);

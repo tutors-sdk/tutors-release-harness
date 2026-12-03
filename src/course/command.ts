@@ -1,13 +1,14 @@
 import { spawn } from "node:child_process";
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { CaptureError, captureCourse, dirFor, INDEX, MANIFEST, type CaptureIndex, type FetchLike } from "./capture.ts";
 import { CHECK_FILE, checkCourse, SERVER, type BrowserDriver, type CourseCheck } from "./check.ts";
 import { compareCourse, type CourseComparison } from "./compare.ts";
 import { CorpusError, loadCorpus, type CourseCorpus } from "./corpus.ts";
-import { browserCatalogue, CARDS_FILE, CATALOGUE, harvestCatalogue, MIN_VISITS, rowsFrom, type CatalogueReader } from "./harvest.ts";
+import { browserCatalogue, CARDS_FILE, CATALOGUE, harvestCatalogue, MIN_VISITS, rowsFrom, type CatalogueReader, type CourseContent } from "./harvest.ts";
 import { parseCourseRef, CourseRefError } from "./ref.ts";
 import { verifyCapture, VerifyInputError } from "./verify.ts";
+import { sourceFiles } from "./source.ts";
 
 /**
  * `harness course capture|verify|serve|check`: a live Tutors course onto disk, verified, served, and shown to load in a
@@ -59,8 +60,10 @@ export async function courseCommand(sub: string | undefined, v: Values, deps: Co
         return compare(v, log);
       case "harvest":
         return await harvest(v, deps, log);
+      case "source":
+        return source(v, log);
       default:
-        throw new CourseUsageError(`course takes capture, verify, serve, check, compare or harvest${sub ? `, not "${sub}"` : ""}: see harness help course`);
+        throw new CourseUsageError(`course takes capture, verify, serve, check, compare, harvest or source${sub ? `, not "${sub}"` : ""}: see harness help course`);
     }
   } catch (e) {
     if (e instanceof CourseRefError || e instanceof CaptureError || e instanceof VerifyInputError || e instanceof CorpusError) throw new CourseUsageError(e.message);
@@ -341,6 +344,9 @@ async function harvest(v: Values, deps: CourseDeps, log: (l: string) => void): P
   } else read = deps.catalogue ?? browserCatalogue(str(v, "catalogue") ?? CATALOGUE);
   const home = deps.home ?? join(process.cwd(), ".harness");
   const out = resolve(str(v, "out") ?? join(home, "cards", CARDS_FILE));
+  // Since 1.66.0: --content <folder> writes each course's content beside the cards, one file per course.
+  const content = str(v, "content") ? resolve(str(v, "content")!) : null;
+  if (content) mkdirSync(content, { recursive: true });
   const cards = await harvestCatalogue({
     read,
     harnessVersion: deps.harnessVersion,
@@ -349,7 +355,8 @@ async function harvest(v: Values, deps: CourseDeps, log: (l: string) => void): P
     concurrency: whole(v, "concurrency", 8, 1),
     ...(deps.fetch ? { fetch: deps.fetch } : {}),
     ...(deps.now ? { now: deps.now } : {}),
-    log: v.json ? () => {} : log
+    log: v.json ? () => {} : log,
+    ...(content ? { content: (c: CourseContent) => writeFileSync(join(content, `${c.id}.json`), JSON.stringify(c) + "\n") } : {})
   });
   mkdirSync(dirname(out), { recursive: true });
   // One line since 1.65.0: with every topic's items and every lab's steps, indenting would double the file.
@@ -365,3 +372,31 @@ async function harvest(v: Values, deps: CourseDeps, log: (l: string) => void): P
   }
   return cards.courses.length > 0 ? 0 : 1;
 }
+
+/**
+ * Since 1.66.0: `harness course source --dir <captured course> [--out <folder>]`: a captured course as the folder a
+ * lecturer writes (src/course/source.ts): its captured files copied to --out (default: in place), tutors.json and
+ * course-capture.json left behind, and its writing put back as markdown, weburl and videoid files.
+ */
+function source(v: Values, log: (l: string) => void): number {
+  const dir = str(v, "dir");
+  if (!dir) throw new CourseUsageError("course source needs --dir <a captured course folder, the one holding tutors.json>");
+  const from = resolve(dir);
+  if (!existsSync(join(from, "tutors.json"))) throw new CourseUsageError(`${from} holds no tutors.json: give the captured course's own folder`);
+  const tree = JSON.parse(readFileSync(join(from, "tutors.json"), "utf8")) as Record<string, unknown>;
+  if (tree.type !== "course") throw new CourseUsageError(`${from}/tutors.json is not a course`);
+  const out = resolve(str(v, "out") ?? from);
+  if (out !== from) {
+    mkdirSync(out, { recursive: true });
+    cpSync(from, out, { recursive: true, filter: (f) => !/[\\/](tutors\.json|course-capture\.json|courses\.json)$/.test(f) });
+  } else for (const leftover of ["tutors.json", "course-capture.json"]) rmSync(join(out, leftover), { force: true });
+  const files = sourceFiles(tree);
+  for (const file of files) {
+    const at = join(out, ...file.path.split("/"));
+    mkdirSync(dirname(at), { recursive: true });
+    writeFileSync(at, file.content);
+  }
+  log(`${files.length} source files written into ${out}`);
+  return 0;
+}
+
