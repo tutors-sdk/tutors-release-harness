@@ -1,10 +1,11 @@
 import { spawn } from "node:child_process";
-import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
 import { CaptureError, captureCourse, dirFor, INDEX, MANIFEST, type CaptureIndex, type FetchLike } from "./capture.ts";
 import { CHECK_FILE, checkCourse, SERVER, type BrowserDriver, type CourseCheck } from "./check.ts";
 import { compareCourse, type CourseComparison } from "./compare.ts";
 import { CorpusError, loadCorpus, type CourseCorpus } from "./corpus.ts";
+import { browserCatalogue, CARDS_FILE, CATALOGUE, harvestCatalogue, MIN_VISITS, rowsFrom, type CatalogueReader } from "./harvest.ts";
 import { parseCourseRef, CourseRefError } from "./ref.ts";
 import { verifyCapture, VerifyInputError } from "./verify.ts";
 
@@ -37,6 +38,8 @@ export interface CourseDeps {
   harnessVersion: string;
   backoffMs?: number;
   driver?: () => Promise<BrowserDriver>;
+  /** Since 1.64.0: the catalogue's rows for harvest, in place of Chromium. */
+  catalogue?: CatalogueReader;
 }
 
 
@@ -54,8 +57,10 @@ export async function courseCommand(sub: string | undefined, v: Values, deps: Co
         return await check(v, deps, log);
       case "compare":
         return compare(v, log);
+      case "harvest":
+        return await harvest(v, deps, log);
       default:
-        throw new CourseUsageError(`course takes capture, verify, serve, check or compare${sub ? `, not "${sub}"` : ""}: see harness help course`);
+        throw new CourseUsageError(`course takes capture, verify, serve, check, compare or harvest${sub ? `, not "${sub}"` : ""}: see harness help course`);
     }
   } catch (e) {
     if (e instanceof CourseRefError || e instanceof CaptureError || e instanceof VerifyInputError || e instanceof CorpusError) throw new CourseUsageError(e.message);
@@ -307,4 +312,53 @@ function compare(v: Values, log: (l: string) => void): number {
     log(`${worse ? "WORSE" : "ok"}  ${worse} thing(s) worse on b than on a`);
   }
   return worse ? 1 : 0;
+}
+
+/**
+ * Since 1.64.0: `harness course harvest`: the catalogue's courses as cards (src/course/harvest.ts), into --out
+ * (default HARNESS_HOME/cards/catalogue-cards.json). --from reads the rows from a file instead of the catalogue page.
+ * Exit 0 with at least one card, 1 when the catalogue gave none.
+ */
+async function harvest(v: Values, deps: CourseDeps, log: (l: string) => void): Promise<number> {
+  const from = str(v, "from");
+  let read: CatalogueReader;
+  if (from) {
+    const file = resolve(from);
+    if (!existsSync(file)) throw new CourseUsageError(`--from ${from}: no such file`);
+    let json: unknown;
+    try {
+      json = JSON.parse(readFileSync(file, "utf8"));
+    } catch {
+      throw new CourseUsageError(`--from ${from}: not JSON`);
+    }
+    let rows: ReturnType<typeof rowsFrom>;
+    try {
+      rows = rowsFrom(json);
+    } catch (e) {
+      throw new CourseUsageError(`--from ${from}: ${(e as Error).message}`);
+    }
+    read = async () => rows;
+  } else read = deps.catalogue ?? browserCatalogue(str(v, "catalogue") ?? CATALOGUE);
+  const home = deps.home ?? join(process.cwd(), ".harness");
+  const out = resolve(str(v, "out") ?? join(home, "cards", CARDS_FILE));
+  const cards = await harvestCatalogue({
+    read,
+    harnessVersion: deps.harnessVersion,
+    minVisits: whole(v, "min-visits", MIN_VISITS, 0),
+    limit: whole(v, "limit", 0, 0),
+    concurrency: whole(v, "concurrency", 8, 1),
+    ...(deps.fetch ? { fetch: deps.fetch } : {}),
+    ...(deps.now ? { now: deps.now } : {}),
+    log: v.json ? () => {} : log
+  });
+  mkdirSync(dirname(out), { recursive: true });
+  writeFileSync(out, JSON.stringify(cards, null, 2) + "\n");
+  const topics = cards.courses.reduce((n, c) => n + c.topics.length, 0);
+  const licensed = cards.courses.filter((c) => c.reuse === "licensed").length;
+  if (v.json) log(JSON.stringify({ out, courses: cards.courses.length, topics, licensed, passed: cards.passed.length }, null, 2));
+  else {
+    log("");
+    log(`${cards.courses.length} course cards and ${topics} topic cards into ${out}; ${licensed} courses name a licence, the rest are link only; ${cards.passed.length} passed over`);
+  }
+  return cards.courses.length > 0 ? 0 : 1;
 }

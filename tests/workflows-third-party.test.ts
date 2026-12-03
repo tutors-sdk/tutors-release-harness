@@ -26,21 +26,23 @@ interface Job {
   steps: Step[];
 }
 const jobs = files.flatMap((f) => Object.entries((parse(readFileSync(resolve(DIR, f), "utf8")) as { jobs: Record<string, Job> }).jobs).map(([id, job]) => ({ at: `${f}:${id}`, job })));
-const contract = (JSON.parse(readFileSync(resolve(ROOT, "docs/contract/workflows.json"), "utf8")) as { thirdPartyCache: { dir: string; env: string; restoreKey: string; usedBy: string[] } }).thirdPartyCache;
+const contract = (JSON.parse(readFileSync(resolve(ROOT, "docs/contract/workflows.json"), "utf8")) as { thirdPartyCache: { dir: string; env: string; restoreKey: string; usedBy: string[]; notFor: Record<string, string> } }).thirdPartyCache;
 
 const installsChromium = (job: Job) => job.steps.some((s) => s.run?.includes("playwright install"));
+/** A job the contract says has nothing to record (since 1.64.0, the catalogue harvest): it must say why. */
+const exempt = (at: string) => typeof contract.notFor[at] === "string" && contract.notFor[at].length > 0;
 const restores = (s: Step) => !!s.uses?.startsWith("actions/cache/restore@") && s.with?.path === contract.dir;
 const saves = (s: Step) => !!s.uses?.startsWith("actions/cache/save@") && s.with?.path === contract.dir;
 
 describe("the recorded third-party responses in CI", () => {
   it("every job that installs Chromium uses them, and the contract lists exactly those jobs", () => {
-    const users = jobs.filter(({ job }) => installsChromium(job)).map(({ at }) => at);
+    const users = jobs.filter(({ at, job }) => installsChromium(job) && !exempt(at)).map(({ at }) => at);
     expect(users.sort()).toEqual([...contract.usedBy].sort());
     for (const { at, job } of jobs.filter(({ job }) => !installsChromium(job))) expect(JSON.stringify(job), at).not.toContain("third-party-cache");
   });
 
   it("each names the directory in the env the harness reads, restores it before any harness command, and saves it last, always, under its content's hash", () => {
-    for (const { at, job } of jobs.filter(({ job }) => installsChromium(job))) {
+    for (const { at, job } of jobs.filter(({ at, job }) => installsChromium(job) && !exempt(at))) {
       expect(job.env?.[contract.env], at).toBe(`\${{ github.workspace }}/${contract.dir}`);
       const restore = job.steps.findIndex(restores);
       const firstHarness = job.steps.findIndex((s) => /pnpm harness /.test(s.run ?? ""));

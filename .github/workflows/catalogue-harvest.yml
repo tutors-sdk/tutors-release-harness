@@ -1,0 +1,124 @@
+# Catalogue harvest (since 1.64.0, docs/course-harvest.md): the courses catalogue.tutors.dev lists, as course and topic
+# cards for Tutors Studio's card registry. `harness course harvest` reads the catalogue page in Chromium and each listed
+# course's tutors.json, and nothing else of the course: a card is a title, a summary, an icon or a picture's address,
+# and a tutors.dev link. Courses that name no licence are link only (Studio copies no content from them).
+#
+# Weekly, on demand, and on pull requests that change the harvest. A scheduled or dispatched run on main replaces
+# catalogue-cards.json on the `cards` data branch of this repository, which Studio reads at
+# https://raw.githubusercontent.com/tutors-sdk/tutors-release-harness/cards/catalogue-cards.json . A pull request only
+# harvests and keeps the artifact. Advisory: nothing here reaches a release verdict.
+name: Catalogue harvest
+
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "At most this many courses, busiest first (0 is all)"
+        required: false
+        default: "0"
+  schedule:
+    - cron: "23 6 * * 1"
+  pull_request:
+    paths:
+      - "src/course/harvest.ts"
+      - "src/course/ref.ts"
+      - ".github/workflows/catalogue-harvest.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: catalogue-harvest-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  harvest:
+    name: Harvest the catalogue into cards
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      LIMIT: ${{ inputs.limit || (github.event_name == 'pull_request' && '25') || '0' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Harvest
+        run: pnpm harness course harvest --out "$RUNNER_TEMP/cards/catalogue-cards.json" --limit "$LIMIT"
+      - name: Summary
+        if: always()
+        run: |
+          f="$RUNNER_TEMP/cards/catalogue-cards.json"
+          {
+            echo "### Catalogue harvest"
+            if [ -f "$f" ]; then
+              echo "$(jq '.courses | length' "$f") course cards, $(jq '[.courses[].topics | length] | add // 0' "$f") topic cards; $(jq '[.courses[] | select(.reuse == "licensed")] | length' "$f") courses name a licence; $(jq '.passed | length' "$f") passed over."
+              echo '```'
+              jq -r '.courses[] | "\(.visits)\t\(.reuse)\t\(.topics | length) topics\t\(.id)\t\(.title)"' "$f" | head -60
+              echo '```'
+            else
+              echo "no catalogue-cards.json"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: catalogue-cards
+          path: ${{ runner.temp }}/cards
+          if-no-files-found: warn
+          retention-days: 30
+
+  publish:
+    name: Publish the cards
+    needs: harvest
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      # Pushes this repository's `cards` branch and nothing else.
+      contents: write
+    concurrency:
+      group: cards-branch
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: catalogue-cards
+          path: cards
+      - name: Push catalogue-cards.json to the cards branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test -s cards/catalogue-cards.json
+          remote="https://github.com/${GITHUB_REPOSITORY}.git"
+          auth="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          if git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${auth}" ls-remote --exit-code --heads "$remote" refs/heads/cards > /dev/null 2>&1; then
+            git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${auth}" clone -q --depth 1 --branch cards "$remote" publish
+          else
+            git init -q -b cards publish
+          fi
+          cp cards/catalogue-cards.json publish/catalogue-cards.json
+          cat > publish/README.md <<'README'
+          # cards
+
+          Written by `.github/workflows/catalogue-harvest.yml` (weekly). Do not edit.
+
+          - `catalogue-cards.json`: the courses catalogue.tutors.dev lists, as course and topic cards
+            (`tutors-card-catalogue/1`, docs/course-harvest.md on the default branch). Tutors Studio reads it as its
+            Tutors catalogue registry. Cards carry titles, summaries, icons, picture addresses and links only; a course
+            that names no licence is link only.
+          README
+          sed -i 's/^          //' publish/README.md
+          cd publish
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add catalogue-cards.json README.md
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -q -m "cards: harvest $(date -u +%F)"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${auth}" push -q "https://github.com/${GITHUB_REPOSITORY}.git" cards

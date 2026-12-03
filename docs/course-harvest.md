@@ -1,0 +1,68 @@
+# Course harvest: the catalogue as cards (since 1.64.0)
+
+`harness course harvest` turns the courses on [catalogue.tutors.dev](https://catalogue.tutors.dev) into **cards** that
+Tutors Studio offers lecturers in its card registry, so a lecturer can put a link to a good course or topic into their
+own course.
+
+## What it reads
+
+1. **The catalogue page, in Chromium.** The catalogue is client-rendered from its database table
+   `tutors-connect-courses`. The harvest opens the page and keeps the rows the page itself reads (the response to its
+   `tutors-connect-courses` request), so it lists what the page lists: courses with at least `--min-visits` visits
+   (20, as `apps/catalogue/src/routes/+page.ts` does). If the page read no rows that way, the harvest takes the course
+   cards the page drew, by their links. `--from rows.json` reads rows from a file instead.
+2. **One file per course: `tutors.json`.** Found where the reader finds it (src/course/ref.ts, as `course capture`
+   does). Nothing else of the course is fetched: no markdown, pictures, slides or archives.
+
+Passed over, with the reason in `passed`: courses marked private, preview and branch deploys (`deploy-preview--…`), and
+courses whose tutors.json can't be read or asks students to sign in.
+
+## What it writes: `tutors-card-catalogue/1`
+
+```jsonc
+{
+  "schema": "tutors-card-catalogue/1",
+  "source": "https://catalogue.tutors.dev",
+  "harvestedAt": "2026-12-03T06:23:00.000Z",
+  "harness": { "version": "1.64.0" },
+  "courses": [
+    {
+      "id": "web-dev-2",
+      "title": "Web Development 2",
+      "summary": "One line of plain text from the course's summary.",
+      "img": "https://web-dev-2.netlify.app/course.png", // the picture's address on the course's host, or null
+      "icon": null,                                     // { "type": "fluent:…", "color": "…" } when the course uses one
+      "link": "https://tutors.dev/course/web-dev-2",
+      "credits": "…",
+      "visits": 900,
+      "lastVisit": "2026-12-01T10:00:00Z",
+      "licence": null,                                  // an SPDX identifier from the course's properties, or null
+      "reuse": "link",                                  // "link" with no licence, "licensed" with one
+      "topics": [ { "id": "topic-01", "path": "unit-1/topic-01", "title": "…", "summary": "…", "img": "…", "icon": null, "link": "https://tutors.dev/topic/web-dev-2/unit-1/topic-01" } ]
+    }
+  ],
+  "passed": [ { "id": "…", "reason": "private" } ]
+}
+```
+
+## Licences
+
+A Tutors course names no licence in tutors.json, and most course repositories have none, so almost every card is
+`reuse: "link"`: Studio may show the card and put a **link** to the course or topic into a lecturer's course, and copies
+nothing of it (the picture stays on the course's own host). A course whose `properties.yaml` names an SPDX licence
+(`licence:` or `license:`) is `reuse: "licensed"`, and Studio applies that licence's terms (ADR 0080 in tutors-studio).
+
+## Where it runs
+
+`.github/workflows/catalogue-harvest.yml`: weekly (Monday 06:23 UTC), on demand (`limit` input), and on pull requests
+that change the harvest (25 busiest courses). A run on main replaces `catalogue-cards.json` on this repository's `cards`
+branch, which Studio reads at
+`https://raw.githubusercontent.com/tutors-sdk/tutors-release-harness/cards/catalogue-cards.json`. Every run keeps the
+file as the artifact `catalogue-cards`.
+
+```sh
+pnpm harness course harvest                                  # the live catalogue, into HARNESS_HOME/cards/
+pnpm harness course harvest --from rows.json --out cards.json
+```
+
+Exit 0 with at least one card, 1 when the catalogue gave none, 2 usage.
