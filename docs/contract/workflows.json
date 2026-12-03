@@ -1,6 +1,6 @@
 {
   "$comment": "What the harness's workflows accept from outside and publish, machine-readable. tests/contract.test.ts fails when this and .github/workflows disagree.",
-  "contractVersion": "1.63.0",
+  "contractVersion": "1.64.0",
   "repositoryDispatch": {
     "release-candidate": {
       "workflow": "release.yml",
@@ -37,6 +37,7 @@
     "course-capture": { "workflow": "course-capture.yml", "retentionDays": 14 },
     "course-corpus-check": { "workflow": "course-capture.yml", "retentionDays": 14 },
     "validate-forecast": { "workflow": "validate-forecast.yml", "retentionDays": 30 },
+    "catalogue-cards": { "workflow": "catalogue-harvest.yml", "retentionDays": 30 },
     "release-report": { "workflow": "release.yml", "retentionDays": 30 },
     "migration-report": { "workflow": "release.yml", "retentionDays": 30 },
     "upgrade-report": { "workflow": "release.yml", "retentionDays": 30 },
@@ -77,6 +78,7 @@
     "env": "HARNESS_THIRD_PARTY_CACHE_DIR",
     "cacheKey": "third-party-v1-<hash of the recorded files>",
     "restoreKey": "third-party-v1-",
+    "notFor": { "catalogue-harvest.yml:harvest": "since 1.64.0: opens catalogue.tutors.dev once to read its course rows; it runs no journeys and compares nothing, so there is nothing to record or answer" },
     "usedBy": ["ci.yml:two-stacks", "course-capture.yml:corpus", "main-preview.yml:preview", "main-preview.yml:upgrade", "nightly-noise.yml:noise", "post-deploy.yml:post-deploy", "release.yml:release", "release.yml:upgrade", "weekly-mutants.yml:mutants"]
   },
   "forbiddenPermissions": ["pull-requests", "checks", "statuses", "deployments"],
@@ -88,7 +90,8 @@
     "post-deploy.yml": { "<workflow>": ["issues"], "why": "opens the `rollback` issue when post-deploy mode exits 1" },
     "tags.yml": { "tag": ["contents"], "why": "since 1.7.0, creates the tag v<version> on the first commit of main that carries each version (scripts/release-tags.sh); never moves a tag or writes a branch" },
     "release.yml": { "override-record": ["issues"], "publish-record": ["contents"], "scoreboard": ["contents"], "why": "override-record opens a `harness-override` issue for each FAIL that a person overrode with override_reason; publish-record (since 1.3.0) pushes the release record to the `release-records` branch; scoreboard (since 1.11.0) appends the run's line to the `scoreboard` branch" },
-    "weekly-mutants.yml": { "record": ["contents"], "why": "since 1.11.0, appends a scheduled or dispatched self-test's mutants caught to the `scoreboard` branch; never on a pull request" }
+    "weekly-mutants.yml": { "record": ["contents"], "why": "since 1.11.0, appends a scheduled or dispatched self-test's mutants caught to the `scoreboard` branch; never on a pull request" },
+    "catalogue-harvest.yml": { "publish": ["contents"], "why": "since 1.64.0, replaces catalogue-cards.json on the `cards` branch with a scheduled or dispatched harvest on main; one commit per change, never forced, never on a pull request" }
   },
   "noiseBranch": {
     "$comment": "Since 1.2.0. The stable home of the latest A/A status, so release.yml and post-deploy.yml can find it after the artifact has expired.",
@@ -127,6 +130,15 @@
     "readBy": ["pages.yml", "main-preview.yml"],
     "fetch": "gh api -H 'Accept: application/vnd.github.raw' repos/<repo>/contents/scoreboard/releases.jsonl?ref=scoreboard",
     "schema": "scoreboard-line.schema.json"
+  },
+  "cardsBranch": {
+    "$comment": "Since 1.64.0. The catalogue's courses as cards (docs/course-harvest.md), for Tutors Studio, which reads the raw file. One commit per weekly harvest that changed something; never forced.",
+    "branch": "cards",
+    "writtenBy": "catalogue-harvest.yml",
+    "job": "publish",
+    "files": ["catalogue-cards.json", "README.md"],
+    "readBy": ["tutors-sdk/tutors-studio"],
+    "fetch": "https://raw.githubusercontent.com/<repo>/cards/catalogue-cards.json"
   },
   "runNames": {
     "$comment": "Since 1.4.0. The title of a run (the API's display_title), so the monorepo's release-harness-report workflow can find the run a release-candidate dispatch started. Matched as a whole tag: rc.1 does not match rc.10.",

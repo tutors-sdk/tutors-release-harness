@@ -220,7 +220,7 @@ describe("report.json", () => {
     const cli = json("docs/contract/cli.json");
     for (const flag of cli.flags.filter((f: { since?: string }) => f.since === "1.2.0")) expect(changes, flag.name).toContain(`--${flag.name === "runtime" ? "no-runtime" : flag.name}`);
     for (const [name, v] of Object.entries(cli.environment as Record<string, { meaning?: string }>)) if (v.meaning?.includes("since 1.2.0")) expect(changes, name).toContain(name);
-    expect(CONTRACT_VERSION).toBe("1.63.0");
+    expect(CONTRACT_VERSION).toBe("1.64.0");
     // The harness version is package.json's and moves at least as far as the contract's (docs/contract.md, Versioning):
     // a mask or engine PR bumps the patch of the harness alone, so do not pin a literal here.
     expect(json("package.json").version).toBe(HARNESS_VERSION);
@@ -1378,8 +1378,8 @@ describe("workflows", () => {
     expect(contractMd).toContain("tags.yml");
   });
 
-  it("nothing pushes, tags or releases anywhere but the noise, release-records, main-preview and scoreboard branches of this repository, each from its own workflows", () => {
-    const branchesOf: Record<string, string[]> = { "nightly-noise.yml": ["noise"], "release.yml": ["release-records", "scoreboard"], "main-preview.yml": ["main-preview"], "weekly-mutants.yml": ["scoreboard"] };
+  it("nothing pushes, tags or releases anywhere but the noise, release-records, main-preview, scoreboard and cards branches of this repository, each from its own workflows", () => {
+    const branchesOf: Record<string, string[]> = { "nightly-noise.yml": ["noise"], "release.yml": ["release-records", "scoreboard"], "main-preview.yml": ["main-preview"], "weekly-mutants.yml": ["scoreboard"], "catalogue-harvest.yml": ["cards"] };
     const seen: string[] = [];
     for (const f of files) {
       for (const m of text[f]!.matchAll(/git (?:-c [^\n]*?)?push[^\n]*/g)) {
@@ -1388,7 +1388,7 @@ describe("workflows", () => {
         const branch = branchesOf[f]!.find((b) => m[0].endsWith(` ${b}`));
         expect(branch, m[0]).toBeDefined();
         seen.push(`${f}:${branch}`);
-        // the noise branch is forced every night; the release records, the forecasts and the scoreboard are never forced: nothing is lost
+        // the noise branch is forced every night; the release records, the forecasts, the scoreboard and the cards are never forced: nothing is lost
         expect(/--force/.test(m[0]), m[0]).toBe(f === "nightly-noise.yml");
       }
       expect(text[f], f).not.toMatch(/git tag|gh release|gh pr |gh api [^\n]*-X (?:POST|PUT|PATCH|DELETE)/);
