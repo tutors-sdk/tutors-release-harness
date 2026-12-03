@@ -49,9 +49,31 @@ export interface Card {
   link: string;
 }
 
+/** One step of a lab (since 1.65.0): the finest card, a title and the step's page. */
+export interface StepCard {
+  id: string;
+  title: string;
+  link: string;
+}
+
+/**
+ * One thing in a topic that has a page of its own on tutors.dev (since 1.65.0): a talk, lab, note, tutorial,
+ * notebook, quiz, whiteboard, panel talk or video, with a lab's steps.
+ */
+export interface ItemCard extends Card {
+  /** The Tutors type: "talk", "lab", "note", ... */
+  type: string;
+  /** The item's folder inside the course: `unit-1/topic-01/book-lab`. */
+  path: string;
+  /** A lab's steps, in order; empty for anything else. */
+  steps: StepCard[];
+}
+
 export interface TopicCard extends Card {
   /** The topic's folder inside the course: `unit-1/topic-01`. */
   path: string;
+  /** What the topic holds that has a page of its own, in topic order (since 1.65.0). */
+  items: ItemCard[];
 }
 
 export interface CourseCard extends Card {
@@ -138,6 +160,59 @@ export function licenceOf(properties: unknown): string | null {
   return new RegExp(`^${id}( (AND|OR|WITH) ${id})*$`).test(raw) ? raw : null;
 }
 
+/** The types with a page of their own on tutors.dev, as the reader routes them (apps/reader/src/routes/(course-reader)). */
+export const ITEM_PAGES = ["talk", "lab", "note", "notebook", "quiz", "tutorial", "whiteboard", "paneltalk", "video"];
+const PAGE = new RegExp(`^/(${ITEM_PAGES.join("|")})/\\{\\{COURSEURL\\}\\}/(.+?)/*$`);
+
+/** A route inside the course as its tutors.dev page and its folder, or null for one that leaves the course. Pure. */
+function pageOf(route: unknown, ref: CourseRef): { link: string; path: string } | null {
+  const m = PAGE.exec(text(route));
+  return m ? { link: `${READER}/${m[1]}/${ref.id}/${m[2]}`, path: m[2]! } : null;
+}
+
+/** A lab's steps, hidden ones left out. Pure. */
+function stepsOf(lab: Lo, ref: CourseRef): StepCard[] {
+  return (Array.isArray(lab.los) ? (lab.los as Lo[]) : []).flatMap((step) => {
+    if (!step || typeof step !== "object" || step.hide === true || step.type !== "step") return [];
+    const page = pageOf(step.route, ref);
+    if (!page) return [];
+    const id = text(step.id) || page.path.split("/").at(-1)!;
+    return [{ id, title: plain(step.title, 120) || plain(step.shortTitle, 120) || id, link: page.link }];
+  });
+}
+
+/**
+ * What a topic holds that has a page of its own on tutors.dev, under its units and sides too, in topic order: the
+ * item's page (a video's page for a panel video), title, summary, picture or icon, and a lab's steps. Pure.
+ */
+export function itemsOf(topic: Lo, ref: CourseRef): ItemCard[] {
+  const out: ItemCard[] = [];
+  const visit = (lo: Lo) => {
+    if (lo.hide === true) return;
+    const type = text(lo.type);
+    if (type === "unit" || type === "side") {
+      for (const child of Array.isArray(lo.los) ? lo.los : []) if (child && typeof child === "object") visit(child as Lo);
+      return;
+    }
+    const page = pageOf(lo.route, ref) ?? (type === "panelvideo" ? pageOf(lo.video, ref) : null);
+    if (!page) return;
+    const id = text(lo.id) || page.path.split("/").at(-1)!;
+    out.push({
+      id,
+      type,
+      path: page.path,
+      title: plain(lo.title, 120) || id,
+      summary: plain(lo.summary, 160),
+      img: hosted(lo.img, ref.origin),
+      icon: iconOf((lo.frontMatter as Lo | undefined)?.icon),
+      link: page.link,
+      steps: type === "lab" ? stepsOf(lo, ref) : []
+    });
+  };
+  for (const child of Array.isArray(topic.los) ? topic.los : []) if (child && typeof child === "object") visit(child as Lo);
+  return out;
+}
+
 /** Every topic a course shows (under units and sides too), in course order, hidden ones left out. Pure. */
 export function topicsOf(tree: Lo, ref: CourseRef): TopicCard[] {
   const out: TopicCard[] = [];
@@ -153,7 +228,8 @@ export function topicsOf(tree: Lo, ref: CourseRef): TopicCard[] {
         summary: plain(lo.summary),
         img: hosted(lo.img, ref.origin),
         icon: iconOf((lo.frontMatter as Lo | undefined)?.icon),
-        link: `${READER}/topic/${ref.id}/${path}`
+        link: `${READER}/topic/${ref.id}/${path}`,
+        items: itemsOf(lo, ref)
       });
       return;
     }
@@ -240,7 +316,8 @@ export async function harvestCatalogue(o: HarvestOptions): Promise<CardCatalogue
       const { tree, reason } = await readTree(ref, o);
       if (tree) cards[i] = courseCard(row, tree, ref);
       else passed.push({ id: ref.id, reason: reason ?? "unreadable" });
-      log(`${tree ? "card  " : "passed"} ${ref.id}${tree ? ` (${cards[i]!.topics.length} topics)` : `: ${reason}`}`);
+      const items = tree ? cards[i]!.topics.reduce((n, t) => n + t.items.length, 0) : 0;
+      log(`${tree ? "card  " : "passed"} ${ref.id}${tree ? ` (${cards[i]!.topics.length} topics, ${items} items)` : `: ${reason}`}`);
     }
   };
   await Promise.all(Array.from({ length: Math.max(1, Math.min(o.concurrency ?? 8, take.length)) }, work));

@@ -58,7 +58,7 @@ jobs:
           {
             echo "### Catalogue harvest"
             if [ -f "$f" ]; then
-              echo "$(jq '.courses | length' "$f") course cards, $(jq '[.courses[].topics | length] | add // 0' "$f") topic cards; $(jq '[.courses[] | select(.reuse == "licensed")] | length' "$f") courses name a licence; $(jq '.passed | length' "$f") passed over."
+              echo "$(jq '.courses | length' "$f") course cards, $(jq '[.courses[].topics | length] | add // 0' "$f") topic cards, $(jq '[.courses[].topics[].items // [] | length] | add // 0' "$f") item cards, $(jq '[.courses[].topics[].items // [] | .[].steps | length] | add // 0' "$f") lab step cards; $(jq '[.courses[] | select(.reuse == "licensed")] | length' "$f") courses name a licence; $(jq '.passed | length' "$f") passed over."
               echo '```'
               jq -r '.courses[] | "\(.visits)\t\(.reuse)\t\(.topics | length) topics\t\(.id)\t\(.title)"' "$f" | head -60
               echo '```'
@@ -109,7 +109,7 @@ jobs:
 
           Written by `.github/workflows/catalogue-harvest.yml` (weekly). Do not edit.
 
-          - `catalogue-cards.json`: the courses catalogue.tutors.dev lists, as course and topic cards
+          - `catalogue-cards.json`: the courses catalogue.tutors.dev lists, as course, topic, item and lab step cards
             (`tutors-card-catalogue/1`, docs/course-harvest.md on the default branch). Tutors Studio reads it as its
             Tutors catalogue registry. Cards carry titles, summaries, icons, picture addresses and links only; a course
             that names no licence is link only.

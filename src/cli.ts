@@ -315,7 +315,7 @@ const USAGE = `tutors-release-harness
       courses at or over --min-visits, private ones left out; --from reads rows from a file) and each course's
       tutors.json, nothing more, and writes a card catalogue (tutors-card-catalogue/1) for Tutors Studio: per course and
       per topic a title, a one-line summary, an icon or the picture's address on the course's host, and its tutors.dev
-      link. A course whose properties name no licence is link only. --out defaults to HARNESS_HOME/cards/catalogue-cards.json.
+      link; since 1.65.0 the same per item with a page of its own (talk, lab, note, ...) and per lab step. A course whose properties name no licence is link only. --out defaults to HARNESS_HOME/cards/catalogue-cards.json.
       Exit 0 with at least one card, 1 none, 2 usage.
   harness validate deploy --candidate <mono-repo checkout> [--out f] [--json]
   harness validate forecast --candidate <mono-repo checkout> [--corpus fixtures/validate-corpus/courses.yaml] [--production auto | jsr:...] [--dir work] [--out f] [--json] [--strict]
@@ -492,7 +492,7 @@ async function main(argv: string[]): Promise<number> {
       corpus: { type: "string" },
       // Since 1.32.0: harness course check's student journeys.
       journeys: { type: "string" },
-      // Since 1.64.0: harness course harvest.
+      // Since 1.64.0: harness course harvest (item and lab step cards since 1.65.0).
       from: { type: "string" },
       catalogue: { type: "string" },
       "min-visits": { type: "string" },

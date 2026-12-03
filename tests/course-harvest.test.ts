@@ -25,7 +25,35 @@ const WEB = {
       type: "unit",
       route: "/topic/{{COURSEURL}}/",
       los: [
-        { type: "topic", id: "topic-01", route: "/topic/{{COURSEURL}}/unit-1/topic-01", title: " Node", summary: "Node and npm.", img: "https://{{COURSEURL}}/unit-1/topic-01/topic.png", frontMatter: {} },
+        {
+          type: "topic",
+          id: "topic-01",
+          route: "/topic/{{COURSEURL}}/unit-1/topic-01",
+          title: " Node",
+          summary: "Node and npm.",
+          img: "https://{{COURSEURL}}/unit-1/topic-01/topic.png",
+          frontMatter: {},
+          los: [
+            { type: "talk", id: "talk-1", route: "/talk/{{COURSEURL}}/unit-1/topic-01/talk-1", title: "Why *Node*", summary: "Events.", img: "https://{{COURSEURL}}/unit-1/topic-01/talk-1/talk.png" },
+            {
+              type: "lab",
+              id: "book-lab",
+              route: "/lab/{{COURSEURL}}/unit-1/topic-01/book-lab",
+              title: "Lab 1",
+              frontMatter: { icon: { type: "fluent:beaker-24" } },
+              los: [
+                { type: "step", id: "00", route: "/lab/{{COURSEURL}}/unit-1/topic-01/book-lab/00", title: "Setup" },
+                { type: "step", id: "01", route: "/lab/{{COURSEURL}}/unit-1/topic-01/book-lab/01", shortTitle: "Hello" },
+                { type: "step", id: "02", route: "/lab/{{COURSEURL}}/unit-1/topic-01/book-lab/02", title: "Secret", hide: true }
+              ]
+            },
+            { type: "unit", route: "/topic/{{COURSEURL}}/unit-1/topic-01/unit-a", los: [{ type: "note", id: "note-1", route: "/note/{{COURSEURL}}/unit-1/topic-01/unit-a/note-1", title: "Notes" }] },
+            { type: "panelvideo", id: "pv", route: "/panelvideo/{{COURSEURL}}/unit-1/topic-01/pv", video: "/video/{{COURSEURL}}/unit-1/topic-01/pv", title: "Demo" },
+            { type: "archive", id: "code", route: "/archive/{{COURSEURL}}/unit-1/topic-01/code", title: "Code" },
+            { type: "web", id: "w", route: "https://nodejs.org", title: "Node site" },
+            { type: "note", id: "hidden", route: "/note/{{COURSEURL}}/unit-1/topic-01/hidden", title: "Hidden", hide: true }
+          ]
+        },
         { type: "topic", id: "topic-02", route: "/topic/{{COURSEURL}}/unit-1/topic-02", title: "Hidden", hide: true }
       ]
     },
@@ -92,9 +120,33 @@ describe("harvestCatalogue: the catalogue's courses as cards", () => {
 
   it("topic cards: every shown topic under units too, with their tutors.dev links", async () => {
     const topics = (await harvest()).courses[0]!.topics;
-    expect(topics).toEqual([
+    expect(topics.map(({ items: _, ...topic }) => topic)).toEqual([
       { id: "topic-01", path: "unit-1/topic-01", title: "Node", summary: "Node and npm.", img: "https://web-dev-2.netlify.app/unit-1/topic-01/topic.png", icon: null, link: "https://tutors.dev/topic/web-dev-2/unit-1/topic-01" },
       { id: "topic-03", path: "topic-03", title: "Hapi", summary: "", img: null, icon: { type: "fluent:server-24", color: "336699" }, link: "https://tutors.dev/topic/web-dev-2/topic-03" }
+    ]);
+    expect(topics[1]!.items).toEqual([]);
+  });
+
+  it("item cards (1.65.0): what a topic holds with a page of its own on tutors.dev, under its units too, with a lab's steps", async () => {
+    const items = (await harvest()).courses[0]!.topics[0]!.items;
+    expect(items).toEqual([
+      { id: "talk-1", type: "talk", path: "unit-1/topic-01/talk-1", title: "Why Node", summary: "Events.", img: "https://web-dev-2.netlify.app/unit-1/topic-01/talk-1/talk.png", icon: null, link: "https://tutors.dev/talk/web-dev-2/unit-1/topic-01/talk-1", steps: [] },
+      {
+        id: "book-lab",
+        type: "lab",
+        path: "unit-1/topic-01/book-lab",
+        title: "Lab 1",
+        summary: "",
+        img: null,
+        icon: { type: "fluent:beaker-24" },
+        link: "https://tutors.dev/lab/web-dev-2/unit-1/topic-01/book-lab",
+        steps: [
+          { id: "00", title: "Setup", link: "https://tutors.dev/lab/web-dev-2/unit-1/topic-01/book-lab/00" },
+          { id: "01", title: "Hello", link: "https://tutors.dev/lab/web-dev-2/unit-1/topic-01/book-lab/01" }
+        ]
+      },
+      { id: "note-1", type: "note", path: "unit-1/topic-01/unit-a/note-1", title: "Notes", summary: "", img: null, icon: null, link: "https://tutors.dev/note/web-dev-2/unit-1/topic-01/unit-a/note-1", steps: [] },
+      { id: "pv", type: "panelvideo", path: "unit-1/topic-01/pv", title: "Demo", summary: "", img: null, icon: null, link: "https://tutors.dev/video/web-dev-2/unit-1/topic-01/pv", steps: [] }
     ]);
   });
 
@@ -138,7 +190,7 @@ describe("harness course harvest", () => {
     expect(code).toBe(0);
     const cards = JSON.parse(readFileSync(join(dir, "cards.json"), "utf8")) as CardCatalogue;
     expect(cards.courses).toHaveLength(2);
-    expect(lines.at(-1)).toMatch(/2 course cards and 2 topic cards .* 1 courses name a licence, the rest are link only; 3 passed over/);
+    expect(lines.at(-1)).toMatch(/2 course cards, 2 topic cards, 4 item cards and 2 lab step cards .* 1 courses name a licence, the rest are link only; 3 passed over/);
   });
 
   it("exit 1 when the catalogue gives no cards; 2 for a --from that is not rows", async () => {

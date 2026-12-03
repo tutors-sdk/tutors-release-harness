@@ -352,13 +352,16 @@ async function harvest(v: Values, deps: CourseDeps, log: (l: string) => void): P
     log: v.json ? () => {} : log
   });
   mkdirSync(dirname(out), { recursive: true });
-  writeFileSync(out, JSON.stringify(cards, null, 2) + "\n");
+  // One line since 1.65.0: with every topic's items and every lab's steps, indenting would double the file.
+  writeFileSync(out, JSON.stringify(cards) + "\n");
   const topics = cards.courses.reduce((n, c) => n + c.topics.length, 0);
+  const items = cards.courses.reduce((n, c) => n + c.topics.reduce((m, t) => m + t.items.length, 0), 0);
+  const steps = cards.courses.reduce((n, c) => n + c.topics.reduce((m, t) => m + t.items.reduce((k, i) => k + i.steps.length, 0), 0), 0);
   const licensed = cards.courses.filter((c) => c.reuse === "licensed").length;
-  if (v.json) log(JSON.stringify({ out, courses: cards.courses.length, topics, licensed, passed: cards.passed.length }, null, 2));
+  if (v.json) log(JSON.stringify({ out, courses: cards.courses.length, topics, items, steps, licensed, passed: cards.passed.length }, null, 2));
   else {
     log("");
-    log(`${cards.courses.length} course cards and ${topics} topic cards into ${out}; ${licensed} courses name a licence, the rest are link only; ${cards.passed.length} passed over`);
+    log(`${cards.courses.length} course cards, ${topics} topic cards, ${items} item cards and ${steps} lab step cards into ${out}; ${licensed} courses name a licence, the rest are link only; ${cards.passed.length} passed over`);
   }
   return cards.courses.length > 0 ? 0 : 1;
 }
