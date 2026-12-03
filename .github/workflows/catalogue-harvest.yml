@@ -50,7 +50,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
       - name: Harvest
-        run: pnpm harness course harvest --out "$RUNNER_TEMP/cards/catalogue-cards.json" --limit "$LIMIT"
+        run: pnpm harness course harvest --out "$RUNNER_TEMP/cards/catalogue-cards.json" --content "$RUNNER_TEMP/cards/content" --limit "$LIMIT"
       - name: Summary
         if: always()
         run: |
@@ -104,6 +104,9 @@ jobs:
             git init -q -b cards publish
           fi
           cp cards/catalogue-cards.json publish/catalogue-cards.json
+          # Since 1.66.0: each course's content (writing and the paths of its files), replaced whole each harvest.
+          rm -rf publish/content
+          if [ -d cards/content ]; then cp -r cards/content publish/content; fi
           cat > publish/README.md <<'README'
           # cards
 
@@ -113,12 +116,15 @@ jobs:
             (`tutors-card-catalogue/1`, docs/course-harvest.md on the default branch). Tutors Studio reads it as its
             Tutors catalogue registry. Cards carry titles, summaries, icons, picture addresses and links only; a course
             that names no licence is link only.
+          - `content/<course id>.json`: each course's content (`tutors-card-content/1`): its writing as the source files a
+            lecturer writes, and the paths of the pictures, PDFs and archives on its own host, which Studio downloads
+            when a card is added to a course.
           README
           sed -i 's/^          //' publish/README.md
           cd publish
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add catalogue-cards.json README.md
+          git add -A
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -q -m "cards: harvest $(date -u +%F)"
           git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${auth}" push -q "https://github.com/${GITHUB_REPOSITORY}.git" cards

@@ -65,6 +65,32 @@ courses whose tutors.json can't be read or asks students to sign in.
 }
 ```
 
+## Content (since 1.66.0)
+
+Leigh (3 Dec 2026): "I want the content locally so it gets integrated into the new course". `--content <folder>`
+writes, for each course, `<folder>/<id>.json` (`tutors-card-content/1`):
+
+```jsonc
+{
+  "schema": "tutors-card-content/1",
+  "id": "web-dev-2",
+  "origin": "https://web-dev-2.netlify.app",
+  "files": { "unit-1/topic-01/topic.md": "# Node\n\n…", "unit-1/topic-01/book-lab/01.Setup.md": "…" },
+  "assets": ["unit-1/topic-01/book-lab/img/a.png", "unit-1/topic-01/talk-1/node.pdf"]
+}
+```
+
+`files` is the course's writing as the files a lecturer writes (src/course/source.ts): the generator read each
+learning object's key markdown into tutors.json (`contentMd`, `frontMatter`), a lab's steps from its chapter files, a
+web link from `weburl`, a video from `videoid`; `source.ts` writes them back under each learning object's folder (its
+`id`). `assets` are the files the course serves from its own host, at the paths they had in its folder. Studio carries
+the writing and downloads a card's assets from `origin` when the card is added, so the course gets its own copy of
+everything. The catalogue's 350 courses hold about 30 GB of such files (Dec 2026: PDFs 17.6 GB, pictures 7.9 GB,
+archives 2.5 GB), too much to carry whole.
+
+`harness course source --dir <captured course> [--out <folder>]` does the same for a course captured with
+`course capture`: the result is a folder Studio or the generator reads as the course.
+
 ## Licences
 
 A Tutors course names no licence in tutors.json, and most course repositories have none, so almost every card is

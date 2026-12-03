@@ -8,7 +8,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { FetchLike } from "../src/course/capture.ts";
 import { courseCommand, CourseUsageError } from "../src/course/command.ts";
-import { CARDS_SCHEMA, harvestCatalogue, hosted, iconOf, licenceOf, plain, type CardCatalogue, type CatalogueRow } from "../src/course/harvest.ts";
+import { CARDS_SCHEMA, harvestCatalogue, hosted, iconOf, licenceOf, plain, type CardCatalogue, type CatalogueRow, type CourseContent } from "../src/course/harvest.ts";
 
 const tmp = () => mkdtempSync(join(tmpdir(), "harness-harvest-"));
 
@@ -191,6 +191,18 @@ describe("harness course harvest", () => {
     const cards = JSON.parse(readFileSync(join(dir, "cards.json"), "utf8")) as CardCatalogue;
     expect(cards.courses).toHaveLength(2);
     expect(lines.at(-1)).toMatch(/2 course cards, 2 topic cards, 4 item cards and 2 lab step cards .* 1 courses name a licence, the rest are link only; 3 passed over/);
+  });
+
+  it("--content (1.66.0) writes each course's content: its writing as source files and the paths of its files", async () => {
+    const dir = tmp();
+    writeFileSync(join(dir, "rows.json"), JSON.stringify({ rows: ROWS }));
+    await courseCommand("harvest", { from: join(dir, "rows.json"), out: join(dir, "cards.json"), content: join(dir, "content") }, { harnessVersion: "1.66.0", fetch: fakeFetch, log: () => {} });
+    const web = JSON.parse(readFileSync(join(dir, "content", "web-dev-2.json"), "utf8")) as CourseContent;
+    expect(web).toMatchObject({ schema: "tutors-card-content/1", id: "web-dev-2", origin: "https://web-dev-2.netlify.app" });
+    expect(Object.keys(web.files)).toContain("topic-01/book-lab/01.00.md");
+    expect(web.files["topic-03/topic.md"]).toBe("# Hapi\n");
+    expect(web.assets).toEqual(["course.png", "img/x.png", "unit-1/topic-01/talk-1/talk.png", "unit-1/topic-01/topic.png"]);
+    expect(Object.keys(JSON.parse(readFileSync(join(dir, "content", "mobile.json"), "utf8")).files)).toEqual(["course.md", "properties.yaml"]);
   });
 
   it("exit 1 when the catalogue gives no cards; 2 for a --from that is not rows", async () => {
