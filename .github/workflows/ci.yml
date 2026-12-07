@@ -179,7 +179,7 @@ jobs:
 
       # `images ensure` verifies the cosign signature of every image it pulls (docs/images.md).
       # The images are signed with cosign 3, and verifying them needs cosign >= 3: installer v4 installs it.
-      - uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
 
       # The whole smoke is one command, the one a maintainer runs locally (`pnpm smoke`, docs/local.md): pull and verify
       # or build the images, boot both stacks and run one journey A/A, then the migration fixtures (the expanding one must

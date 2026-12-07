@@ -131,7 +131,7 @@ jobs:
           restore-keys: |
             third-party-v1-
       # The images are signed with cosign 3, and verifying them needs cosign >= 3: installer v4 installs it.
-      - uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
       - name: Capture the corpus
         run: pnpm harness course capture --corpus fixtures/course-corpus/courses.yaml --out "$RUNNER_TEMP/corpus"
       # Since 1.31.0: production (the reader overlay's tag on the monorepo's main) and main's newest built images, as
