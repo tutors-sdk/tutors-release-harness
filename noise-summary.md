@@ -1,0 +1,33 @@
+## Nightly noise (A/A) — clean
+
+| | |
+|---|---|
+| noise count tonight | **0** (0 on the last verified night) |
+| ratchet (lowest verified count) | 0 — reached 0: it must stay there |
+| clean streak | 37 of 7 consecutive nights — the noise exit criterion is met |
+| evidence | pulled and signature-verified in this run |
+| production tag | `17.1.0` |
+| digests | reader `84aa66d82a64`, catalogue `ecd47ce9b7cc`, live `ca80e0e78a9b`, time `786e81c15a7a` |
+| masks | 29 (review limit ~40); 4 silent tonight |
+| harness | 1.66.0 · [run](https://github.com/tutors-sdk/tutors-release-harness/actions/runs/49000069168) |
+
+<details><summary>Last nights</summary>
+
+| ran at | count | evidence |
+|---|---|---|
+| 2026-12-12T17:19:49.534Z | 0 | verified |
+| 2026-12-11T18:36:48.380Z | 0 | verified |
+| 2026-12-10T17:15:09.220Z | 0 | verified |
+| 2026-12-09T15:14:47.535Z | 0 | verified |
+| 2026-12-08T13:36:35.486Z | 0 | verified |
+| 2026-12-07T11:57:53.581Z | 0 | verified |
+| 2026-12-06T10:49:31.824Z | 0 | verified |
+| 2026-12-05T11:09:32.763Z | 0 | verified |
+| 2026-12-04T03:34:52.077Z | 0 | verified |
+| 2026-12-03T00:51:40.069Z | 0 | verified |
+| 2026-12-01T19:44:42.025Z | 0 | verified |
+| 2026-11-30T11:58:31.962Z | 0 | verified |
+| 2026-11-29T10:46:04.294Z | 0 | verified |
+| 2026-11-28T10:46:03.612Z | 0 | verified |
+
+</details>
