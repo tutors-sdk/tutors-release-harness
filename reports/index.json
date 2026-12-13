@@ -2,6 +2,48 @@
   "schemaVersion": 1,
   "runs": [
     {
+      "id": "2026-12-13T18-40-25Z-release",
+      "mode": "release",
+      "ranAt": "2026-12-13T18:40:25.025Z",
+      "verdict": "fail",
+      "reasons": [
+        "250 unclaimed diff(s)"
+      ],
+      "sides": {
+        "a": {
+          "reader": "quay.io/tutors-sdk/tutors-reader:17.1.0",
+          "catalogue": "quay.io/tutors-sdk/tutors-catalogue:17.1.0",
+          "live": "quay.io/tutors-sdk/tutors-live:17.1.0",
+          "time": "quay.io/tutors-sdk/tutors-time:17.1.0"
+        },
+        "b": {
+          "reader": "quay.io/tutors-sdk/tutors-reader:18.0.0",
+          "catalogue": "quay.io/tutors-sdk/tutors-catalogue:18.0.0",
+          "live": "quay.io/tutors-sdk/tutors-live:18.0.0",
+          "time": "quay.io/tutors-sdk/tutors-time:18.0.0"
+        }
+      },
+      "harnessVersion": "1.67.0",
+      "runUrl": "https://github.com/tutors-sdk/tutors-release-harness/actions/runs/49145274421",
+      "score": {
+        "score": 40,
+        "grade": "D",
+        "normalness": "normal",
+        "manual": 5
+      },
+      "delta": {
+        "baseline": "17.1.0",
+        "against": null
+      },
+      "files": [
+        "2026-12-13T18-40-25Z-release/report.json",
+        "2026-12-13T18-40-25Z-release/report.md",
+        "2026-12-13T18-40-25Z-release/report.html",
+        "2026-12-13T18-40-25Z-release/scorecard.json",
+        "2026-12-13T18-40-25Z-release/scorecard.md"
+      ]
+    },
+    {
       "id": "2026-11-03T12-18-35Z-release",
       "mode": "release",
       "ranAt": "2026-11-03T12:18:35.239Z",
