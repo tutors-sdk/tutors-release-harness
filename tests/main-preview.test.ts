@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
-import { decide, judgedBefore, newerRelease, newestBuiltMain, overlayTag, releaseVersion, type Sources, type WorkflowRun } from "../src/ci/main-preview.ts";
+import { candidateRef, decide, judgedBefore, newerRelease, newestBuiltMain, overlayTag, releaseVersion, type Sources, type WorkflowRun } from "../src/ci/main-preview.ts";
 import type { ReportIndex } from "../src/ci/report-archive.ts";
 
 const ROOT = resolve(import.meta.dirname, "..");
@@ -95,6 +95,19 @@ describe("decide", () => {
   it("takes either side by hand; a candidate given by hand is judged against main's claims", async () => {
     const d = await decide(sources({ overlay: "nothing here" }), { production: "16.2.1", candidate: "16.3.0-rc.1", harnessVersion: "1.4.9" });
     expect(d).toMatchObject({ production: "16.2.1", candidate: "16.3.0-rc.1", sha: "", claimsUrl: "https://raw.githubusercontent.com/tutors-sdk/tutors-mono-repo/main/release/claims.yaml" });
+  });
+
+  it("a candidate given by hand is read at its commit when the monorepo resolves it (1.67.1): a tag or a sha- tag", async () => {
+    const FULL = "0d83a7c25e592cbb37b24791f271304d3e18cb88";
+    const asked: string[] = [];
+    const src = { ...sources(), commit: async (ref: string) => (asked.push(ref), FULL) };
+    expect(await decide(src, { production: "17.1.0", candidate: "18.0.0", harnessVersion: "1.67.1" })).toMatchObject({ sha: FULL, claimsUrl: `https://raw.githubusercontent.com/tutors-sdk/tutors-mono-repo/${FULL}/release/claims.yaml` });
+    expect(await decide(src, { production: "17.1.0", candidate: "sha-0d83a7c", harnessVersion: "1.67.1" })).toMatchObject({ sha: FULL });
+    expect(asked).toEqual(["v18.0.0", "0d83a7c"]);
+    const failing = { ...sources(), commit: async () => { throw new Error("HTTP 404"); } };
+    expect(await decide(failing, { production: "17.1.0", candidate: "18.0.0", harnessVersion: "1.67.1" })).toMatchObject({ sha: "", claimsUrl: "https://raw.githubusercontent.com/tutors-sdk/tutors-mono-repo/main/release/claims.yaml" });
+    expect(candidateRef("latest")).toBeUndefined();
+    expect(candidateRef("18.0.0-rc.1")).toBe("v18.0.0-rc.1");
   });
 
   it("refuses when it cannot say what to judge", async () => {
