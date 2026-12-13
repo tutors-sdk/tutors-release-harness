@@ -1,6 +1,6 @@
 # The integration contract
 
-Contract version: `1.67.0`
+Contract version: `1.67.1`
 
 This is what `tutors-sdk/tutors-mono-repo` (or anything else) may build
 against. Everything here is derived from the code, and
@@ -2223,6 +2223,14 @@ tag found. A reader that names a commit none of these match is drift too, and th
 runs it in a `production` job before the A/A, and Main to RC through `harness preview resolve`.
 
 ## Changes
+
+### 1.67.1 (patch; a Main to RC candidate given by hand is judged at its own commit)
+
+The release note is [releases/1.67.1.md](releases/1.67.1.md). A patch: `harness preview resolve` resolves a candidate
+given on a dispatch (`X.Y.Z[-rc.N]` as tag `vX.Y.Z[-rc.N]`, `sha-<short>` as that commit) to its full commit on the
+monorepo, so `main-preview.yml` reads that commit's claims and builds its Rules, as it does for main's newest commit.
+Before, the commit was empty: main's claims were read with no Rules, and a claim naming a Rule stopped the run (exit 2).
+A ref that does not resolve keeps the old behaviour. Outputs, verdicts and exit codes are otherwise unchanged.
 
 ### 1.67.0 (minor; the course tools on npm: validate reads npm, and a release run states a move between registries)
 

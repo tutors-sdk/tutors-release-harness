@@ -120,6 +120,18 @@ export interface Sources {
   tags?(): Promise<string[]>;
   /** Since 1.61.0: what production serves, given the overlay's pin. Optional: without it production is the pin. */
   live?(pinned: string | undefined): Promise<LiveProduction>;
+  /**
+   * Since 1.67.1: the full commit a git ref names on the monorepo (a short sha, or a tag such as v18.0.0). Optional:
+   * without it, or when it fails, a candidate given by hand names no commit, as before.
+   */
+  commit?(ref: string): Promise<string>;
+}
+
+/** The monorepo ref a registry tag names: `sha-<short>` its commit, `X.Y.Z[-rc.N]` the tag `vX.Y.Z[-rc.N]`; else none. */
+export function candidateRef(tag: string): string | undefined {
+  const short = /^sha-([0-9a-f]{7,40})$/.exec(tag)?.[1];
+  if (short) return short;
+  return /^\d+\.\d+\.\d+(-[0-9A-Za-z.]+)?$/.test(tag) ? `v${tag}` : undefined;
 }
 
 export async function decide(src: Sources, o: { production?: string | undefined; candidate?: string | undefined; force?: boolean; harnessVersion?: string } = {}): Promise<Decision> {
@@ -139,9 +151,17 @@ export async function decide(src: Sources, o: { production?: string | undefined;
     if (!main) throw new Error(`no successful push run of ${IMAGE_WORKFLOW} on ${MONOREPO}@main: main has no signed images to judge`);
     ({ tag: candidate, sha } = main);
     built = ` (built ${main.builtAt}, ${main.runUrl})`;
+  } else if (src.commit) {
+    // Since 1.67.1: a candidate given by hand (a dispatch judging a release, e.g. 18.0.0 or sha-0d83a7c) is resolved to its
+    // commit, so its claims, its Rules and the rehearsals' migrations are the candidate's, not main's. Without the commit a
+    // claim that names a Rule cannot be checked and the run stops before a verdict (exit 2).
+    const ref = candidateRef(candidate);
+    if (ref) sha = await src.commit(ref).catch(() => "");
+    if (!/^[0-9a-f]{40}$/.test(sha)) sha = "";
   }
   for (const [side, tag] of [["production", production], ["candidate", candidate]] as const) if (!TAG.test(tag)) throw new Error(`${side} "${tag}" is not a registry tag`);
-  // Main's claims are the next release's claims so far. A candidate given by hand names no commit: its claims are main's.
+  // Main's claims are the next release's claims so far. A candidate given by hand is read at its commit when it resolves to
+  // one; otherwise its claims are main's.
   const claimsUrl = `https://raw.githubusercontent.com/${MONOREPO}/${sha || "main"}/release/claims.yaml`;
   // Only when production is the overlay's: a production given by hand is what the person meant. A failed lookup is no warning.
   const released = o.production || live?.source === "live" || !src.tags ? undefined : newerRelease(await src.tags().catch(() => []), production);
@@ -168,7 +188,8 @@ export function githubSources(env: NodeJS.ProcessEnv = process.env): Sources {
     imageRuns: async () => (JSON.parse((await get(`repos/${MONOREPO}/actions/workflows/${IMAGE_WORKFLOW}/runs?branch=main&event=push&status=success&per_page=20`))!) as { workflow_runs: WorkflowRun[] }).workflow_runs,
     index: () => get(`repos/${repo}/contents/reports/index.json?ref=${PREVIEW_BRANCH}`, true, true),
     tags: async () => (JSON.parse((await get(`repos/${MONOREPO}/tags?per_page=100`))!) as { name: string }[]).map((t) => t.name),
-    live: (pinned) => liveProduction({ pinned, production: env.PRODUCTION_URLS })
+    live: (pinned) => liveProduction({ pinned, production: env.PRODUCTION_URLS }),
+    commit: async (ref) => (JSON.parse((await get(`repos/${MONOREPO}/commits/${encodeURIComponent(ref)}`))!) as { sha: string }).sha
   };
 }
 
