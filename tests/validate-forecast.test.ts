@@ -1,7 +1,7 @@
 /**
- * `harness validate deploy|forecast` (since 1.63.0, docs/validate-forecast.md). JSR is a fake fetch and the validators
- * are a fake runner here; the workflow (validate-forecast.yml) is the run against jsr.io, real course sources and the
- * mono-repo's own validate.
+ * `harness validate deploy|forecast|channel` (since 1.63.0; npm and channel since 1.67.0, docs/validate-forecast.md).
+ * JSR and npm are a fake fetch and the validators are a fake runner here; the workflow (validate-forecast.yml) is the
+ * run against the registries, real course sources and the mono-repo's own validate.
  */
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -9,9 +9,11 @@ import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { FetchLike } from "../src/course/capture.ts";
 import { loadValidateCorpus, ValidateCorpusError, VALIDATE_CORPUS_FILE } from "../src/validate/corpus.ts";
-import { CREATE_MAIN, deployText, TEMPLATE, validateCommand, type ValidatorRun } from "../src/validate/command.ts";
+import { CHECKOUT_TSX, CREATE_MAIN, DENO_PIN, deployText, mainValidator, TEMPLATE, validateCommand, type ValidatorRun } from "../src/validate/command.ts";
+import { buildCommand, channelOf, channelShift, channelShiftText, checkDeployCommand } from "../src/validate/deploy.ts";
+import { npmSpecs, resolveNpm } from "../src/validate/npm.ts";
 import { buildForecast, causesOf, forecastCourse, forecastFails, forecastText, type Finding } from "../src/validate/forecast.ts";
-import { buildCommand, checkDeployCommand, jsrSpecs, pick, resolveJsr, satisfies } from "../src/validate/jsr.ts";
+import { jsrSpecs, pick, resolveJsr, satisfies } from "../src/validate/jsr.ts";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const tmp = () => mkdtempSync(join(tmpdir(), "harness-validate-"));
@@ -70,9 +72,11 @@ describe("jsr: what a specifier in the deploy command resolves to", () => {
   it("today: JSR has no tutors-create in ^5.4.0, so the deploy command cannot run", async () => {
     const check = await checkDeployCommand(TEMPLATE_TEXT, today);
     expect(check.ok).toBe(false);
-    expect(check.specs[0]).toEqual({ spec: "jsr:@tutors/tutors-create@^5.4.0", latest: "5.3.0", problem: "JSR has no version of @tutors/tutors-create in ^5.4.0 (latest 5.3.0)" });
+    expect(check.channel).toBe("jsr");
+    expect(check.specs[0]).toEqual({ spec: "jsr:@tutors/tutors-create@^5.4.0", registry: "jsr", latest: "5.3.0", problem: "JSR has no version of @tutors/tutors-create in ^5.4.0 (latest 5.3.0)" });
     expect(check.specs[1]).toMatchObject({ spec: "jsr:@tutors/tutors", version: "5.3.0" });
-    expect(deployText(check)).toContain("FAIL jsr:@tutors/tutors-create@^5.4.0");
+    expect(deployText(check)).toContain("FAIL jsr:@tutors/tutors-create@^5.4.0 (jsr)");
+    expect(deployText(check)).toContain("until JSR has what the command names");
   });
 
   it("once published: the highest version in range, and it has validate", async () => {
@@ -93,6 +97,73 @@ describe("jsr: what a specifier in the deploy command resolves to", () => {
   it("a package JSR does not have, and a JSR that is down", async () => {
     expect((await resolveJsr(jsrSpecs("jsr:@tutors/course-rules@^0.1.0")[0]!, today)).problem).toBe("JSR has no package @tutors/course-rules");
     await expect(resolveJsr(jsrSpecs("jsr:@tutors/tutors")[0]!, async () => new Response("", { status: 503 }))).rejects.toThrow("answered 503");
+  });
+});
+
+const NPM_TEMPLATE_TEXT = `export const netlifyToml = \`[build]
+  command = "npx --yes tutors@5 validate && npx --yes tutors@5 build"
+  publish = "json"
+\`;
+`;
+
+/** registry.npmjs.org's packument for tutors: Eamonn's 2022 generator, then the Tutors program from 5.4.0 (mono-repo #641). */
+const tutorsPackument = (...program: string[]) => ({
+  "dist-tags": { latest: program.at(-1) ?? "1.7.0" },
+  versions: {
+    "1.7.0": { repository: { type: "git", url: "git+https://github.com/edeleastar/tutor.git" } },
+    ...Object.fromEntries(program.map((v) => [v, { repository: { type: "git", url: "git+https://github.com/tutors-sdk/tutors-mono-repo.git", directory: "packages/npm/tutors" } }]))
+  },
+  time: { "1.7.0": "2022-03-01T00:00:00.000Z", ...Object.fromEntries(program.map((v) => [v, "2026-12-13T16:50:44.214Z"])) }
+});
+const npmBefore = jsr({ "https://registry.npmjs.org/tutors": tutorsPackument() });
+const npmToday = jsr({ "https://registry.npmjs.org/tutors": tutorsPackument("5.4.0") });
+
+describe("npm: what the template's npx runs (mono-repo 18.0.0, #641)", () => {
+  it("finds every npx package once, with its range, past --yes", () => {
+    expect(npmSpecs("npx --yes tutors@5 validate && npx --yes tutors@5 build && npx -y @scope/x@^1.2.0 && npx cowsay").map((s) => [s.spec, s.name, s.range])).toEqual([
+      ["tutors@5", "tutors", "5"],
+      ["@scope/x@^1.2.0", "@scope/x", "^1.2.0"],
+      ["cowsay", "cowsay", ""]
+    ]);
+    expect(channelOf("npx --yes tutors@5 validate && npx --yes tutors@5 build")).toBe("npm");
+    expect(channelOf("deno run -A jsr:@tutors/tutors")).toBe("jsr");
+    expect(channelOf("deno run -A jsr:@tutors/tutors && npx tutors@5 build")).toBe("both");
+    expect(channelOf("make")).toBe("none");
+  });
+
+  it("before 5.4.0 was published, tutors@5 resolves to nothing: the 1.x tutors is another program", async () => {
+    const check = await checkDeployCommand(NPM_TEMPLATE_TEXT, npmBefore);
+    expect(check).toMatchObject({ channel: "npm", ok: false });
+    expect(check.specs).toEqual([{ spec: "tutors@5", registry: "npm", latest: "1.7.0", problem: "npm has no version of tutors in 5 (latest 1.7.0)" }]);
+    expect(deployText(check)).toContain("until npm has what the command names");
+  });
+
+  it("today: tutors 5.4.0 is the Tutors program, so it has validate and a course can deploy", async () => {
+    const check = await checkDeployCommand(NPM_TEMPLATE_TEXT, npmToday);
+    expect(check.ok).toBe(true);
+    expect(check.specs[0]).toMatchObject({ registry: "npm", version: "5.4.0", hasValidate: true, published: "2026-12-13T16:50:44.214Z" });
+    expect(deployText(check)).toContain("ok   tutors@5 (npm) -> 5.4.0 (has validate)");
+  });
+
+  it("a version from outside the mono-repo is not the Tutors program, a missing package, an npm that is down", async () => {
+    const r = await resolveNpm(npmSpecs("npx tutors@1")[0]!, npmToday, true);
+    expect(r).toMatchObject({ version: "1.7.0", hasValidate: false });
+    expect(r.problem).toContain("is not the Tutors program");
+    expect((await resolveNpm(npmSpecs("npx nope")[0]!, npmToday)).problem).toBe("npm has no package nope");
+    await expect(resolveNpm(npmSpecs("npx tutors")[0]!, async () => new Response("", { status: 503 }))).rejects.toThrow("answered 503");
+  });
+
+  it("channel: 17.1.0 on JSR, 18.0.0 on npm is a move, explained by #641", async () => {
+    const shift = channelShift({ ref: "17.1.0", template: TEMPLATE_TEXT }, { ref: "18.0.0", template: NPM_TEMPLATE_TEXT });
+    expect(shift).toMatchObject({ moved: true, a: { channel: "jsr" }, b: { channel: "npm", command: "npx --yes tutors@5 validate && npx --yes tutors@5 build" } });
+    const text = channelShiftText(shift, await checkDeployCommand(NPM_TEMPLATE_TEXT, npmToday));
+    expect(text).toContain("The course tools moved from JSR, run by Deno to npm, run by Node (npx) between 17.1.0 and 18.0.0.");
+    expect(text).toContain("Explained: mono-repo #641 (issue #640, released in 18.0.0)");
+    expect(text).toContain("- ok tutors@5 (npm) -> 5.4.0, published 2026-12-13, has validate");
+    expect(text).toContain("A course built from 18.0.0's template can deploy today.");
+    const same = channelShiftText(channelShift({ ref: "18.0.0", template: NPM_TEMPLATE_TEXT }, { ref: "18.1.0", template: NPM_TEMPLATE_TEXT }));
+    expect(same).toContain("come from npm, run by Node (npx) at both 18.0.0 and 18.1.0");
+    expect(channelShiftText(channelShift({ ref: "a", template: "" }, { ref: "b", template: NPM_TEMPLATE_TEXT }))).toContain("Unexplained: no known mono-repo change names this move.");
   });
 });
 
@@ -166,6 +237,18 @@ describe("harness validate", () => {
     const dir = tmp();
     mkdirSync(join(dir, "packages/jsr/course-rules/src"), { recursive: true });
     writeFileSync(join(dir, TEMPLATE), TEMPLATE_TEXT);
+    writeFileSync(join(dir, DENO_PIN), "2.5.6\n");
+    return dir;
+  };
+  /** A checkout after mono-repo #641: the npm template, no Deno pin, and tsx installed. */
+  const npmCheckout = (tsx = true) => {
+    const dir = tmp();
+    mkdirSync(join(dir, "packages/jsr/course-rules/src"), { recursive: true });
+    writeFileSync(join(dir, TEMPLATE), NPM_TEMPLATE_TEXT);
+    if (tsx) {
+      mkdirSync(join(dir, "node_modules/tsx/dist"), { recursive: true });
+      writeFileSync(join(dir, CHECKOUT_TSX), "");
+    }
     return dir;
   };
   const corpusFile = () => {
@@ -185,20 +268,51 @@ describe("harness validate", () => {
 
   it("forecast: main from the checkout's source, production at the exact version JSR resolves; --strict fails a new error", async () => {
     const calls: string[][] = [];
-    const run: ValidatorRun = (args) => {
-      calls.push(args);
+    const run: ValidatorRun = (program, args) => {
+      calls.push([program, ...args]);
       return args.some((a) => a.endsWith(CREATE_MAIN)) ? [f("V004", "error", "book-c/talk.md")] : [];
     };
     const deps = { fetch: published, run, materialise: () => "/work/courses/ref", log: () => {}, home: tmp() };
     const out = join(tmp(), "f.json");
     const dir = checkout();
     expect(await validateCommand("forecast", { candidate: dir, corpus: corpusFile(), out }, deps)).toBe(0);
-    expect(calls[0]).toEqual(["run", "-A", "--quiet", "jsr:@tutors/tutors-create@5.4.1", "validate", "/work/courses/ref", "--format", "json"]);
-    expect(calls[1]).toEqual(["run", "-A", "--quiet", "--no-check", "--no-lock", join(dir, CREATE_MAIN), "validate", "/work/courses/ref", "--format", "json"]);
+    expect(calls[0]).toEqual(["deno", "run", "-A", "--quiet", "jsr:@tutors/tutors-create@5.4.1", "validate", "/work/courses/ref", "--format", "json"]);
+    expect(calls[1]).toEqual(["deno", "run", "-A", "--quiet", "--no-check", "--no-lock", join(dir, CREATE_MAIN), "validate", "/work/courses/ref", "--format", "json"]);
     const written = JSON.parse(readFileSync(out, "utf8"));
     expect(written.newlyStopped).toEqual(["ref"]);
     expect(written.causes).toEqual([{ rule: "V004", added: 1, removed: 0, newErrors: 1, courses: ["ref"] }]);
     expect(await validateCommand("forecast", { candidate: dir, corpus: corpusFile(), out, strict: true }, deps)).toBe(1);
+  });
+
+  it("deploy and forecast after #641: npm's tutors as production under npx, main under Node with the checkout's tsx", async () => {
+    expect(await validateCommand("deploy", { candidate: npmCheckout() }, { fetch: npmBefore, log: () => {}, home: tmp() })).toBe(1);
+    expect(await validateCommand("deploy", { candidate: npmCheckout() }, { fetch: npmToday, log: () => {}, home: tmp() })).toBe(0);
+    const calls: string[][] = [];
+    const run: ValidatorRun = (program, args) => {
+      calls.push([program, ...args]);
+      return [];
+    };
+    const dir = npmCheckout();
+    const out = join(tmp(), "f.json");
+    expect(await validateCommand("forecast", { candidate: dir, corpus: corpusFile(), out }, { fetch: npmToday, run, materialise: () => "/work/courses/ref", log: () => {}, home: tmp() })).toBe(0);
+    expect(calls[0]).toEqual(["npx", "--yes", "tutors@5.4.0", "validate", "/work/courses/ref", "--format", "json"]);
+    expect(calls[1]).toEqual([process.execPath, join(dir, CHECKOUT_TSX), join(dir, CREATE_MAIN), "validate", "/work/courses/ref", "--format", "json"]);
+    expect(JSON.parse(readFileSync(out, "utf8")).production).toMatchObject({ spec: "npm:tutors@5", version: "5.4.0" });
+    expect(mainValidator(npmCheckout(false), "/c")).toEqual({ problem: `the checkout has no ${CHECKOUT_TSX}: run pnpm install in it` });
+    expect(await validateCommand("forecast", { candidate: npmCheckout(false), corpus: corpusFile(), out }, { fetch: npmToday, run, materialise: () => "/c", log: () => {}, home: tmp() })).toBe(1);
+  });
+
+  it("channel: the move between two tags, read from the mono-repo by git, and the candidate resolved today", async () => {
+    const lines: string[] = [];
+    // 17.1.0 has no course-rules template yet: its netlify.toml is the creator's.
+    const show = (ref: string, path: string) => (ref === "17.1.0" ? (path === TEMPLATE ? undefined : TEMPLATE_TEXT) : ref === "18.0.0" && path === TEMPLATE ? NPM_TEMPLATE_TEXT : undefined);
+    const out = join(tmp(), "channel.json");
+    expect(await validateCommand("channel", { monorepo: "/m", a: "17.1.0", b: "18.0.0", out }, { fetch: npmToday, show, log: (l) => lines.push(l), home: tmp() })).toBe(0);
+    expect(lines.join("\n")).toContain("moved from JSR, run by Deno to npm, run by Node (npx)");
+    expect(JSON.parse(readFileSync(out, "utf8"))).toMatchObject({ moved: true, deploy: { ok: true, channel: "npm" } });
+    expect(await validateCommand("channel", { monorepo: "/m", a: "17.1.0", b: "19.0.0" }, { fetch: npmToday, show, log: (l) => lines.push(l), home: tmp() })).toBe(0);
+    expect(lines.at(-1)).toContain("no template found");
+    expect(await validateCommand("channel", { monorepo: "/m", a: "17.1.0" }, { fetch: npmToday, show, log: () => {}, home: tmp() })).toBe(2);
   });
 
   it("forecast: exit 1 when main's validate cannot run on a course", async () => {

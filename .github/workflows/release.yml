@@ -487,6 +487,17 @@ jobs:
           claims=()
           if [ -f ../claims.yaml ]; then claims=(--claims ../claims.yaml); fi
           pnpm harness changes --a "$PRODUCTION" --b "$CANDIDATE" --monorepo ../mono "${claims[@]}" --out ../changes.json
+      # Since 1.67.0: where a lecturer's course build gets the Tutors course tools at each tag (JSR under Deno up to 17.x,
+      # npm under Node from 18.0.0, mono-repo #641), the change behind a known move, and whether the candidate's command
+      # resolves today. No image carries the course tools, so no image difference shows a move: this states it beside
+      # the gate. Advisory; never changes the verdict.
+      - name: Where lecturers get the course tools
+        continue-on-error: true
+        working-directory: harness
+        run: |
+          pnpm --silent harness validate channel --monorepo ../mono --a "$PRODUCTION" --b "$CANDIDATE" --out ../channel.json > ../channel.txt
+          cat ../channel.txt
+          { echo "### Where lecturers get the course tools"; echo; cat ../channel.txt; } >> "$GITHUB_STEP_SUMMARY"
       # Since 1.56.0 (E1): Test signal from the monorepo's quality record (its Nightly's mutation scores, pushed to its
       # `quality` branch as quality/<sha>.json; public, read-only) for the candidate's commit or the newest before it, as
       # main-preview.yml reads it. None: Test signal stays not measured, saying so.

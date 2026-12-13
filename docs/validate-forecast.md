@@ -3,6 +3,12 @@
 Since 1.63.0. `harness validate deploy` and `harness validate forecast`, run daily by
 [validate-forecast.yml](../.github/workflows/validate-forecast.yml).
 
+> **Since 1.67.0 the course tools are on npm.** Mono-repo 18.0.0 (#641) builds with
+> `npx --yes tutors@5 validate && npx --yes tutors@5 build`: deploy resolves `npx` packages on registry.npmjs.org
+> (JSR `jsr:` specifiers still for older refs), forecast runs production with `npx` and main under Node with the
+> checkout's tsx, and `harness validate channel` states a move between registries in a release run. What follows
+> describes the JSR era it was built in; [releases/1.67.0.md](releases/1.67.0.md) has the details.
+
 ## Why the harness watches validate
 
 The mono-repo's `tutors validate` (`@tutors/tutors-create`, rules in `@tutors/course-rules`) checks a lecturer's course

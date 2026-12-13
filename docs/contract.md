@@ -1,6 +1,6 @@
 # The integration contract
 
-Contract version: `1.66.0`
+Contract version: `1.67.0`
 
 This is what `tutors-sdk/tutors-mono-repo` (or anything else) may build
 against. Everything here is derived from the code, and
@@ -2223,6 +2223,19 @@ tag found. A reader that names a commit none of these match is drift too, and th
 runs it in a `production` job before the A/A, and Main to RC through `harness preview resolve`.
 
 ## Changes
+
+### 1.67.0 (minor; the course tools on npm: validate reads npm, and a release run states a move between registries)
+
+The release note is [releases/1.67.0.md](releases/1.67.0.md). A minor: mono-repo 18.0.0 (#641, issue #640) moved the
+course tools from JSR and Deno to npm and Node (`npx --yes tutors@5 validate && npx --yes tutors@5 build`).
+`harness validate deploy` resolves `npx` packages on registry.npmjs.org beside `jsr:` specifiers on jsr.io (a version
+of `tutors` has validate when it was published from the mono-repo's `packages/npm/tutors`); `validate forecast` runs
+production's validate with `npx` and main's from source under Node with the checkout's tsx, and Deno only for a
+Deno-era checkout; `validate-forecast.yml` sets up Deno only when the ref has `.dvmrc` and installs the monorepo's
+dependencies otherwise. A new subcommand, `harness validate channel` (not stable, advisory), says where a course
+built from each tag's template gets the course tools and names the change behind a known move; `release.yml` prints
+it in the scoreboard job's summary. The harness course builds with `npx --yes tutors@5.4.0` (ci.yml, pages.yml).
+`report.json`, a release candidate's Gate and every existing exit code are unchanged.
 
 ### 1.66.0 (minor; card content for Tutors Studio, and a capture back to source)
 

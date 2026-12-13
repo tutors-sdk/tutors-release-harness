@@ -68,6 +68,7 @@ export function pick(versions: readonly string[], range: string): string | undef
 
 export interface JsrResolution {
   spec: string;
+  registry?: "jsr";
   /** The version Deno would run; undefined when JSR has none in range (or the package at all). */
   version?: string;
   /** JSR's latest version of the package, for the message. */
@@ -106,28 +107,4 @@ export async function resolveJsr(spec: JsrSpec, fetch: FetchLike, needsValidate 
     hasValidate,
     ...(hasValidate ? {} : { problem: `@${spec.scope}/${spec.name} ${version}, which ${spec.spec} resolves to, has no validate command` })
   };
-}
-
-/** The build command of a netlify.toml, or of the template source that writes one (`command = "..."`). */
-export function buildCommand(text: string): string | undefined {
-  return /^\s*command\s*=\s*"([^"]*)"/m.exec(text)?.[1];
-}
-
-export interface DeployCheck {
-  command: string;
-  specs: JsrResolution[];
-  /** True when every specifier in the command resolves to a version that can run it. */
-  ok: boolean;
-}
-
-/** Whether every jsr: specifier the standard build command runs exists on JSR, and the one run as `validate` has it. */
-export async function checkDeployCommand(templateText: string, fetch: FetchLike): Promise<DeployCheck> {
-  const command = buildCommand(templateText);
-  if (command === undefined) throw new Error("the template has no build command (command = \"...\")");
-  const specs: JsrResolution[] = [];
-  for (const spec of jsrSpecs(command)) {
-    const runsValidate = new RegExp(`${spec.spec.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s+validate\\b`).test(command);
-    specs.push(await resolveJsr(spec, fetch, runsValidate));
-  }
-  return { command, specs, ok: specs.every((s) => s.problem === undefined) };
 }
