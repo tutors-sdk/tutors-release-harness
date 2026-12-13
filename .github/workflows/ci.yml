@@ -126,9 +126,10 @@ jobs:
           for talk in topic-*/talk-*; do
             compgen -G "$talk/*.pdf" > /dev/null || { echo "::error title=Harness course::$talk has no PDF: run course/slides/build.sh"; exit 1; }
           done
-          npx --yes deno@2.9.6 run --allow-all --node-modules-dir=none jsr:@tutors/tutors@5.3.0
+          # The one tutors program on npm since mono-repo 18.0.0 (#641), pinned: build is @tutors/tutors, website tutors-lite.
+          npx --yes tutors@5.4.0 build
           test -s json/tutors.json
-          npx --yes deno@2.9.6 run --allow-all --node-modules-dir=none jsr:@tutors/tutors-lite@5.3.0
+          npx --yes tutors@5.4.0 website
           test -s html/index.html
 
   # Phase H0 exit criterion, kept running: any two tags boot side by side and

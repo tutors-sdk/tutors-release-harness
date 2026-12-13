@@ -1,12 +1,14 @@
 # tutors validate, the release question (since 1.63.0, docs/validate-forecast.md). Since mono-repo #591 the standard
 # netlify.toml runs `tutors validate` before the generator, so validate decides whether a lecturer's course deploys.
 #
-#   deploy:   can the build command in main's template run at all? Every jsr: specifier it names must resolve on JSR,
-#             and the tutors-create it runs as validate must have that command. A course built from the template
-#             fails its deploy otherwise. Fails a scheduled or dispatched run; reported only on a pull request here.
-#   forecast: main's validate (from the mono-repo's source) beside the one lecturers run today (the template's
-#             tutors-create as JSR resolves it), over real course sources pinned by commit
-#             (fixtures/validate-corpus/courses.yaml), every difference explained by the rule that made it. Advisory.
+#   deploy:   can the build command in main's template run at all? Every package it names must resolve on its registry
+#             (npm since mono-repo 18.0.0, #641: `npx --yes tutors@5`; JSR before), and the one it runs as validate
+#             must have that command. A course built from the template fails its deploy otherwise. Fails a scheduled or
+#             dispatched run; reported only on a pull request here.
+#   forecast: main's validate (from the mono-repo's source, under Node with its tsx; Deno for a Deno-era ref) beside
+#             the one lecturers run today (the template's tutors on npm, or tutors-create on JSR, as the registry
+#             resolves it), over real course sources pinned by commit (fixtures/validate-corpus/courses.yaml), every
+#             difference explained by the rule that made it. Advisory.
 #
 # Daily, on demand, and on a pull request that changes the command or the corpus. The mono-repo's own CI holds the
 # same courses (tests/validate-corpus, Rules 0758-0760) and fails a rule change that moves a finding; this asks what
@@ -59,10 +61,17 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
+      # Deno only for a Deno-era ref (mono-repo 17.x and before pin it in .dvmrc; #641 deleted it in 18.0.0).
       - uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2
+        if: hashFiles('monorepo/.dvmrc') != ''
         with:
           deno-version-file: monorepo/.dvmrc
       - run: pnpm install --frozen-lockfile
+      # From 18.0.0 main's validate runs from source under Node, with the mono-repo's own tsx and dependencies.
+      - name: Install the monorepo's dependencies (Node-era refs)
+        if: hashFiles('monorepo/.dvmrc') == ''
+        working-directory: monorepo
+        run: pnpm install --frozen-lockfile --ignore-scripts
       - name: Can a course built from main's template deploy?
         id: deploy
         run: |
@@ -72,7 +81,7 @@ jobs:
           cat "$RUNNER_TEMP/validate/deploy.txt"
           if [ "$status" = 1 ]; then
             echo "::error title=Courses cannot deploy::A course built from $REF's netlify.toml fails its Netlify deploy: see the job summary."
-            # A pull request here changes the harness, not JSR: report it, and let the run judge the change.
+            # A pull request here changes the harness, not the registry: report it, and let the run judge the change.
             if [ "$EVENT" = "pull_request" ]; then status=0; fi
           fi
           echo "status=$status" >> "$GITHUB_OUTPUT"

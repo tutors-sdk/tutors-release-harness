@@ -325,17 +325,23 @@ const USAGE = `tutors-release-harness
       steps, note.md, weburl and videoid files beside the captured pictures, PDFs and archives; tutors.json and
       course-capture.json are left behind. --out copies there first (default: in place). Exit 0, 2 usage. Not stable.
   harness validate deploy --candidate <mono-repo checkout> [--out f] [--json]
-  harness validate forecast --candidate <mono-repo checkout> [--corpus fixtures/validate-corpus/courses.yaml] [--production auto | jsr:...] [--dir work] [--out f] [--json] [--strict]
+  harness validate forecast --candidate <mono-repo checkout> [--corpus fixtures/validate-corpus/courses.yaml] [--production auto | npm:tutors@... | jsr:...] [--dir work] [--out f] [--json] [--strict]
+  harness validate channel --monorepo <mono-repo checkout with tags> --a <production tag> --b <candidate tag> [--out f] [--json]
       The mono-repo's tutors validate, which decides whether a lecturer's course deploys since the standard netlify.toml
       runs it before the generator (since 1.63.0; docs/validate-forecast.md). deploy reads the build command in the
-      checkout's template (packages/jsr/course-rules/src/templates.ts) and asks jsr.io whether every jsr: specifier in it
-      resolves, and whether the tutors-create it runs as validate has that command; exit 1 when a course built from the
-      template would fail its deploy. forecast runs main's validate (from the checkout's source, under Deno) and the one
-      lecturers run today (--production auto: the template's tutors-create as JSR resolves it now) over real course
-      sources pinned by commit, and explains every difference by the rule that made it: which courses main would stop
-      deploying, and which of them production lets through. Writes validate-forecast.json (--out; default
-      HARNESS_HOME/validate/). Exit 0 done, 1 main's validate could not run (--strict: or main newly stops a course or
-      adds an error), 2 usage. Needs Deno and git. Not stable.
+      checkout's template (packages/jsr/course-rules/src/templates.ts) and asks its registry whether every package in it
+      resolves (npm since mono-repo 18.0.0, #641: npx --yes tutors@5; jsr.io before), and whether the one it runs as
+      validate has that command; exit 1 when a course built from the template would fail its deploy. forecast runs
+      main's validate (from the checkout's source: under Node with the checkout's tsx, or Deno for a Deno-era checkout)
+      and the one lecturers run today (--production auto: the template's tutors on npm, or tutors-create on JSR, as the
+      registry resolves it now) over real course sources pinned by commit, and explains every difference by the rule
+      that made it: which courses main would stop deploying, and which of them production lets through. Writes
+      validate-forecast.json (--out; default HARNESS_HOME/validate/). Exit 0 done, 1 main's validate could not run
+      (--strict: or main newly stops a course or adds an error), 2 usage. Needs Node (npx) or Deno, and git. channel
+      (since 1.67.0) says where a course built from each tag's template gets the course tools (JSR under Deno, npm under
+      Node), names the mono-repo change behind a known move (JSR to npm: #641, 18.0.0), and resolves the candidate's
+      command today; the release workflow prints it beside the gate, since no image carries the course tools. Advisory:
+      exit 0, 2 usage. Not stable.
 `;
 
 function fail(message: string): never {

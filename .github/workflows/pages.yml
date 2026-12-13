@@ -107,11 +107,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: pnpm harness readiness --site _site --mutants src-scoreboard/scoreboard/mutants.jsonl --fetch-releases || echo "::warning title=Overnight readiness::harness readiness did not write the page"
-      # The course in course/, as static HTML beside the reports (tutors-lite from JSR, pinned). Never fails the site.
+      # The course in course/, as static HTML beside the reports (`tutors website` from npm, pinned; JSR's tutors-lite
+      # until mono-repo 18.0.0 moved the tools to npm, #641). Never fails the site.
       - name: The harness course
         working-directory: course
         run: |
-          if npx --yes deno@2.9.6 run --allow-all --node-modules-dir=none jsr:@tutors/tutors-lite@5.3.0; then
+          if npx --yes tutors@5.4.0 website; then
             cp -R html ../_site/course
           else
             echo "::warning title=Harness course::tutors-lite did not build the course"
