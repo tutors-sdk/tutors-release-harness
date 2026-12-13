@@ -2,6 +2,89 @@
   "schemaVersion": 1,
   "runs": [
     {
+      "id": "2026-12-13T22-19-18Z-release",
+      "mode": "release",
+      "ranAt": "2026-12-13T22:19:18.724Z",
+      "verdict": "pass",
+      "reasons": [
+        "every difference is claimed"
+      ],
+      "sides": {
+        "a": {
+          "reader": "quay.io/tutors-sdk/tutors-reader:17.1.0",
+          "catalogue": "quay.io/tutors-sdk/tutors-catalogue:17.1.0",
+          "live": "quay.io/tutors-sdk/tutors-live:17.1.0",
+          "time": "quay.io/tutors-sdk/tutors-time:17.1.0"
+        },
+        "b": {
+          "reader": "quay.io/tutors-sdk/tutors-reader:18.0.0",
+          "catalogue": "quay.io/tutors-sdk/tutors-catalogue:18.0.0",
+          "live": "quay.io/tutors-sdk/tutors-live:18.0.0",
+          "time": "quay.io/tutors-sdk/tutors-time:18.0.0"
+        }
+      },
+      "harnessVersion": "1.67.1",
+      "runUrl": "https://github.com/tutors-sdk/tutors-release-harness/actions/runs/49168659662",
+      "score": {
+        "score": 91,
+        "grade": "A",
+        "normalness": "normal",
+        "manual": 5
+      },
+      "delta": {
+        "baseline": "17.1.0",
+        "against": {
+          "id": "2026-12-13T18-40-25Z-release",
+          "ranAt": "2026-12-13T18:40:25.025Z",
+          "candidate": "18.0.0",
+          "harnessVersion": "1.67.0"
+        },
+        "new": 0,
+        "gone": 250,
+        "byArtefact": {
+          "dom": {
+            "new": 0,
+            "gone": 49
+          },
+          "focus": {
+            "new": 0,
+            "gone": 7
+          },
+          "image-manifest": {
+            "new": 0,
+            "gone": 4
+          },
+          "logs": {
+            "new": 0,
+            "gone": 1
+          },
+          "metrics": {
+            "new": 0,
+            "gone": 2
+          },
+          "network": {
+            "new": 0,
+            "gone": 76
+          },
+          "sbom": {
+            "new": 0,
+            "gone": 84
+          },
+          "screenshot": {
+            "new": 0,
+            "gone": 27
+          }
+        }
+      },
+      "files": [
+        "2026-12-13T22-19-18Z-release/report.json",
+        "2026-12-13T22-19-18Z-release/report.md",
+        "2026-12-13T22-19-18Z-release/report.html",
+        "2026-12-13T22-19-18Z-release/scorecard.json",
+        "2026-12-13T22-19-18Z-release/scorecard.md"
+      ]
+    },
+    {
       "id": "2026-12-13T18-40-25Z-release",
       "mode": "release",
       "ranAt": "2026-12-13T18:40:25.025Z",

@@ -1,0 +1,388 @@
+{
+  "schemaVersion": 1,
+  "mode": "release",
+  "ranAt": "2026-12-13T22:19:18.724Z",
+  "verdict": "pass",
+  "score": 91,
+  "grade": "A",
+  "deductions": [
+    {
+      "points": 9,
+      "why": "5 claim(s) covering many diffs at once"
+    }
+  ],
+  "normalness": {
+    "state": "normal",
+    "source": "noise-status",
+    "hunks": 0,
+    "ranAt": "2026-12-13T16:27:04.835Z"
+  },
+  "rules": [
+    {
+      "rule": null,
+      "title": "CHANGELOG v18.0.0, #616: Node 26.13.1 and the Debian security updates of its rebuilt base image (sbom declared by #616)",
+      "hunks": 76,
+      "artefacts": [
+        "sbom"
+      ],
+      "scopes": [
+        "reader/apt",
+        "reader/bsdutils",
+        "reader/libapt-pkg6.0",
+        "reader/libblkid1",
+        "reader/libc-bin",
+        "reader/libc6",
+        "reader/libmount1",
+        "reader/libpam-modules",
+        "reader/libpam-modules-bin",
+        "reader/libpam-runtime",
+        "reader/libpam0g",
+        "reader/libsmartcols1",
+        "reader/libuuid1",
+        "reader/libzstd1",
+        "reader/mount",
+        "reader/node",
+        "reader/util-linux",
+        "reader/util-linux-extra",
+        "reader/zlib1g",
+        "catalogue/apt",
+        "catalogue/bsdutils",
+        "catalogue/libapt-pkg6.0",
+        "catalogue/libblkid1",
+        "catalogue/libc-bin",
+        "catalogue/libc6",
+        "catalogue/libmount1",
+        "catalogue/libpam-modules",
+        "catalogue/libpam-modules-bin",
+        "catalogue/libpam-runtime",
+        "catalogue/libpam0g",
+        "catalogue/libsmartcols1",
+        "catalogue/libuuid1",
+        "catalogue/libzstd1",
+        "catalogue/mount",
+        "catalogue/node",
+        "catalogue/util-linux",
+        "catalogue/util-linux-extra",
+        "catalogue/zlib1g",
+        "live/apt",
+        "live/bsdutils",
+        "live/libapt-pkg6.0",
+        "live/libblkid1",
+        "live/libc-bin",
+        "live/libc6",
+        "live/libmount1",
+        "live/libpam-modules",
+        "live/libpam-modules-bin",
+        "live/libpam-runtime",
+        "live/libpam0g",
+        "live/libsmartcols1",
+        "live/libuuid1",
+        "live/libzstd1",
+        "live/mount",
+        "live/node",
+        "live/util-linux",
+        "live/util-linux-extra",
+        "live/zlib1g",
+        "time/apt",
+        "time/bsdutils",
+        "time/libapt-pkg6.0",
+        "time/libblkid1",
+        "time/libc-bin",
+        "time/libc6",
+        "time/libmount1",
+        "time/libpam-modules",
+        "time/libpam-modules-bin",
+        "time/libpam-runtime",
+        "time/libpam0g",
+        "time/libsmartcols1",
+        "time/libuuid1",
+        "time/libzstd1",
+        "time/mount",
+        "time/node",
+        "time/util-linux",
+        "time/util-linux-extra",
+        "time/zlib1g"
+      ],
+      "prs": [],
+      "status": "changelog"
+    },
+    {
+      "rule": null,
+      "title": "CHANGELOG v18.0.0, #593: Tutors Validator, a separate app, linked from every app's header (\"Validator\"), with the reference manual link made absolute (dom declared by #593)",
+      "hunks": 49,
+      "artefacts": [
+        "dom"
+      ],
+      "scopes": [
+        "/",
+        "/course/localhost:8080",
+        "/topic/localhost:8080/unit-1/topic-01",
+        "/lab/localhost:8080/unit-1/topic-01/book-lab-01",
+        "/lab/localhost:8080/unit-1/topic-01/book-lab-01/Step-01",
+        "/search/localhost:8080",
+        "/search/localhost:8080?q=reference+material",
+        "/course/harness-fixture",
+        "/topic/harness-fixture/unit-1/topic-01",
+        "/course/reference-course",
+        "/topic/reference-course/topic-07-reference",
+        "/lab/reference-course/topic-07-reference/book-a",
+        "/note/reference-course/topic-07-reference/note-1",
+        "/course/harness-rules",
+        "/harness-rules/medians",
+        "/harness-rules/calendar/byweek",
+        "/harness-rules/calendar/byday",
+        "/harness-rules/lab/bylab",
+        "/harness-rules/lab/bystep",
+        "/harness-rules/lab/learning-records",
+        "/harness-rules/harness-quiet",
+        "/lab/harness-fixture/unit-1/topic-01/book-lab-01",
+        "/lab/harness-fixture/unit-1/topic-01/book-lab-01/Step-01",
+        "/lab/harness-fixture/unit-1/topic-01/book-lab-01/Setup",
+        "/talk/harness-rules/unit-1/topic-01/talk-01",
+        "/notebook/harness-rules/unit-1/topic-01/notebook-01",
+        "/quiz/harness-rules/unit-1/topic-01/quiz-01",
+        "/llm/harness-rules",
+        "/whiteboard/harness-rules/unit-1/topic-01/whiteboard-01"
+      ],
+      "prs": [],
+      "status": "changelog"
+    },
+    {
+      "rule": null,
+      "title": "CHANGELOG v18.0.0, #605: the reader built as static files loads its data differently: /actor is requested and the __data.json reloads are no longer made (traced to #605 by its code)",
+      "hunks": 44,
+      "artefacts": [
+        "network"
+      ],
+      "scopes": [
+        "/",
+        "/course/localhost:8080",
+        "/search/localhost:8080",
+        "/auth/harness-fixture",
+        "/course/harness-fixture",
+        "/course/reference-course",
+        "/note/reference-course/topic-07-reference/note-1",
+        "/course/harness-rules",
+        "/talk/harness-rules/unit-1/topic-01/talk-01",
+        "/whiteboard/harness-rules/unit-1/topic-01/whiteboard-01"
+      ],
+      "prs": [],
+      "status": "changelog"
+    },
+    {
+      "rule": null,
+      "title": "CHANGELOG v18.0.0, #589 and #609: the course-rules stack and the one tutors program move which route chunks a page loads (traced by their code); also the release cut (0d83a7c): APP_VERSION 18.0.0 compiled into the reader and live bundles fetches one more shared chunk on 19 pages",
+      "hunks": 20,
+      "artefacts": [
+        "network"
+      ],
+      "scopes": [
+        "/",
+        "/course/localhost:8080",
+        "/search/localhost:8080",
+        "/auth/harness-fixture",
+        "/course/harness-fixture",
+        "/course/reference-course",
+        "/note/reference-course/topic-07-reference/note-1",
+        "/course/harness-rules",
+        "/talk/harness-rules/unit-1/topic-01/talk-01",
+        "/quiz/harness-rules/unit-1/topic-01/quiz-01",
+        "/whiteboard/harness-rules/unit-1/topic-01/whiteboard-01"
+      ],
+      "prs": [],
+      "status": "changelog"
+    },
+    {
+      "rule": null,
+      "title": "CHANGELOG v18.0.0 release cut (3c6c9df/0d83a7c): the five apps move from 17.1.0 to 18.0.0; one 458x13 strip at (379, 747) on reader pages",
+      "hunks": 18,
+      "artefacts": [
+        "screenshot"
+      ],
+      "scopes": [
+        "/course/localhost:8080",
+        "/topic/localhost:8080/unit-1/topic-01",
+        "/lab/localhost:8080/unit-1/topic-01/book-lab-01",
+        "/lab/localhost:8080/unit-1/topic-01/book-lab-01/Step-01",
+        "/course/harness-fixture",
+        "/topic/harness-fixture/unit-1/topic-01",
+        "/lab/reference-course/topic-07-reference/book-a",
+        "/course/harness-rules",
+        "/lab/harness-fixture/unit-1/topic-01/book-lab-01",
+        "/lab/harness-fixture/unit-1/topic-01/book-lab-01/Step-01",
+        "/lab/harness-fixture/unit-1/topic-01/book-lab-01/Setup",
+        "/notebook/harness-rules/unit-1/topic-01/notebook-01"
+      ],
+      "prs": [],
+      "status": "changelog"
+    },
+    {
+      "rule": null,
+      "title": "CHANGELOG v18.0.0, #589 and #609: the course-rules stack and the one tutors program move which route chunks a page loads (traced by their code)",
+      "hunks": 12,
+      "artefacts": [
+        "network"
+      ],
+      "scopes": [
+        "/"
+      ],
+      "prs": [],
+      "status": "changelog"
+    },
+    {
+      "rule": null,
+      "title": "CHANGELOG v18.0.0, #593: the Validator link in the header moves pixels on these pages (traced to #593 by its code)",
+      "hunks": 9,
+      "artefacts": [
+        "screenshot"
+      ],
+      "scopes": [
+        "/",
+        "/course/harness-rules"
+      ],
+      "prs": [],
+      "status": "changelog"
+    },
+    {
+      "rule": null,
+      "title": "CHANGELOG v18.0.0, #593: the Validator link adds a stop to the header keyboard order (traced to #593 by its code)",
+      "hunks": 7,
+      "artefacts": [
+        "focus"
+      ],
+      "scopes": [
+        "/"
+      ],
+      "prs": [],
+      "status": "changelog"
+    },
+    {
+      "rule": null,
+      "title": "CHANGELOG v18.0.0, #616: Node moves to 26.13.1 and every image is rebuilt on that base (image-manifest declared by #616)",
+      "hunks": 4,
+      "artefacts": [
+        "image-manifest"
+      ],
+      "scopes": [
+        "reader/base",
+        "catalogue/base",
+        "live/base",
+        "time/base"
+      ],
+      "prs": [],
+      "status": "changelog"
+    },
+    {
+      "rule": null,
+      "title": "CHANGELOG v18.0.0, #643: dompurify 3.5.1 for CVE-2026-144292 (sbom declared by #643)",
+      "hunks": 4,
+      "artefacts": [
+        "sbom"
+      ],
+      "scopes": [
+        "reader/dompurify",
+        "catalogue/dompurify",
+        "live/dompurify",
+        "time/dompurify"
+      ],
+      "prs": [],
+      "status": "changelog"
+    },
+    {
+      "rule": null,
+      "title": "CHANGELOG v18.0.0 release cut (3c6c9df): the four apps move from 17.1.0 to 18.0.0",
+      "hunks": 4,
+      "artefacts": [
+        "sbom"
+      ],
+      "scopes": [
+        "reader/tutors-reader",
+        "catalogue/tutors-catalogue",
+        "live/tutors-live",
+        "time/tutors-time"
+      ],
+      "prs": [],
+      "status": "changelog"
+    },
+    {
+      "rule": null,
+      "title": "CHANGELOG v18.0.0, #605: half the reader requests under the same traffic, as the __data.json reloads are gone (traced to #605 by its code)",
+      "hunks": 2,
+      "artefacts": [
+        "metrics"
+      ],
+      "scopes": [
+        "reader/http_request_duration_seconds_count",
+        "reader/http_requests_total"
+      ],
+      "prs": [],
+      "status": "changelog"
+    },
+    {
+      "rule": null,
+      "title": "CHANGELOG v18.0.0, #605: half the info-level request lines under the same traffic, as the __data.json reloads are gone (traced to #605 by its code)",
+      "hunks": 1,
+      "artefacts": [
+        "logs"
+      ],
+      "scopes": [
+        "reader/info"
+      ],
+      "prs": [],
+      "status": "changelog"
+    }
+  ],
+  "manual": [
+    {
+      "scope": "/",
+      "path": "/",
+      "artefacts": [
+        "dom",
+        "screenshot",
+        "focus"
+      ],
+      "hunks": 28,
+      "why": "intended change a person must see (dom)"
+    },
+    {
+      "scope": "/course/harness-rules",
+      "path": "/course/harness-rules",
+      "artefacts": [
+        "dom",
+        "screenshot"
+      ],
+      "hunks": 12,
+      "why": "intended change a person must see (dom)"
+    },
+    {
+      "scope": "/course/harness-fixture",
+      "path": "/course/harness-fixture",
+      "artefacts": [
+        "dom",
+        "screenshot"
+      ],
+      "hunks": 7,
+      "why": "intended change a person must see (dom)"
+    },
+    {
+      "scope": "/course/localhost:8080",
+      "path": "/course/localhost:8080",
+      "artefacts": [
+        "dom",
+        "screenshot"
+      ],
+      "hunks": 2,
+      "why": "intended change a person must see (dom)"
+    },
+    {
+      "scope": "/lab/harness-fixture/unit-1/topic-01/book-lab-01",
+      "path": "/lab/harness-fixture/unit-1/topic-01/book-lab-01",
+      "artefacts": [
+        "dom",
+        "screenshot"
+      ],
+      "hunks": 2,
+      "why": "intended change a person must see (dom)"
+    }
+  ]
+}
