@@ -13,25 +13,23 @@
 # Empty is the normal state: `claims: []`.
 # The five claims for tutors-release-harness#38 (the untracked 2026-09-18 build) expired with 17.0.0, which replaced
 # that build; four matched nothing on 15 Oct 2026 and the fifth would hide a 17.0.0 difference. Removed in 1.40.0.
+# The three claims for issue #131 (Netlify Cache-Control, the 17.0.0-rc.1 focus walk) expired with 17.0.1 and matched
+# nothing beside 18.0.0 on 14 Dec 2026. Removed in 1.67.2.
 claims:
-  # Netlify serves production without the `Cache-Control: public, max-age=31536000, immutable` that the release images
-  # send for SvelteKit's hashed assets: the apps' netlify.toml sets it on `/build/*`, but SvelteKit serves them from
-  # `/_app/immutable/*`. The assets are only cached for less long. Fixed by tutors-sdk/tutors-mono-repo#500, which
-  # reaches production with the next release: the claim expires once the recorded release is 17.0.1 or later. Rollback
-  # issue tutors-sdk/tutors-release-harness#131.
+  # Since 18.0.0 the reader is static files that work out who is signed in from the browser (mono-repo #605, Rules
+  # 0770-0771): a signed-in reader asks GET /actor, and a course page reports the visit with POST /api/courses/visit
+  # (packages/svelte/connect: courseVisit returns early in anonymous mode). The release run records the reader with
+  # PUBLIC_ANON_MODE=TRUE (compose.harness.yaml x-env), and tutors.dev runs with sign-in on, so production makes both
+  # requests on reference:course and reference:note and the recording makes neither. Before 18.0.0 the actor was read
+  # on the server, and post-deploy had stood down since 25 Nov (no recorded release run), so this first showed on
+  # 14 Dec 2026 (rollback issue #131). A difference of configuration, not of code: the build name proves production
+  # serves 0d83a7c, the recorded 18.0.0. Needed while post-deploy compares the anonymous recording with signed-in
+  # production; review it at the next major.
   - artefact: network
-    scope: "GET /_app/immutable/**"
-    reason: "Issue #131: Netlify omits the immutable Cache-Control on /_app/immutable/* that the release images send; fixed by tutors-sdk/tutors-mono-repo#500"
-    until: "17.0.1"
-  # The keyboard order the recorded 17.0.0-rc.1 run kept for reference:topic and reference:lab began at the card the
-  # journey had just clicked, not at the top: before 1.48.4 the walk blurred and pressed Tab, and a blur leaves Tab's
-  # starting point where focus was. Since 1.48.4 production is walked from the top, so these two pages differ from the
-  # recording without any change in production (issue #131). The next release is recorded with 1.48.4 or later.
-  - artefact: focus
-    scope: "reference:topic"
-    reason: "Issue #131: the recorded 17.0.0-rc.1 walked reference:topic from the clicked card (harness before 1.48.4), production is walked from the top"
-    until: "17.0.1"
-  - artefact: focus
-    scope: "reference:lab"
-    reason: "Issue #131: the recorded 17.0.0-rc.1 walked reference:lab from the clicked card (harness before 1.48.4), production is walked from the top"
-    until: "17.0.1"
+    scope: "GET /actor"
+    reason: "Issue #131: tutors.dev has sign-in on, the recorded 18.0.0 reader is anonymous; since mono-repo #605 a signed-in reader asks GET /actor from the browser"
+    until: "19.0.0"
+  - artefact: network
+    scope: "POST /api/courses/visit"
+    reason: "Issue #131: tutors.dev has sign-in on, the recorded 18.0.0 reader is anonymous; a signed-in reader reports the course visit, an anonymous one does not"
+    until: "19.0.0"
