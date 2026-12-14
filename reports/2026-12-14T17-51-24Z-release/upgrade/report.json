@@ -1,28 +1,28 @@
 {
   "schemaVersion": 1,
   "harness": {
-    "version": "1.39.1",
-    "gitSha": "f484596ba717294aa2e6fb64b755b5789251a696",
-    "contractVersion": "1.39.0"
+    "version": "1.67.3",
+    "gitSha": "5124c6a44e729bbbb5e6a71d3bd85eb49d0926de",
+    "contractVersion": "1.67.3"
   },
-  "harnessVersion": "1.39.1",
+  "harnessVersion": "1.67.3",
   "mode": "upgrade",
   "substrate": "compose",
-  "ranAt": "2026-10-16T07:02:27.508Z",
+  "ranAt": "2026-12-14T17:39:53.926Z",
   "now": "2026-09-16T09:05:00.000Z",
   "runs": 1,
   "sides": {
     "a": {
-      "reader": "quay.io/tutors-sdk/tutors-reader:17.0.0",
-      "catalogue": "quay.io/tutors-sdk/tutors-catalogue:17.0.0",
-      "live": "quay.io/tutors-sdk/tutors-live:17.0.0",
-      "time": "quay.io/tutors-sdk/tutors-time:17.0.0"
+      "reader": "quay.io/tutors-sdk/tutors-reader:18.0.0",
+      "catalogue": "quay.io/tutors-sdk/tutors-catalogue:18.0.0",
+      "live": "quay.io/tutors-sdk/tutors-live:18.0.0",
+      "time": "quay.io/tutors-sdk/tutors-time:18.0.0"
     },
     "b": {
-      "reader": "quay.io/tutors-sdk/tutors-reader:sha-c867ee8",
-      "catalogue": "quay.io/tutors-sdk/tutors-catalogue:sha-c867ee8",
-      "live": "quay.io/tutors-sdk/tutors-live:sha-c867ee8",
-      "time": "quay.io/tutors-sdk/tutors-time:sha-c867ee8"
+      "reader": "quay.io/tutors-sdk/tutors-reader:sha-378ff0d",
+      "catalogue": "quay.io/tutors-sdk/tutors-catalogue:sha-378ff0d",
+      "live": "quay.io/tutors-sdk/tutors-live:sha-378ff0d",
+      "time": "quay.io/tutors-sdk/tutors-time:sha-378ff0d"
     }
   },
   "provenance": {
@@ -30,42 +30,42 @@
       "summary": "pulled+verified",
       "images": {
         "reader": {
-          "ref": "quay.io/tutors-sdk/tutors-reader:17.0.0",
-          "id": "sha256:abdbbf48bdaa8867cf970bf780df734196bdbb25c3f1ce6e358b1a0c5b4d36a7",
-          "digest": "sha256:15e3aa22476d608db97e05917b1990ade0a7871e7ec6e113da5fec741b427233",
-          "revision": "432d46864626ce14e07eb7715e0408c643ca906a",
-          "version": "17.0.0-rc.1",
-          "created": "2026-10-14T11:22:23.868Z",
+          "ref": "quay.io/tutors-sdk/tutors-reader:18.0.0",
+          "id": "sha256:8da4f2fa4a464c71a1577a80dd2f253f02f89f73eabaff8a81f1ff41dca6c5c3",
+          "digest": "sha256:8da4f2fa4a464c71a1577a80dd2f253f02f89f73eabaff8a81f1ff41dca6c5c3",
+          "revision": "0d83a7c25e592cbb37b24791f271304d3e18cb88",
+          "version": "18.0.0",
+          "created": "2026-12-12T20:02:07.270Z",
           "provenance": "pulled+verified",
           "verifiedIdentity": "^https://github.com/tutors-sdk/tutors-mono-repo/\\.github/workflows/image-build\\.yml@"
         },
         "catalogue": {
-          "ref": "quay.io/tutors-sdk/tutors-catalogue:17.0.0",
-          "id": "sha256:b3e0c40b6430ecd6ac154972584252a179abb99412e1b1deeaa0a6c2e64966e3",
-          "digest": "sha256:e9f2764654cb074d7dd4412ca163bf4c2666870444d5520361d5425bda4cec0b",
-          "revision": "432d46864626ce14e07eb7715e0408c643ca906a",
-          "version": "17.0.0-rc.1",
-          "created": "2026-10-14T11:22:20.481Z",
+          "ref": "quay.io/tutors-sdk/tutors-catalogue:18.0.0",
+          "id": "sha256:53c906238539cea748c8d5030643cc30af8e6dc88904d1a8f093d37963e7b229",
+          "digest": "sha256:53c906238539cea748c8d5030643cc30af8e6dc88904d1a8f093d37963e7b229",
+          "revision": "0d83a7c25e592cbb37b24791f271304d3e18cb88",
+          "version": "18.0.0-rc.1",
+          "created": "2026-12-12T18:21:57.969Z",
           "provenance": "pulled+verified",
           "verifiedIdentity": "^https://github.com/tutors-sdk/tutors-mono-repo/\\.github/workflows/image-build\\.yml@"
         },
         "live": {
-          "ref": "quay.io/tutors-sdk/tutors-live:17.0.0",
-          "id": "sha256:a5ac0ab5beba43906f3b94f74531fa8588d82c8efa38eb07070969981181bf80",
-          "digest": "sha256:52740e55cfa7e7db3b2944137caada4e876990b937f1034c0c5e79796054f8a0",
-          "revision": "432d46864626ce14e07eb7715e0408c643ca906a",
-          "version": "17.0.0-rc.1",
-          "created": "2026-10-14T11:22:19.078Z",
+          "ref": "quay.io/tutors-sdk/tutors-live:18.0.0",
+          "id": "sha256:819daf9a5fd6f5774d961709b9c23096b100fc658f91d4443c7dd7ec1febf207",
+          "digest": "sha256:819daf9a5fd6f5774d961709b9c23096b100fc658f91d4443c7dd7ec1febf207",
+          "revision": "0d83a7c25e592cbb37b24791f271304d3e18cb88",
+          "version": "18.0.0-rc.1",
+          "created": "2026-12-12T18:22:03.389Z",
           "provenance": "pulled+verified",
           "verifiedIdentity": "^https://github.com/tutors-sdk/tutors-mono-repo/\\.github/workflows/image-build\\.yml@"
         },
         "time": {
-          "ref": "quay.io/tutors-sdk/tutors-time:17.0.0",
-          "id": "sha256:abd5fc2e4e4a8b7e35bd54c9fe8ec9fbc3e07fc797e6fe27c67b7a66108f4708",
-          "digest": "sha256:d0a9f4a2f4624038ecea3629d1a536567756d458410bee43b45e060d738d195d",
-          "revision": "432d46864626ce14e07eb7715e0408c643ca906a",
-          "version": "17.0.0-rc.1",
-          "created": "2026-10-14T11:22:24.942Z",
+          "ref": "quay.io/tutors-sdk/tutors-time:18.0.0",
+          "id": "sha256:2822cfcb89c346cbf92464c0ec336f3aa72bf62da376f8651e46b4af709a81b9",
+          "digest": "sha256:2822cfcb89c346cbf92464c0ec336f3aa72bf62da376f8651e46b4af709a81b9",
+          "revision": "0d83a7c25e592cbb37b24791f271304d3e18cb88",
+          "version": "18.0.0-rc.1",
+          "created": "2026-12-12T18:21:58.326Z",
           "provenance": "pulled+verified",
           "verifiedIdentity": "^https://github.com/tutors-sdk/tutors-mono-repo/\\.github/workflows/image-build\\.yml@"
         }
@@ -75,42 +75,42 @@
       "summary": "pulled+verified",
       "images": {
         "reader": {
-          "ref": "quay.io/tutors-sdk/tutors-reader:sha-c867ee8",
-          "id": "sha256:be673b49220b7a1aa115b39f744eda4307f1ed75908f2fb5d9000a716e0c9319",
-          "digest": "sha256:d72750b7cc2f11aa0cb60226f8fbcd434cbb07da9a867715a98c897426b757e0",
-          "revision": "c867ee87107a603c3d1ea34be9ff70beab119ee2",
-          "version": "sha-c867ee8",
-          "created": "2026-10-15T18:34:37.622Z",
+          "ref": "quay.io/tutors-sdk/tutors-reader:sha-378ff0d",
+          "id": "sha256:3f0c7c67318f4a713ef75ed272a09329bec0a11ca17e37ee0858aa7c0bdc0f74",
+          "digest": "sha256:3f0c7c67318f4a713ef75ed272a09329bec0a11ca17e37ee0858aa7c0bdc0f74",
+          "revision": "378ff0d7f9e36813f0f859a9d7475cef960b1cbe",
+          "version": "sha-378ff0d",
+          "created": "2026-12-14T15:13:13.067Z",
           "provenance": "pulled+verified",
           "verifiedIdentity": "^https://github.com/tutors-sdk/tutors-mono-repo/\\.github/workflows/image-build\\.yml@"
         },
         "catalogue": {
-          "ref": "quay.io/tutors-sdk/tutors-catalogue:sha-c867ee8",
-          "id": "sha256:f1d28c0514584f800803bc63218578b6c40d6c956f42340a0cad75bfc1437375",
-          "digest": "sha256:21ce90483d4de95247f85c1e2593ac7caedd87adb65215367805bc9e638eae3d",
-          "revision": "c867ee87107a603c3d1ea34be9ff70beab119ee2",
-          "version": "sha-c867ee8",
-          "created": "2026-10-15T18:34:44.840Z",
+          "ref": "quay.io/tutors-sdk/tutors-catalogue:sha-378ff0d",
+          "id": "sha256:8b304458ff8085373720e7b331fc0aecc39e88c1866ed333595ed72f409666c6",
+          "digest": "sha256:8b304458ff8085373720e7b331fc0aecc39e88c1866ed333595ed72f409666c6",
+          "revision": "378ff0d7f9e36813f0f859a9d7475cef960b1cbe",
+          "version": "sha-378ff0d",
+          "created": "2026-12-14T16:05:55.599Z",
           "provenance": "pulled+verified",
           "verifiedIdentity": "^https://github.com/tutors-sdk/tutors-mono-repo/\\.github/workflows/image-build\\.yml@"
         },
         "live": {
-          "ref": "quay.io/tutors-sdk/tutors-live:sha-c867ee8",
-          "id": "sha256:6b4be9be9d2f24f03dedda79e3c57136a2149df025f361943fa4178dc3942192",
-          "digest": "sha256:5aee8b0d07dc699002d64e28f2cf42c28045c64d3d9e638ff32bc432021cc51a",
-          "revision": "c867ee87107a603c3d1ea34be9ff70beab119ee2",
-          "version": "sha-c867ee8",
-          "created": "2026-10-15T18:34:44.976Z",
+          "ref": "quay.io/tutors-sdk/tutors-live:sha-378ff0d",
+          "id": "sha256:5ef6196d84636b7ec43a13f657b6e91ff4b419d74b81d7649fe998c3395fc93a",
+          "digest": "sha256:5ef6196d84636b7ec43a13f657b6e91ff4b419d74b81d7649fe998c3395fc93a",
+          "revision": "378ff0d7f9e36813f0f859a9d7475cef960b1cbe",
+          "version": "sha-378ff0d",
+          "created": "2026-12-14T15:13:01.351Z",
           "provenance": "pulled+verified",
           "verifiedIdentity": "^https://github.com/tutors-sdk/tutors-mono-repo/\\.github/workflows/image-build\\.yml@"
         },
         "time": {
-          "ref": "quay.io/tutors-sdk/tutors-time:sha-c867ee8",
-          "id": "sha256:ff56e666b2a6beb441c8d4408bb189fadac58c2878d2f827d554be84c0b4a983",
-          "digest": "sha256:13b46ba247e41534e91796cfde73f929d086e62f633501cc6b22c4475eb919f3",
-          "revision": "c867ee87107a603c3d1ea34be9ff70beab119ee2",
-          "version": "sha-c867ee8",
-          "created": "2026-10-15T18:34:52.082Z",
+          "ref": "quay.io/tutors-sdk/tutors-time:sha-378ff0d",
+          "id": "sha256:798e486eab0099452b35dd3bcc8aabd47fbef789aedca25a5f86d00e8e05b1a5",
+          "digest": "sha256:798e486eab0099452b35dd3bcc8aabd47fbef789aedca25a5f86d00e8e05b1a5",
+          "revision": "378ff0d7f9e36813f0f859a9d7475cef960b1cbe",
+          "version": "sha-378ff0d",
+          "created": "2026-12-14T15:13:04.234Z",
           "provenance": "pulled+verified",
           "verifiedIdentity": "^https://github.com/tutors-sdk/tutors-mono-repo/\\.github/workflows/image-build\\.yml@"
         }
@@ -120,21 +120,84 @@
   "verdict": "pass",
   "reasons": [
     "the candidate rolled in under load with no failed request",
+    "4 difference(s) between a and b outside the rollout, judged by release mode",
     "NOT COLLECTED: vulns of reader, catalogue, live, time on side a: grype is not installed (https://github.com/anchore/grype#installation, or set HARNESS_VULN_CMD to another scanner, e.g. trivy)",
     "NOT COLLECTED: vulns of reader, catalogue, live, time on side b: grype is not installed (https://github.com/anchore/grype#installation, or set HARNESS_VULN_CMD to another scanner, e.g. trivy)"
   ],
   "compare": {
     "hunks": [
       {
-        "id": "timing:reader:home:1",
-        "artefact": "timing",
+        "id": "console:reader:home:1",
+        "artefact": "console",
         "scope": "reader:home",
         "path": "/",
         "severity": "info",
-        "summary": "reader:home TTFB median 11ms → 37ms (+236%); 1 run(s), need 3 to judge. Raise --runs"
+        "summary": "reader:home: console message gone on b",
+        "detail": "error: Failed to load resource: net::ERR_NETWORK_CHANGED: {{origin}}/_app/immutable/chunks/B9mTCPRa.js"
       },
       {
-        "id": "vulns:reader/not-collected:2",
+        "id": "console:reader:home:2",
+        "artefact": "console",
+        "scope": "reader:home",
+        "path": "/",
+        "severity": "info",
+        "summary": "reader:home: console message gone on b",
+        "detail": "error: Failed to load resource: net::ERR_NETWORK_CHANGED: {{origin}}/_app/immutable/chunks/C0eOGYt-.js"
+      },
+      {
+        "id": "console:reader:home:3",
+        "artefact": "console",
+        "scope": "reader:home",
+        "path": "/",
+        "severity": "info",
+        "summary": "reader:home: console message gone on b",
+        "detail": "error: Failed to load resource: net::ERR_NETWORK_CHANGED: {{origin}}/_app/immutable/chunks/CMgVEFcD.js"
+      },
+      {
+        "id": "console:reader:home:4",
+        "artefact": "console",
+        "scope": "reader:home",
+        "path": "/",
+        "severity": "info",
+        "summary": "reader:home: console message gone on b",
+        "detail": "error: Failed to load resource: net::ERR_NETWORK_CHANGED: {{origin}}/_app/immutable/chunks/D9qOXpGN.js"
+      },
+      {
+        "id": "console:reader:home:5",
+        "artefact": "console",
+        "scope": "reader:home",
+        "path": "/",
+        "severity": "info",
+        "summary": "reader:home: console message gone on b",
+        "detail": "error: Failed to load resource: net::ERR_NETWORK_CHANGED: {{origin}}/_app/immutable/chunks/DLaH4-us.js"
+      },
+      {
+        "id": "console:reader:home:6",
+        "artefact": "console",
+        "scope": "reader:home",
+        "path": "/",
+        "severity": "info",
+        "summary": "reader:home: console message gone on b",
+        "detail": "error: Failed to load resource: net::ERR_NETWORK_CHANGED: {{origin}}/_app/immutable/chunks/lXKr-AiD.js"
+      },
+      {
+        "id": "console:reader:home:7",
+        "artefact": "console",
+        "scope": "reader:home",
+        "path": "/",
+        "severity": "info",
+        "summary": "reader:home: console message gone on b",
+        "detail": "error: Failed to load resource: net::ERR_NETWORK_CHANGED: {{origin}}/_app/immutable/nodes/24.DlFpsSUi.js"
+      },
+      {
+        "id": "sbom:reader/node:8",
+        "artefact": "sbom",
+        "scope": "reader/node",
+        "severity": "fail",
+        "summary": "reader: package bumped: node 26.13.1 → 26.14.0"
+      },
+      {
+        "id": "vulns:reader/not-collected:9",
         "artefact": "vulns",
         "scope": "reader/not-collected",
         "severity": "info",
@@ -142,7 +205,14 @@
         "detail": "a: grype is not installed (https://github.com/anchore/grype#installation, or set HARNESS_VULN_CMD to another scanner, e.g. trivy)\nb: grype is not installed (https://github.com/anchore/grype#installation, or set HARNESS_VULN_CMD to another scanner, e.g. trivy)"
       },
       {
-        "id": "vulns:catalogue/not-collected:3",
+        "id": "sbom:catalogue/node:10",
+        "artefact": "sbom",
+        "scope": "catalogue/node",
+        "severity": "fail",
+        "summary": "catalogue: package bumped: node 26.13.1 → 26.14.0"
+      },
+      {
+        "id": "vulns:catalogue/not-collected:11",
         "artefact": "vulns",
         "scope": "catalogue/not-collected",
         "severity": "info",
@@ -150,7 +220,14 @@
         "detail": "a: grype is not installed (https://github.com/anchore/grype#installation, or set HARNESS_VULN_CMD to another scanner, e.g. trivy)\nb: grype is not installed (https://github.com/anchore/grype#installation, or set HARNESS_VULN_CMD to another scanner, e.g. trivy)"
       },
       {
-        "id": "vulns:live/not-collected:4",
+        "id": "sbom:live/node:12",
+        "artefact": "sbom",
+        "scope": "live/node",
+        "severity": "fail",
+        "summary": "live: package bumped: node 26.13.1 → 26.14.0"
+      },
+      {
+        "id": "vulns:live/not-collected:13",
         "artefact": "vulns",
         "scope": "live/not-collected",
         "severity": "info",
@@ -158,7 +235,14 @@
         "detail": "a: grype is not installed (https://github.com/anchore/grype#installation, or set HARNESS_VULN_CMD to another scanner, e.g. trivy)\nb: grype is not installed (https://github.com/anchore/grype#installation, or set HARNESS_VULN_CMD to another scanner, e.g. trivy)"
       },
       {
-        "id": "vulns:time/not-collected:5",
+        "id": "sbom:time/node:14",
+        "artefact": "sbom",
+        "scope": "time/node",
+        "severity": "fail",
+        "summary": "time: package bumped: node 26.13.1 → 26.14.0"
+      },
+      {
+        "id": "vulns:time/not-collected:15",
         "artefact": "vulns",
         "scope": "time/not-collected",
         "severity": "info",
@@ -166,7 +250,7 @@
         "detail": "a: grype is not installed (https://github.com/anchore/grype#installation, or set HARNESS_VULN_CMD to another scanner, e.g. trivy)\nb: grype is not installed (https://github.com/anchore/grype#installation, or set HARNESS_VULN_CMD to another scanner, e.g. trivy)"
       },
       {
-        "id": "runtime:runtime/summary:6",
+        "id": "runtime:runtime/summary:16",
         "artefact": "runtime",
         "scope": "runtime/summary",
         "severity": "info",
@@ -174,197 +258,276 @@
         "detail": "catalogue: a — uid 1001:0, caps none, root fs ro, /tmp rw, no-new-privileges, seccomp filter\n           b — uid 1001:0, caps none, root fs ro, /tmp rw, no-new-privileges, seccomp filter\nlive: a — uid 1001:0, caps none, root fs ro, /tmp rw, no-new-privileges, seccomp filter\n      b — uid 1001:0, caps none, root fs ro, /tmp rw, no-new-privileges, seccomp filter\nreader: a — uid 1001:0, caps none, root fs ro, /tmp rw, no-new-privileges, seccomp filter\n        b — uid 1001:0, caps none, root fs ro, /tmp rw, no-new-privileges, seccomp filter\nreader-auth: a — uid 1001:0, caps none, root fs ro, /tmp rw, no-new-privileges, seccomp filter\n             b — uid 1001:0, caps none, root fs ro, /tmp rw, no-new-privileges, seccomp filter\ntime: a — uid 1001:0, caps none, root fs ro, /tmp rw, no-new-privileges, seccomp filter\n      b — uid 1001:0, caps none, root fs ro, /tmp rw, no-new-privileges, seccomp filter"
       },
       {
-        "id": "startup:startup/not-collected:7",
+        "id": "startup:startup/not-collected:17",
         "artefact": "startup",
         "scope": "startup/not-collected",
         "severity": "info",
         "summary": "NOT COLLECTED: startup time on side a: switched off with --startup-restarts 0"
       },
       {
-        "id": "startup:startup/not-collected:8",
+        "id": "startup:startup/not-collected:18",
         "artefact": "startup",
         "scope": "startup/not-collected",
         "severity": "info",
         "summary": "NOT COLLECTED: startup time on side b: switched off with --startup-restarts 0"
       },
       {
-        "id": "image-hardening:reader/healthcheck:9",
+        "id": "image-hardening:reader/unrecorded-base:19",
         "artefact": "image-hardening",
-        "scope": "reader/healthcheck",
+        "scope": "reader/unrecorded-base",
         "severity": "info",
-        "summary": "reader: declares no HEALTHCHECK (production too)",
+        "summary": "reader: records no base image (no org.opencontainers.image.base.name label), so a base that moved upstream reads as a rebuild no PR declared (production too)",
         "level": "informing"
       },
       {
-        "id": "image-hardening:catalogue/healthcheck:10",
+        "id": "image-hardening:catalogue/unrecorded-base:20",
         "artefact": "image-hardening",
-        "scope": "catalogue/healthcheck",
+        "scope": "catalogue/unrecorded-base",
         "severity": "info",
-        "summary": "catalogue: declares no HEALTHCHECK (production too)",
+        "summary": "catalogue: records no base image (no org.opencontainers.image.base.name label), so a base that moved upstream reads as a rebuild no PR declared (production too)",
         "level": "informing"
       },
       {
-        "id": "image-hardening:live/healthcheck:11",
+        "id": "image-hardening:live/unrecorded-base:21",
         "artefact": "image-hardening",
-        "scope": "live/healthcheck",
+        "scope": "live/unrecorded-base",
         "severity": "info",
-        "summary": "live: declares no HEALTHCHECK (production too)",
+        "summary": "live: records no base image (no org.opencontainers.image.base.name label), so a base that moved upstream reads as a rebuild no PR declared (production too)",
         "level": "informing"
       },
       {
-        "id": "image-hardening:time/healthcheck:12",
+        "id": "image-hardening:time/unrecorded-base:22",
         "artefact": "image-hardening",
-        "scope": "time/healthcheck",
+        "scope": "time/unrecorded-base",
         "severity": "info",
-        "summary": "time: declares no HEALTHCHECK (production too)",
+        "summary": "time: records no base image (no org.opencontainers.image.base.name label), so a base that moved upstream reads as a rebuild no PR declared (production too)",
         "level": "informing"
       },
       {
-        "id": "build-provenance:reader/slsa:13",
+        "id": "build-provenance:reader/summary:23",
         "artefact": "build-provenance",
-        "scope": "reader/slsa",
+        "scope": "reader/summary",
         "severity": "info",
-        "summary": "reader: carries no SLSA provenance verified under the publishing identity on d72750b7cc2f (production too)",
-        "level": "informing"
+        "summary": "reader: build-provenance holds on b: SLSA provenance v1 by .github/workflows/image-build.yml@refs/heads/main"
       },
       {
-        "id": "build-provenance:catalogue/slsa:14",
+        "id": "build-provenance:catalogue/summary:24",
         "artefact": "build-provenance",
-        "scope": "catalogue/slsa",
+        "scope": "catalogue/summary",
         "severity": "info",
-        "summary": "catalogue: carries no SLSA provenance verified under the publishing identity on 21ce90483d4d (production too)",
-        "level": "informing"
+        "summary": "catalogue: build-provenance holds on b: SLSA provenance v1 by .github/workflows/image-build.yml@refs/heads/main"
       },
       {
-        "id": "build-provenance:live/slsa:15",
+        "id": "build-provenance:live/summary:25",
         "artefact": "build-provenance",
-        "scope": "live/slsa",
+        "scope": "live/summary",
         "severity": "info",
-        "summary": "live: carries no SLSA provenance verified under the publishing identity on 5aee8b0d07dc (production too)",
-        "level": "informing"
+        "summary": "live: build-provenance holds on b: SLSA provenance v1 by .github/workflows/image-build.yml@refs/heads/main"
       },
       {
-        "id": "build-provenance:time/slsa:16",
+        "id": "build-provenance:time/summary:26",
         "artefact": "build-provenance",
-        "scope": "time/slsa",
+        "scope": "time/summary",
         "severity": "info",
-        "summary": "time: carries no SLSA provenance verified under the publishing identity on 13b46ba247e4 (production too)",
-        "level": "informing"
+        "summary": "time: build-provenance holds on b: SLSA provenance v1 by .github/workflows/image-build.yml@refs/heads/main"
       },
       {
-        "id": "vuln-ceiling:reader/not-evaluated:17",
+        "id": "vuln-ceiling:reader/not-evaluated:27",
         "artefact": "vuln-ceiling",
         "scope": "reader/not-evaluated",
         "severity": "info",
         "summary": "reader: vuln-ceiling could not be evaluated on b: no vulnerability scan: grype is not installed (https://github.com/anchore/grype#installation, or set HARNESS_VULN_CMD to another scanner, e.g. trivy)"
       },
       {
-        "id": "vuln-ceiling:catalogue/not-evaluated:18",
+        "id": "vuln-ceiling:catalogue/not-evaluated:28",
         "artefact": "vuln-ceiling",
         "scope": "catalogue/not-evaluated",
         "severity": "info",
         "summary": "catalogue: vuln-ceiling could not be evaluated on b: no vulnerability scan: grype is not installed (https://github.com/anchore/grype#installation, or set HARNESS_VULN_CMD to another scanner, e.g. trivy)"
       },
       {
-        "id": "vuln-ceiling:live/not-evaluated:19",
+        "id": "vuln-ceiling:live/not-evaluated:29",
         "artefact": "vuln-ceiling",
         "scope": "live/not-evaluated",
         "severity": "info",
         "summary": "live: vuln-ceiling could not be evaluated on b: no vulnerability scan: grype is not installed (https://github.com/anchore/grype#installation, or set HARNESS_VULN_CMD to another scanner, e.g. trivy)"
       },
       {
-        "id": "vuln-ceiling:time/not-evaluated:20",
+        "id": "vuln-ceiling:time/not-evaluated:30",
         "artefact": "vuln-ceiling",
         "scope": "time/not-evaluated",
         "severity": "info",
         "summary": "time: vuln-ceiling could not be evaluated on b: no vulnerability scan: grype is not installed (https://github.com/anchore/grype#installation, or set HARNESS_VULN_CMD to another scanner, e.g. trivy)"
       },
       {
-        "id": "asset-graph:reader:21",
+        "id": "asset-graph:reader:31",
         "artefact": "asset-graph",
         "scope": "reader",
         "severity": "info",
-        "summary": "reader: the asset graph changed: 111 → 111 immutable requests (JS 92 → 92, CSS 19 → 19), 1.1 MB → 1.1 MB; 0 network and 0 headers difference(s) are this churn",
+        "summary": "reader: the asset graph changed: 119 → 119 immutable requests (JS 100 → 100, CSS 19 → 19), 694 KB → 697 KB; 0 network and 0 headers difference(s) are this churn",
         "level": "informing"
       },
       {
-        "id": "slo:reader-availability/not-evaluated:22",
+        "id": "slo:reader-availability/not-evaluated:32",
         "artefact": "slo",
         "scope": "reader-availability/not-evaluated",
         "severity": "info",
-        "summary": "reader-availability: not evaluated on b: 4 request(s) from its /metrics across the journeys, fewer than 20"
+        "summary": "reader-availability: not evaluated on b: 2 request(s) from its /metrics across the journeys, fewer than 20"
       },
       {
-        "id": "slo:reader-latency/not-evaluated:23",
+        "id": "slo:reader-latency/not-evaluated:33",
         "artefact": "slo",
         "scope": "reader-latency/not-evaluated",
         "severity": "info",
-        "summary": "reader-latency: not evaluated on b: 4 request(s) from its /metrics across the journeys, fewer than 20"
+        "summary": "reader-latency: not evaluated on b: 2 request(s) from its /metrics across the journeys, fewer than 20"
       },
       {
-        "id": "slo:catalogue-availability/not-evaluated:24",
+        "id": "slo:catalogue-availability/not-evaluated:34",
         "artefact": "slo",
         "scope": "catalogue-availability/not-evaluated",
         "severity": "info",
-        "summary": "catalogue-availability: not evaluated on b: its /metrics across the journeys carries no availability SLI for catalogue"
+        "summary": "catalogue-availability: not evaluated on b: 0 request(s) from its /metrics across the journeys, fewer than 20"
       },
       {
-        "id": "slo:catalogue-latency/not-evaluated:25",
+        "id": "slo:catalogue-latency/not-evaluated:35",
         "artefact": "slo",
         "scope": "catalogue-latency/not-evaluated",
         "severity": "info",
-        "summary": "catalogue-latency: not evaluated on b: its /metrics across the journeys carries no latency SLI for catalogue"
+        "summary": "catalogue-latency: not evaluated on b: 0 request(s) from its /metrics across the journeys, fewer than 20"
       },
       {
-        "id": "slo:live-availability/not-evaluated:26",
+        "id": "slo:live-availability/not-evaluated:36",
         "artefact": "slo",
         "scope": "live-availability/not-evaluated",
         "severity": "info",
-        "summary": "live-availability: not evaluated on b: its /metrics across the journeys carries no availability SLI for live"
+        "summary": "live-availability: not evaluated on b: 0 request(s) from its /metrics across the journeys, fewer than 20"
       },
       {
-        "id": "slo:live-latency/not-evaluated:27",
+        "id": "slo:live-latency/not-evaluated:37",
         "artefact": "slo",
         "scope": "live-latency/not-evaluated",
         "severity": "info",
-        "summary": "live-latency: not evaluated on b: its /metrics across the journeys carries no latency SLI for live"
+        "summary": "live-latency: not evaluated on b: 0 request(s) from its /metrics across the journeys, fewer than 20"
       },
       {
-        "id": "slo:time-availability/not-evaluated:28",
+        "id": "slo:time-availability/not-evaluated:38",
         "artefact": "slo",
         "scope": "time-availability/not-evaluated",
         "severity": "info",
-        "summary": "time-availability: not evaluated on b: its /metrics across the journeys carries no availability SLI for time"
+        "summary": "time-availability: not evaluated on b: 0 request(s) from its /metrics across the journeys, fewer than 20"
       },
       {
-        "id": "slo:time-latency/not-evaluated:29",
+        "id": "slo:time-latency/not-evaluated:39",
         "artefact": "slo",
         "scope": "time-latency/not-evaluated",
         "severity": "info",
-        "summary": "time-latency: not evaluated on b: its /metrics across the journeys carries no latency SLI for time"
+        "summary": "time-latency: not evaluated on b: 0 request(s) from its /metrics across the journeys, fewer than 20"
+      },
+      {
+        "id": "secrets-in-response:summary:40",
+        "artefact": "secrets-in-response",
+        "scope": "summary",
+        "severity": "info",
+        "summary": "secrets-in-response holds on b: no secret-shaped value in the accessibility tree, document headers, response URLs, console or HTML and JSON bodies of 5 page capture(s)"
       },
       {
         "id": "upgrade:rollout:1",
         "artefact": "upgrade",
         "scope": "rollout",
         "severity": "info",
-        "summary": "901 requests through the rollout, none failed; switched at 17.1s"
+        "summary": "901 requests through the rollout, none failed; switched at 16.8s"
       }
     ],
     "matches": [
       {
         "hunk": {
-          "id": "timing:reader:home:1",
-          "artefact": "timing",
+          "id": "console:reader:home:1",
+          "artefact": "console",
           "scope": "reader:home",
           "path": "/",
           "severity": "info",
-          "summary": "reader:home TTFB median 11ms → 37ms (+236%); 1 run(s), need 3 to judge. Raise --runs"
+          "summary": "reader:home: console message gone on b",
+          "detail": "error: Failed to load resource: net::ERR_NETWORK_CHANGED: {{origin}}/_app/immutable/chunks/B9mTCPRa.js"
         }
       },
       {
         "hunk": {
-          "id": "vulns:reader/not-collected:2",
+          "id": "console:reader:home:2",
+          "artefact": "console",
+          "scope": "reader:home",
+          "path": "/",
+          "severity": "info",
+          "summary": "reader:home: console message gone on b",
+          "detail": "error: Failed to load resource: net::ERR_NETWORK_CHANGED: {{origin}}/_app/immutable/chunks/C0eOGYt-.js"
+        }
+      },
+      {
+        "hunk": {
+          "id": "console:reader:home:3",
+          "artefact": "console",
+          "scope": "reader:home",
+          "path": "/",
+          "severity": "info",
+          "summary": "reader:home: console message gone on b",
+          "detail": "error: Failed to load resource: net::ERR_NETWORK_CHANGED: {{origin}}/_app/immutable/chunks/CMgVEFcD.js"
+        }
+      },
+      {
+        "hunk": {
+          "id": "console:reader:home:4",
+          "artefact": "console",
+          "scope": "reader:home",
+          "path": "/",
+          "severity": "info",
+          "summary": "reader:home: console message gone on b",
+          "detail": "error: Failed to load resource: net::ERR_NETWORK_CHANGED: {{origin}}/_app/immutable/chunks/D9qOXpGN.js"
+        }
+      },
+      {
+        "hunk": {
+          "id": "console:reader:home:5",
+          "artefact": "console",
+          "scope": "reader:home",
+          "path": "/",
+          "severity": "info",
+          "summary": "reader:home: console message gone on b",
+          "detail": "error: Failed to load resource: net::ERR_NETWORK_CHANGED: {{origin}}/_app/immutable/chunks/DLaH4-us.js"
+        }
+      },
+      {
+        "hunk": {
+          "id": "console:reader:home:6",
+          "artefact": "console",
+          "scope": "reader:home",
+          "path": "/",
+          "severity": "info",
+          "summary": "reader:home: console message gone on b",
+          "detail": "error: Failed to load resource: net::ERR_NETWORK_CHANGED: {{origin}}/_app/immutable/chunks/lXKr-AiD.js"
+        }
+      },
+      {
+        "hunk": {
+          "id": "console:reader:home:7",
+          "artefact": "console",
+          "scope": "reader:home",
+          "path": "/",
+          "severity": "info",
+          "summary": "reader:home: console message gone on b",
+          "detail": "error: Failed to load resource: net::ERR_NETWORK_CHANGED: {{origin}}/_app/immutable/nodes/24.DlFpsSUi.js"
+        }
+      },
+      {
+        "hunk": {
+          "id": "sbom:reader/node:8",
+          "artefact": "sbom",
+          "scope": "reader/node",
+          "severity": "fail",
+          "summary": "reader: package bumped: node 26.13.1 → 26.14.0"
+        }
+      },
+      {
+        "hunk": {
+          "id": "vulns:reader/not-collected:9",
           "artefact": "vulns",
           "scope": "reader/not-collected",
           "severity": "info",
@@ -374,7 +537,16 @@
       },
       {
         "hunk": {
-          "id": "vulns:catalogue/not-collected:3",
+          "id": "sbom:catalogue/node:10",
+          "artefact": "sbom",
+          "scope": "catalogue/node",
+          "severity": "fail",
+          "summary": "catalogue: package bumped: node 26.13.1 → 26.14.0"
+        }
+      },
+      {
+        "hunk": {
+          "id": "vulns:catalogue/not-collected:11",
           "artefact": "vulns",
           "scope": "catalogue/not-collected",
           "severity": "info",
@@ -384,7 +556,16 @@
       },
       {
         "hunk": {
-          "id": "vulns:live/not-collected:4",
+          "id": "sbom:live/node:12",
+          "artefact": "sbom",
+          "scope": "live/node",
+          "severity": "fail",
+          "summary": "live: package bumped: node 26.13.1 → 26.14.0"
+        }
+      },
+      {
+        "hunk": {
+          "id": "vulns:live/not-collected:13",
           "artefact": "vulns",
           "scope": "live/not-collected",
           "severity": "info",
@@ -394,7 +575,16 @@
       },
       {
         "hunk": {
-          "id": "vulns:time/not-collected:5",
+          "id": "sbom:time/node:14",
+          "artefact": "sbom",
+          "scope": "time/node",
+          "severity": "fail",
+          "summary": "time: package bumped: node 26.13.1 → 26.14.0"
+        }
+      },
+      {
+        "hunk": {
+          "id": "vulns:time/not-collected:15",
           "artefact": "vulns",
           "scope": "time/not-collected",
           "severity": "info",
@@ -404,7 +594,7 @@
       },
       {
         "hunk": {
-          "id": "runtime:runtime/summary:6",
+          "id": "runtime:runtime/summary:16",
           "artefact": "runtime",
           "scope": "runtime/summary",
           "severity": "info",
@@ -414,7 +604,7 @@
       },
       {
         "hunk": {
-          "id": "startup:startup/not-collected:7",
+          "id": "startup:startup/not-collected:17",
           "artefact": "startup",
           "scope": "startup/not-collected",
           "severity": "info",
@@ -423,7 +613,7 @@
       },
       {
         "hunk": {
-          "id": "startup:startup/not-collected:8",
+          "id": "startup:startup/not-collected:18",
           "artefact": "startup",
           "scope": "startup/not-collected",
           "severity": "info",
@@ -432,87 +622,83 @@
       },
       {
         "hunk": {
-          "id": "image-hardening:reader/healthcheck:9",
+          "id": "image-hardening:reader/unrecorded-base:19",
           "artefact": "image-hardening",
-          "scope": "reader/healthcheck",
+          "scope": "reader/unrecorded-base",
           "severity": "info",
-          "summary": "reader: declares no HEALTHCHECK (production too)",
+          "summary": "reader: records no base image (no org.opencontainers.image.base.name label), so a base that moved upstream reads as a rebuild no PR declared (production too)",
           "level": "informing"
         }
       },
       {
         "hunk": {
-          "id": "image-hardening:catalogue/healthcheck:10",
+          "id": "image-hardening:catalogue/unrecorded-base:20",
           "artefact": "image-hardening",
-          "scope": "catalogue/healthcheck",
+          "scope": "catalogue/unrecorded-base",
           "severity": "info",
-          "summary": "catalogue: declares no HEALTHCHECK (production too)",
+          "summary": "catalogue: records no base image (no org.opencontainers.image.base.name label), so a base that moved upstream reads as a rebuild no PR declared (production too)",
           "level": "informing"
         }
       },
       {
         "hunk": {
-          "id": "image-hardening:live/healthcheck:11",
+          "id": "image-hardening:live/unrecorded-base:21",
           "artefact": "image-hardening",
-          "scope": "live/healthcheck",
+          "scope": "live/unrecorded-base",
           "severity": "info",
-          "summary": "live: declares no HEALTHCHECK (production too)",
+          "summary": "live: records no base image (no org.opencontainers.image.base.name label), so a base that moved upstream reads as a rebuild no PR declared (production too)",
           "level": "informing"
         }
       },
       {
         "hunk": {
-          "id": "image-hardening:time/healthcheck:12",
+          "id": "image-hardening:time/unrecorded-base:22",
           "artefact": "image-hardening",
-          "scope": "time/healthcheck",
+          "scope": "time/unrecorded-base",
           "severity": "info",
-          "summary": "time: declares no HEALTHCHECK (production too)",
+          "summary": "time: records no base image (no org.opencontainers.image.base.name label), so a base that moved upstream reads as a rebuild no PR declared (production too)",
           "level": "informing"
         }
       },
       {
         "hunk": {
-          "id": "build-provenance:reader/slsa:13",
+          "id": "build-provenance:reader/summary:23",
           "artefact": "build-provenance",
-          "scope": "reader/slsa",
+          "scope": "reader/summary",
           "severity": "info",
-          "summary": "reader: carries no SLSA provenance verified under the publishing identity on d72750b7cc2f (production too)",
-          "level": "informing"
+          "summary": "reader: build-provenance holds on b: SLSA provenance v1 by .github/workflows/image-build.yml@refs/heads/main"
         }
       },
       {
         "hunk": {
-          "id": "build-provenance:catalogue/slsa:14",
+          "id": "build-provenance:catalogue/summary:24",
           "artefact": "build-provenance",
-          "scope": "catalogue/slsa",
+          "scope": "catalogue/summary",
           "severity": "info",
-          "summary": "catalogue: carries no SLSA provenance verified under the publishing identity on 21ce90483d4d (production too)",
-          "level": "informing"
+          "summary": "catalogue: build-provenance holds on b: SLSA provenance v1 by .github/workflows/image-build.yml@refs/heads/main"
         }
       },
       {
         "hunk": {
-          "id": "build-provenance:live/slsa:15",
+          "id": "build-provenance:live/summary:25",
           "artefact": "build-provenance",
-          "scope": "live/slsa",
+          "scope": "live/summary",
           "severity": "info",
-          "summary": "live: carries no SLSA provenance verified under the publishing identity on 5aee8b0d07dc (production too)",
-          "level": "informing"
+          "summary": "live: build-provenance holds on b: SLSA provenance v1 by .github/workflows/image-build.yml@refs/heads/main"
         }
       },
       {
         "hunk": {
-          "id": "build-provenance:time/slsa:16",
+          "id": "build-provenance:time/summary:26",
           "artefact": "build-provenance",
-          "scope": "time/slsa",
+          "scope": "time/summary",
           "severity": "info",
-          "summary": "time: carries no SLSA provenance verified under the publishing identity on 13b46ba247e4 (production too)",
-          "level": "informing"
+          "summary": "time: build-provenance holds on b: SLSA provenance v1 by .github/workflows/image-build.yml@refs/heads/main"
         }
       },
       {
         "hunk": {
-          "id": "vuln-ceiling:reader/not-evaluated:17",
+          "id": "vuln-ceiling:reader/not-evaluated:27",
           "artefact": "vuln-ceiling",
           "scope": "reader/not-evaluated",
           "severity": "info",
@@ -521,7 +707,7 @@
       },
       {
         "hunk": {
-          "id": "vuln-ceiling:catalogue/not-evaluated:18",
+          "id": "vuln-ceiling:catalogue/not-evaluated:28",
           "artefact": "vuln-ceiling",
           "scope": "catalogue/not-evaluated",
           "severity": "info",
@@ -530,7 +716,7 @@
       },
       {
         "hunk": {
-          "id": "vuln-ceiling:live/not-evaluated:19",
+          "id": "vuln-ceiling:live/not-evaluated:29",
           "artefact": "vuln-ceiling",
           "scope": "live/not-evaluated",
           "severity": "info",
@@ -539,7 +725,7 @@
       },
       {
         "hunk": {
-          "id": "vuln-ceiling:time/not-evaluated:20",
+          "id": "vuln-ceiling:time/not-evaluated:30",
           "artefact": "vuln-ceiling",
           "scope": "time/not-evaluated",
           "severity": "info",
@@ -548,84 +734,93 @@
       },
       {
         "hunk": {
-          "id": "asset-graph:reader:21",
+          "id": "asset-graph:reader:31",
           "artefact": "asset-graph",
           "scope": "reader",
           "severity": "info",
-          "summary": "reader: the asset graph changed: 111 → 111 immutable requests (JS 92 → 92, CSS 19 → 19), 1.1 MB → 1.1 MB; 0 network and 0 headers difference(s) are this churn",
+          "summary": "reader: the asset graph changed: 119 → 119 immutable requests (JS 100 → 100, CSS 19 → 19), 694 KB → 697 KB; 0 network and 0 headers difference(s) are this churn",
           "level": "informing"
         }
       },
       {
         "hunk": {
-          "id": "slo:reader-availability/not-evaluated:22",
+          "id": "slo:reader-availability/not-evaluated:32",
           "artefact": "slo",
           "scope": "reader-availability/not-evaluated",
           "severity": "info",
-          "summary": "reader-availability: not evaluated on b: 4 request(s) from its /metrics across the journeys, fewer than 20"
+          "summary": "reader-availability: not evaluated on b: 2 request(s) from its /metrics across the journeys, fewer than 20"
         }
       },
       {
         "hunk": {
-          "id": "slo:reader-latency/not-evaluated:23",
+          "id": "slo:reader-latency/not-evaluated:33",
           "artefact": "slo",
           "scope": "reader-latency/not-evaluated",
           "severity": "info",
-          "summary": "reader-latency: not evaluated on b: 4 request(s) from its /metrics across the journeys, fewer than 20"
+          "summary": "reader-latency: not evaluated on b: 2 request(s) from its /metrics across the journeys, fewer than 20"
         }
       },
       {
         "hunk": {
-          "id": "slo:catalogue-availability/not-evaluated:24",
+          "id": "slo:catalogue-availability/not-evaluated:34",
           "artefact": "slo",
           "scope": "catalogue-availability/not-evaluated",
           "severity": "info",
-          "summary": "catalogue-availability: not evaluated on b: its /metrics across the journeys carries no availability SLI for catalogue"
+          "summary": "catalogue-availability: not evaluated on b: 0 request(s) from its /metrics across the journeys, fewer than 20"
         }
       },
       {
         "hunk": {
-          "id": "slo:catalogue-latency/not-evaluated:25",
+          "id": "slo:catalogue-latency/not-evaluated:35",
           "artefact": "slo",
           "scope": "catalogue-latency/not-evaluated",
           "severity": "info",
-          "summary": "catalogue-latency: not evaluated on b: its /metrics across the journeys carries no latency SLI for catalogue"
+          "summary": "catalogue-latency: not evaluated on b: 0 request(s) from its /metrics across the journeys, fewer than 20"
         }
       },
       {
         "hunk": {
-          "id": "slo:live-availability/not-evaluated:26",
+          "id": "slo:live-availability/not-evaluated:36",
           "artefact": "slo",
           "scope": "live-availability/not-evaluated",
           "severity": "info",
-          "summary": "live-availability: not evaluated on b: its /metrics across the journeys carries no availability SLI for live"
+          "summary": "live-availability: not evaluated on b: 0 request(s) from its /metrics across the journeys, fewer than 20"
         }
       },
       {
         "hunk": {
-          "id": "slo:live-latency/not-evaluated:27",
+          "id": "slo:live-latency/not-evaluated:37",
           "artefact": "slo",
           "scope": "live-latency/not-evaluated",
           "severity": "info",
-          "summary": "live-latency: not evaluated on b: its /metrics across the journeys carries no latency SLI for live"
+          "summary": "live-latency: not evaluated on b: 0 request(s) from its /metrics across the journeys, fewer than 20"
         }
       },
       {
         "hunk": {
-          "id": "slo:time-availability/not-evaluated:28",
+          "id": "slo:time-availability/not-evaluated:38",
           "artefact": "slo",
           "scope": "time-availability/not-evaluated",
           "severity": "info",
-          "summary": "time-availability: not evaluated on b: its /metrics across the journeys carries no availability SLI for time"
+          "summary": "time-availability: not evaluated on b: 0 request(s) from its /metrics across the journeys, fewer than 20"
         }
       },
       {
         "hunk": {
-          "id": "slo:time-latency/not-evaluated:29",
+          "id": "slo:time-latency/not-evaluated:39",
           "artefact": "slo",
           "scope": "time-latency/not-evaluated",
           "severity": "info",
-          "summary": "time-latency: not evaluated on b: its /metrics across the journeys carries no latency SLI for time"
+          "summary": "time-latency: not evaluated on b: 0 request(s) from its /metrics across the journeys, fewer than 20"
+        }
+      },
+      {
+        "hunk": {
+          "id": "secrets-in-response:summary:40",
+          "artefact": "secrets-in-response",
+          "scope": "summary",
+          "severity": "info",
+          "summary": "secrets-in-response holds on b: no secret-shaped value in the accessibility tree, document headers, response URLs, console or HTML and JSON bodies of 5 page capture(s)"
         }
       },
       {
@@ -634,11 +829,40 @@
           "artefact": "upgrade",
           "scope": "rollout",
           "severity": "info",
-          "summary": "901 requests through the rollout, none failed; switched at 17.1s"
+          "summary": "901 requests through the rollout, none failed; switched at 16.8s"
         }
       }
     ],
-    "unclaimed": [],
+    "unclaimed": [
+      {
+        "id": "sbom:reader/node:8",
+        "artefact": "sbom",
+        "scope": "reader/node",
+        "severity": "fail",
+        "summary": "reader: package bumped: node 26.13.1 → 26.14.0"
+      },
+      {
+        "id": "sbom:catalogue/node:10",
+        "artefact": "sbom",
+        "scope": "catalogue/node",
+        "severity": "fail",
+        "summary": "catalogue: package bumped: node 26.13.1 → 26.14.0"
+      },
+      {
+        "id": "sbom:live/node:12",
+        "artefact": "sbom",
+        "scope": "live/node",
+        "severity": "fail",
+        "summary": "live: package bumped: node 26.13.1 → 26.14.0"
+      },
+      {
+        "id": "sbom:time/node:14",
+        "artefact": "sbom",
+        "scope": "time/node",
+        "severity": "fail",
+        "summary": "time: package bumped: node 26.13.1 → 26.14.0"
+      }
+    ],
     "staleClaims": [],
     "broadUnapproved": []
   },
@@ -646,16 +870,17 @@
     "response-date": 4,
     "request-id": 4,
     "etag": 4,
-    "metrics-process": 602,
-    "metrics-timing-histograms": 4,
+    "metrics-process": 599,
+    "metrics-timing-histograms": 32,
     "third-party-requests": 62,
     "persistence-stub-requests": 0,
     "realtime-rest-fallback-warning": 0,
     "oauth-callback-state": 0,
     "media-range-status": 0,
     "chromium-compute-pressure-policy": 0,
-    "hashed-assets": 222,
-    "footer-tutors-version": 28,
+    "course-media-http2-reset": 0,
+    "hashed-assets": 238,
+    "footer-tutors-version": 20,
     "transport-length": 4,
     "transport-connection": 4,
     "transport-encoding": 0,
@@ -672,17 +897,17 @@
         "requests": 300,
         "failed": 0,
         "serverErrors": 0,
-        "p95": 4.3
+        "p95": 4
       },
       "b": {
         "requests": 601,
         "failed": 0,
         "serverErrors": 0,
-        "p95": 3.5
+        "p95": 3.2
       }
     },
-    "switchedAt": 17105,
-    "durationMs": 47295
+    "switchedAt": 16758,
+    "durationMs": 47032
   },
   "imageArtefacts": {
     "a": {
@@ -690,12 +915,12 @@
         "manifest": {
           "collected": true,
           "source": "docker image inspect",
-          "summary": "10 layers, 309.2 MB, USER 1001, ports 3000/tcp"
+          "summary": "9 layers, 116.5 MB, USER 1001, ports 3000/tcp"
         },
         "sbom": {
           "collected": true,
           "source": "cosign attestation (signature verified)",
-          "summary": "134 distinct package(s)"
+          "summary": "144 distinct package(s)"
         },
         "vulns": {
           "collected": false,
@@ -706,12 +931,12 @@
         "manifest": {
           "collected": true,
           "source": "docker image inspect",
-          "summary": "10 layers, 274.2 MB, USER 1001, ports 3000/tcp"
+          "summary": "9 layers, 102.3 MB, USER 1001, ports 3000/tcp"
         },
         "sbom": {
           "collected": true,
           "source": "cosign attestation (signature verified)",
-          "summary": "134 distinct package(s)"
+          "summary": "135 distinct package(s)"
         },
         "vulns": {
           "collected": false,
@@ -722,12 +947,12 @@
         "manifest": {
           "collected": true,
           "source": "docker image inspect",
-          "summary": "10 layers, 274.5 MB, USER 1001, ports 3000/tcp"
+          "summary": "9 layers, 102.4 MB, USER 1001, ports 3000/tcp"
         },
         "sbom": {
           "collected": true,
           "source": "cosign attestation (signature verified)",
-          "summary": "134 distinct package(s)"
+          "summary": "135 distinct package(s)"
         },
         "vulns": {
           "collected": false,
@@ -738,12 +963,12 @@
         "manifest": {
           "collected": true,
           "source": "docker image inspect",
-          "summary": "10 layers, 285.2 MB, USER 1001, ports 3000/tcp"
+          "summary": "9 layers, 102.7 MB, USER 1001, ports 3000/tcp"
         },
         "sbom": {
           "collected": true,
           "source": "cosign attestation (signature verified)",
-          "summary": "143 distinct package(s)"
+          "summary": "135 distinct package(s)"
         },
         "vulns": {
           "collected": false,
@@ -756,12 +981,12 @@
         "manifest": {
           "collected": true,
           "source": "docker image inspect",
-          "summary": "10 layers, 308.9 MB, USER 1001, ports 3000/tcp"
+          "summary": "9 layers, 118.5 MB, USER 1001, ports 3000/tcp"
         },
         "sbom": {
           "collected": true,
           "source": "cosign attestation (signature verified)",
-          "summary": "134 distinct package(s)"
+          "summary": "144 distinct package(s)"
         },
         "vulns": {
           "collected": false,
@@ -772,12 +997,12 @@
         "manifest": {
           "collected": true,
           "source": "docker image inspect",
-          "summary": "10 layers, 274.2 MB, USER 1001, ports 3000/tcp"
+          "summary": "9 layers, 104.3 MB, USER 1001, ports 3000/tcp"
         },
         "sbom": {
           "collected": true,
           "source": "cosign attestation (signature verified)",
-          "summary": "134 distinct package(s)"
+          "summary": "135 distinct package(s)"
         },
         "vulns": {
           "collected": false,
@@ -788,12 +1013,12 @@
         "manifest": {
           "collected": true,
           "source": "docker image inspect",
-          "summary": "10 layers, 274.5 MB, USER 1001, ports 3000/tcp"
+          "summary": "9 layers, 104.4 MB, USER 1001, ports 3000/tcp"
         },
         "sbom": {
           "collected": true,
           "source": "cosign attestation (signature verified)",
-          "summary": "134 distinct package(s)"
+          "summary": "135 distinct package(s)"
         },
         "vulns": {
           "collected": false,
@@ -804,18 +1029,28 @@
         "manifest": {
           "collected": true,
           "source": "docker image inspect",
-          "summary": "10 layers, 285.2 MB, USER 1001, ports 3000/tcp"
+          "summary": "9 layers, 104.6 MB, USER 1001, ports 3000/tcp"
         },
         "sbom": {
           "collected": true,
           "source": "cosign attestation (signature verified)",
-          "summary": "143 distinct package(s)"
+          "summary": "135 distinct package(s)"
         },
         "vulns": {
           "collected": false,
           "reason": "grype is not installed (https://github.com/anchore/grype#installation, or set HARNESS_VULN_CMD to another scanner, e.g. trivy)"
         }
       }
+    }
+  },
+  "clock": {
+    "a": {
+      "verdict": "no-evidence",
+      "samples": []
+    },
+    "b": {
+      "verdict": "no-evidence",
+      "samples": []
     }
   },
   "levels": {
@@ -899,6 +1134,12 @@
     },
     "realtime": {
       "level": "informing"
+    },
+    "secrets-in-response": {
+      "level": "informing"
+    },
+    "headers-policy": {
+      "level": "informing"
     }
   },
   "timingControl": {
@@ -906,10 +1147,10 @@
       {
         "journey": "anonymous-student-reads-course",
         "a": [
-          9606
+          8977
         ],
         "b": [
-          9456
+          8563
         ],
         "above": 0,
         "below": 0
@@ -917,8 +1158,31 @@
     ]
   },
   "causes": {
-    "unclaimed": 0,
-    "causes": [],
+    "unclaimed": 4,
+    "causes": [
+      {
+        "id": "2bc87b7a",
+        "key": "sbom: package bumped",
+        "artefact": "sbom",
+        "kind": "package bumped",
+        "hunks": 4,
+        "apps": [
+          "reader",
+          "catalogue",
+          "live",
+          "time"
+        ],
+        "pages": [],
+        "items": [
+          "node"
+        ],
+        "example": {
+          "id": "sbom:reader/node:8",
+          "scope": "reader/node",
+          "summary": "reader: package bumped: node 26.13.1 → 26.14.0"
+        }
+      }
+    ],
     "together": []
   }
 }
