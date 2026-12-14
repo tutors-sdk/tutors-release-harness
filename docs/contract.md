@@ -1,6 +1,6 @@
 # The integration contract
 
-Contract version: `1.67.1`
+Contract version: `1.67.2`
 
 This is what `tutors-sdk/tutors-mono-repo` (or anything else) may build
 against. Everything here is derived from the code, and
@@ -2223,6 +2223,13 @@ tag found. A reader that names a commit none of these match is drift too, and th
 runs it in a `production` job before the A/A, and Main to RC through `harness preview resolve`.
 
 ## Changes
+
+### 1.67.2 (patch; post-deploy claims the signed-in requests production makes since 18.0.0)
+
+The release note is [releases/1.67.2.md](releases/1.67.2.md). A patch to `post-deploy/claims.yaml` only: the three
+claims for issue #131 that expired with 17.0.1 are removed, and two claims cover `GET /actor` and
+`POST /api/courses/visit`, which tutors.dev (sign-in on) makes and the anonymous recorded reader does not since mono-repo
+#605. Outputs, verdicts and exit codes are otherwise unchanged.
 
 ### 1.67.1 (patch; a Main to RC candidate given by hand is judged at its own commit)
 
