@@ -117,6 +117,16 @@ export const declarer = (prs: AttributedPr[], artefact: string): AttributedPr | 
 /** The PRs that wrote a CHANGELOG line naming artefacts, none of them `artefact`: the line missed what moved. */
 export const missedBy = (prs: AttributedPr[], artefact: string): AttributedPr[] => prs.filter((p) => p.declares && !p.declares.artefacts.includes(artefact));
 
+/**
+ * Since 1.67.3: the files a PR changed that can make a difference from production: not those it leaves at the older
+ * tag's own content. On 14 Dec 2026 the 18.0.0 merge-back (#671) was named beside every cause of main against 18.0.0
+ * through its apps' package.json version bumps, which are 18.0.0's own, so no cause could be pinned on one PR.
+ */
+export function movedFiles(p: Pick<PrRisk, "files" | "atBase">): string[] {
+  const at = new Set(p.atBase ?? []);
+  return (p.files ?? []).filter((f) => !at.has(f));
+}
+
 /** The PRs whose files match the cause's paths: most primary files first, then most secondary, then in merge order. */
 export function byPath(c: Pick<Cause, "artefact" | "apps">, prs: PrRisk[]): AttributedPr[] {
   const paths = pathsOf(c);
@@ -124,7 +134,7 @@ export function byPath(c: Pick<Cause, "artefact" | "apps">, prs: PrRisk[]): Attr
   const secondary = paths.secondary.length ? picomatch(paths.secondary, { dot: true }) : () => false;
   return prs
     .map((p, i) => {
-      const live = p.files.filter((f) => !INERT(f));
+      const live = movedFiles(p).filter((f) => !INERT(f));
       const one = live.filter((f) => primary(f)).length;
       return { p, i, one, two: live.filter((f) => !primary(f) && secondary(f)).length };
     })
@@ -152,7 +162,7 @@ export function byRoute(h: Pick<Hunk, "artefact" | "summary">, prs: PrRisk[]): P
   if (h.artefact !== "network") return [];
   const path = REQUEST.exec(h.summary)?.[1]?.replace(/\/+$/, "") || undefined;
   if (!path) return [];
-  return prs.filter((p) => (p.files ?? []).some((f) => {
+  return prs.filter((p) => movedFiles(p).some((f) => {
     const m = ENDPOINT.exec(f);
     return !!m && routePattern(m[1] ?? "").test(path);
   }));
