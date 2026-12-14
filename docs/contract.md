@@ -1,6 +1,6 @@
 # The integration contract
 
-Contract version: `1.67.2`
+Contract version: `1.67.3`
 
 This is what `tutors-sdk/tutors-mono-repo` (or anything else) may build
 against. Everything here is derived from the code, and
@@ -2223,6 +2223,13 @@ tag found. A reader that names a commit none of these match is drift too, and th
 runs it in a `production` job before the A/A, and Main to RC through `harness preview resolve`.
 
 ## Changes
+
+### 1.67.3 (patch; a release merged back is not named for what production already ships)
+
+The release note is [releases/1.67.3.md](releases/1.67.3.md). A patch: `harness changes` records, per PR, the files it
+leaves at the older tag's own content (`atBase` in changes.json, optional), and attribution by path and by route skips
+them. A squashed merge-back of a release (mono-repo #671) is then no longer named beside every cause of main against that
+release. Verdicts and exit codes are unchanged; a cause can now be pinned on one PR where it could not.
 
 ### 1.67.2 (patch; post-deploy claims the signed-in requests production makes since 18.0.0)
 

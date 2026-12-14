@@ -83,6 +83,8 @@ export interface PrRisk {
   author: string;
   firstContribution: boolean;
   files: string[];
+  /** Since 1.67.3: its files that hold the older tag's own content (a release merged back): never a cause's path. */
+  atBase?: string[];
   churn: number;
   hotspotsTouched: string[];
   testDelta: TestDelta;
@@ -447,6 +449,7 @@ export function computeChanges(f: ChangeFacts, o: ComputeOptions): Changes {
       author: u.author.name,
       firstContribution: u.firstContribution,
       files: u.files.map((x) => x.path),
+      ...(u.atBase?.length ? { atBase: u.atBase } : {}),
       churn: sum(u.files.map(lines)),
       hotspotsTouched: touched.get(u) ?? [],
       testDelta: deltas.get(u)!,

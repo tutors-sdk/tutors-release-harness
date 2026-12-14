@@ -49,6 +49,12 @@ export interface Unit {
   firstContribution: boolean;
   /** The direct dependencies its pnpm-lock.yaml change moved. */
   deps: DepChange[];
+  /**
+   * Since 1.67.3: the files it changed that it leaves exactly as they are at the older tag. A merge-back of a release
+   * (mono-repo #671 brought 18.0.0's version bumps and changelog back to main as a squash) changes them on main, yet
+   * they hold production's own content, so they cannot make a difference from production. Absent when there are none.
+   */
+  atBase?: string[];
 }
 
 export interface Release {
@@ -210,6 +216,21 @@ function depsBetween(git: Git, from: string, to: string): DepChange[] | undefine
   return lockDelta(parseLock(before), parseLock(after));
 }
 
+/**
+ * Since 1.67.3: of `paths` (a commit's changed files), those that hold the same content at `sha` as at `base` (both
+ * absent counts as the same). `git diff --name-only base sha` lists those that differ; the rest are the base's own.
+ */
+export function filesAtBase(git: Git, base: string, sha: string, paths: string[]): string[] {
+  if (!paths.length) return [];
+  let differ: Set<string>;
+  try {
+    differ = new Set(git(["diff", "--name-only", "--no-renames", base, sha, "--", ...paths]).split("\n").map((l) => l.trim()).filter(Boolean));
+  } catch {
+    return [];
+  }
+  return paths.filter((p) => !differ.has(p));
+}
+
 /** Read what changed between `a` and `b` (harness or monorepo tag names), with `history` releases before `a`. */
 export function collect(git: Git, o: { a: string; b: string; history: number }): ChangeFacts {
   const refs = { a: resolveTag(git, o.a), b: resolveTag(git, o.b) };
@@ -225,7 +246,8 @@ export function collect(git: Git, o: { a: string; b: string; history: number }):
     const commits = merge ? commitsIn(git, [`${sha}^1..${sha}`]) : [{ sha, author: { name, email }, files: files.map((f) => f.path) }];
     const author = commits[0]?.author ?? { name, email };
     const deps = files.some((f) => f.path === LOCKFILE) ? (depsBetween(git, `${sha}^1`, sha) ?? []) : [];
-    units.push({ sha, pr, title, release, author, files, commits, firstContribution: !isKnown(known, author), deps });
+    const atBase = filesAtBase(git, refs.a, sha, files.map((f) => f.path));
+    units.push({ sha, pr, title, release, author, files, commits, firstContribution: !isKnown(known, author), deps, ...(atBase.length ? { atBase } : {}) });
   }
   const tags = git(["tag", "--list"]).split("\n").filter(Boolean);
   const history = historyRanges(tags, refs.a, o.history).map((r) => ({ ...r, files: parseNumstat(git(["diff", "--numstat", "--no-renames", r.from, r.to])) }));

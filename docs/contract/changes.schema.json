@@ -71,6 +71,7 @@
           "author": { "type": "string", "description": "A fact for trends, never a reason." },
           "firstContribution": { "type": "boolean", "description": "A fact: nothing by this author is reachable from the older tag. Costs nothing on its own." },
           "files": { "type": "array", "items": { "type": "string" } },
+          "atBase": { "type": "array", "items": { "type": "string" }, "description": "Since 1.67.3: its files that hold the older tag's own content (a release merged back); never matched to a cause." },
           "churn": { "type": "integer", "minimum": 0 },
           "hotspotsTouched": { "type": "array", "items": { "type": "string" } },
           "testDelta": {
