@@ -2,6 +2,81 @@
   "schemaVersion": 1,
   "runs": [
     {
+      "id": "2026-12-14T11-24-35Z-release",
+      "mode": "release",
+      "ranAt": "2026-12-14T11:24:35.642Z",
+      "verdict": "fail",
+      "reasons": [
+        "36 unclaimed diff(s)",
+        "11 claim(s) matched nothing and should be removed from the changelog"
+      ],
+      "sides": {
+        "a": {
+          "reader": "quay.io/tutors-sdk/tutors-reader:18.0.0",
+          "catalogue": "quay.io/tutors-sdk/tutors-catalogue:18.0.0",
+          "live": "quay.io/tutors-sdk/tutors-live:18.0.0",
+          "time": "quay.io/tutors-sdk/tutors-time:18.0.0"
+        },
+        "b": {
+          "reader": "quay.io/tutors-sdk/tutors-reader:sha-7d5732a",
+          "catalogue": "quay.io/tutors-sdk/tutors-catalogue:sha-7d5732a",
+          "live": "quay.io/tutors-sdk/tutors-live:sha-7d5732a",
+          "time": "quay.io/tutors-sdk/tutors-time:sha-7d5732a"
+        }
+      },
+      "harnessVersion": "1.67.2",
+      "runUrl": "https://github.com/tutors-sdk/tutors-release-harness/actions/runs/49270213378",
+      "score": {
+        "score": 25,
+        "grade": "D",
+        "normalness": "normal",
+        "manual": 5
+      },
+      "confidence": {
+        "gate": "FAIL",
+        "rcs": null,
+        "band": null,
+        "note": "No RCS: Gate FAIL. The Gate wins: no number talks a FAIL back on. The dimensions are shown for the 5 Whys, not for a decision.",
+        "glance": 2,
+        "scoredBy": "1.67.2"
+      },
+      "changes": {
+        "score": 100,
+        "prs": 0,
+        "risky": 0,
+        "floorBreached": false,
+        "range": "v18.0.0..7d5732ae9d121a18cbe99572f0c106100424c241"
+      },
+      "delta": {
+        "baseline": "18.0.0",
+        "against": {
+          "id": "2026-12-13T18-58-29Z-release",
+          "ranAt": "2026-12-13T18:58:29.070Z",
+          "candidate": "sha-7d5732a",
+          "harnessVersion": "1.67.0"
+        },
+        "new": 0,
+        "gone": 0,
+        "byArtefact": {}
+      },
+      "files": [
+        "2026-12-14T11-24-35Z-release/migration/report.json",
+        "2026-12-14T11-24-35Z-release/migration/report.md",
+        "2026-12-14T11-24-35Z-release/migration/report.html",
+        "2026-12-14T11-24-35Z-release/upgrade/report.json",
+        "2026-12-14T11-24-35Z-release/upgrade/report.md",
+        "2026-12-14T11-24-35Z-release/upgrade/report.html",
+        "2026-12-14T11-24-35Z-release/report.json",
+        "2026-12-14T11-24-35Z-release/report.md",
+        "2026-12-14T11-24-35Z-release/report.html",
+        "2026-12-14T11-24-35Z-release/confidence.json",
+        "2026-12-14T11-24-35Z-release/changes.json",
+        "2026-12-14T11-24-35Z-release/quality.json",
+        "2026-12-14T11-24-35Z-release/scorecard.json",
+        "2026-12-14T11-24-35Z-release/scorecard.md"
+      ]
+    },
+    {
       "id": "2026-12-13T21-32-25Z-release",
       "mode": "release",
       "ranAt": "2026-12-13T21:32:25.363Z",
@@ -4763,89 +4838,6 @@
         "2026-10-15T21-21-41Z-release/quality.json",
         "2026-10-15T21-21-41Z-release/scorecard.json",
         "2026-10-15T21-21-41Z-release/scorecard.md"
-      ]
-    },
-    {
-      "id": "2026-10-15T19-51-41Z-release",
-      "mode": "release",
-      "ranAt": "2026-10-15T19:51:41.408Z",
-      "verdict": "fail",
-      "reasons": [
-        "1 unclaimed diff(s)"
-      ],
-      "sides": {
-        "a": {
-          "reader": "quay.io/tutors-sdk/tutors-reader:17.0.0",
-          "catalogue": "quay.io/tutors-sdk/tutors-catalogue:17.0.0",
-          "live": "quay.io/tutors-sdk/tutors-live:17.0.0",
-          "time": "quay.io/tutors-sdk/tutors-time:17.0.0"
-        },
-        "b": {
-          "reader": "quay.io/tutors-sdk/tutors-reader:sha-c867ee8",
-          "catalogue": "quay.io/tutors-sdk/tutors-catalogue:sha-c867ee8",
-          "live": "quay.io/tutors-sdk/tutors-live:sha-c867ee8",
-          "time": "quay.io/tutors-sdk/tutors-time:sha-c867ee8"
-        }
-      },
-      "harnessVersion": "1.37.4",
-      "runUrl": "https://github.com/tutors-sdk/tutors-release-harness/actions/runs/38795731874",
-      "score": {
-        "score": 85,
-        "grade": "B",
-        "normalness": "normal",
-        "manual": 1
-      },
-      "confidence": {
-        "gate": "FAIL",
-        "rcs": null,
-        "band": null,
-        "note": "No RCS: Gate FAIL. The Gate wins: no number talks a FAIL back on. The dimensions are shown for the 5 Whys, not for a decision.",
-        "glance": 3,
-        "scoredBy": "1.37.4"
-      },
-      "changes": {
-        "score": 27,
-        "prs": 9,
-        "risky": 7,
-        "floorBreached": false,
-        "range": "v17.0.0..c867ee87107a603c3d1ea34be9ff70beab119ee2"
-      },
-      "delta": {
-        "baseline": "17.0.0",
-        "against": {
-          "id": "2026-10-15T18-04-41Z-release",
-          "ranAt": "2026-10-15T18:04:41.578Z",
-          "candidate": "sha-d3d7227",
-          "harnessVersion": "1.37.3"
-        },
-        "new": 0,
-        "gone": 5,
-        "byArtefact": {
-          "network": {
-            "new": 0,
-            "gone": 4
-          },
-          "persistence": {
-            "new": 0,
-            "gone": 1
-          }
-        }
-      },
-      "files": [
-        "2026-10-15T19-51-41Z-release/migration/report.json",
-        "2026-10-15T19-51-41Z-release/migration/report.md",
-        "2026-10-15T19-51-41Z-release/migration/report.html",
-        "2026-10-15T19-51-41Z-release/upgrade/report.json",
-        "2026-10-15T19-51-41Z-release/upgrade/report.md",
-        "2026-10-15T19-51-41Z-release/upgrade/report.html",
-        "2026-10-15T19-51-41Z-release/report.json",
-        "2026-10-15T19-51-41Z-release/report.md",
-        "2026-10-15T19-51-41Z-release/report.html",
-        "2026-10-15T19-51-41Z-release/confidence.json",
-        "2026-10-15T19-51-41Z-release/changes.json",
-        "2026-10-15T19-51-41Z-release/quality.json",
-        "2026-10-15T19-51-41Z-release/scorecard.json",
-        "2026-10-15T19-51-41Z-release/scorecard.md"
       ]
     }
   ]

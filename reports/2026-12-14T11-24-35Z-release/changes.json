@@ -1,0 +1,427 @@
+{
+  "schemaVersion": 1,
+  "a": "18.0.0",
+  "b": "7d5732ae9d121a18cbe99572f0c106100424c241",
+  "refs": {
+    "a": "v18.0.0",
+    "b": "7d5732ae9d121a18cbe99572f0c106100424c241"
+  },
+  "version": "7d5732ae9d121a18cbe99572f0c106100424c241",
+  "repo": "tutors-sdk/tutors-mono-repo",
+  "history": {
+    "asked": 6,
+    "releases": [
+      {
+        "from": "v17.1.0",
+        "to": "v18.0.0"
+      },
+      {
+        "from": "v17.0.0",
+        "to": "v17.1.0"
+      },
+      {
+        "from": "v16.2.2",
+        "to": "v17.0.0"
+      },
+      {
+        "from": "v16.2.1",
+        "to": "v16.2.2"
+      },
+      {
+        "from": "v16.2.0",
+        "to": "v16.2.1"
+      },
+      {
+        "from": "v16.1.8",
+        "to": "v16.2.0"
+      }
+    ]
+  },
+  "score": 100,
+  "lost": 0,
+  "floorBreached": false,
+  "prs": [],
+  "signals": {
+    "churn": {
+      "status": "measured",
+      "apps": [
+        {
+          "app": "reader",
+          "churn": 2,
+          "median": 213.5,
+          "above": false,
+          "history": [
+            318,
+            2135,
+            3795,
+            2,
+            109,
+            94
+          ]
+        },
+        {
+          "app": "catalogue",
+          "churn": 2,
+          "median": 52.5,
+          "above": false,
+          "history": [
+            45,
+            60,
+            206,
+            2,
+            11,
+            73
+          ]
+        },
+        {
+          "app": "live",
+          "churn": 2,
+          "median": 47.5,
+          "above": false,
+          "history": [
+            45,
+            50,
+            308,
+            2,
+            3,
+            73
+          ]
+        },
+        {
+          "app": "time",
+          "churn": 2,
+          "median": 76,
+          "above": false,
+          "history": [
+            45,
+            1088,
+            2177,
+            2,
+            15,
+            107
+          ]
+        }
+      ]
+    },
+    "hotspots": {
+      "status": "measured",
+      "files": [
+        {
+          "path": "packages/svelte/utils/i18n/src/messages/fr.ts",
+          "releases": 5,
+          "weight": 451
+        },
+        {
+          "path": "packages/svelte/utils/i18n/src/messages/es.ts",
+          "releases": 5,
+          "weight": 431
+        },
+        {
+          "path": "packages/svelte/utils/i18n/src/messages/de.ts",
+          "releases": 5,
+          "weight": 417
+        },
+        {
+          "path": "packages/svelte/utils/i18n/src/messages/it.ts",
+          "releases": 5,
+          "weight": 367
+        },
+        {
+          "path": "apps/reader/src/hooks.server.ts",
+          "releases": 5,
+          "weight": 187
+        },
+        {
+          "path": "apps/time/src/hooks.server.ts",
+          "releases": 5,
+          "weight": 60
+        },
+        {
+          "path": "packages/svelte/utils/i18n/src/messages/ga.ts",
+          "releases": 4,
+          "weight": 344
+        },
+        {
+          "path": "packages/svelte/utils/i18n/src/messages/en.ts",
+          "releases": 4,
+          "weight": 343
+        },
+        {
+          "path": "packages/svelte/utils/logger/src/request-logger.ts",
+          "releases": 4,
+          "weight": 224
+        },
+        {
+          "path": "packages/svelte/course/src/course/services/course.svelte.ts",
+          "releases": 4,
+          "weight": 137
+        },
+        {
+          "path": "packages/svelte/course/src/markdown/services/markdown.svelte.ts",
+          "releases": 4,
+          "weight": 117
+        },
+        {
+          "path": "packages/svelte/course/src/course/services/lo-tree.ts",
+          "releases": 4,
+          "weight": 109
+        },
+        {
+          "path": "packages/jsr/tutors-lite/main.ts",
+          "releases": 4,
+          "weight": 53
+        },
+        {
+          "path": "packages/jsr/model/src/utils/markdown-utils.ts",
+          "releases": 4,
+          "weight": 52
+        },
+        {
+          "path": "apps/catalogue/src/hooks.server.ts",
+          "releases": 4,
+          "weight": 47
+        },
+        {
+          "path": "apps/live/src/hooks.server.ts",
+          "releases": 4,
+          "weight": 47
+        },
+        {
+          "path": "packages/svelte/community/src/utils/supabase-client.ts",
+          "releases": 3,
+          "weight": 544
+        },
+        {
+          "path": "packages/svelte/quiz/src/services/quiz-parser.ts",
+          "releases": 3,
+          "weight": 484
+        },
+        {
+          "path": "packages/svelte/ui-components/src/learning-objects/content/whiteboard/WhiteboardViewer.svelte",
+          "releases": 3,
+          "weight": 308
+        },
+        {
+          "path": "packages/svelte/ui-components/src/quiz/QuizQuestion.svelte",
+          "releases": 3,
+          "weight": 298
+        },
+        {
+          "path": "apps/time/src/lib/server/api/moodle.ts",
+          "releases": 3,
+          "weight": 266
+        },
+        {
+          "path": "packages/svelte/community/src/services/presence.svelte.ts",
+          "releases": 3,
+          "weight": 229
+        },
+        {
+          "path": "packages/svelte/ui-navigators/src/CourseNavigation.svelte",
+          "releases": 3,
+          "weight": 227
+        },
+        {
+          "path": "packages/jsr/gen/src/utils/file-utils.ts",
+          "releases": 3,
+          "weight": 168
+        },
+        {
+          "path": "packages/svelte/ui-primitives/src/components/LoContextTreeView.svelte",
+          "releases": 3,
+          "weight": 159
+        },
+        {
+          "path": "packages/svelte/quiz/src/services/quiz-content.ts",
+          "releases": 3,
+          "weight": 158
+        },
+        {
+          "path": "packages/svelte/connect/src/services/connect.svelte.ts",
+          "releases": 3,
+          "weight": 135
+        },
+        {
+          "path": "apps/time/src/lib/server/db/submissionsRepository.ts",
+          "releases": 3,
+          "weight": 132
+        },
+        {
+          "path": "packages/svelte/community/src/services/live.svelte.ts",
+          "releases": 3,
+          "weight": 93
+        },
+        {
+          "path": "apps/reader/src/routes/(course-reader)/+layout.svelte",
+          "releases": 3,
+          "weight": 74
+        },
+        {
+          "path": "packages/svelte/ui-components/src/learning-objects/content/talk/TalkMarp.svelte",
+          "releases": 3,
+          "weight": 70
+        },
+        {
+          "path": "packages/svelte/app-config/src/env.js",
+          "releases": 3,
+          "weight": 60
+        },
+        {
+          "path": "apps/time/src/lib/server/services/AssignmentsSyncService.ts",
+          "releases": 3,
+          "weight": 50
+        },
+        {
+          "path": "packages/svelte/utils/logger/src/index.ts",
+          "releases": 3,
+          "weight": 47
+        },
+        {
+          "path": "apps/reader/src/hooks.client.ts",
+          "releases": 3,
+          "weight": 46
+        },
+        {
+          "path": "packages/jsr/create/src/cli.ts",
+          "releases": 3,
+          "weight": 43
+        },
+        {
+          "path": "packages/jsr/model/src/utils/course-utils.ts",
+          "releases": 3,
+          "weight": 43
+        },
+        {
+          "path": "apps/reader/playwright.config.ts",
+          "releases": 3,
+          "weight": 38
+        },
+        {
+          "path": "packages/svelte/community/src/utils/error-transport.ts",
+          "releases": 3,
+          "weight": 37
+        },
+        {
+          "path": "packages/jsr/gen/src/tutors.ts",
+          "releases": 3,
+          "weight": 36
+        },
+        {
+          "path": "apps/time/src/hooks.client.ts",
+          "releases": 3,
+          "weight": 35
+        },
+        {
+          "path": "apps/reader/src/routes/+layout.server.ts",
+          "releases": 3,
+          "weight": 32
+        },
+        {
+          "path": "apps/time/src/routes/[courseid]/(calendar-lab)/+layout.ts",
+          "releases": 3,
+          "weight": 32
+        },
+        {
+          "path": "apps/time/src/routes/[courseid]/[studentid]/+page.ts",
+          "releases": 3,
+          "weight": 24
+        },
+        {
+          "path": "packages/jsr/gen/src/services/course-builder.ts",
+          "releases": 3,
+          "weight": 21
+        },
+        {
+          "path": "apps/reader/src/app.css",
+          "releases": 3,
+          "weight": 15
+        },
+        {
+          "path": "apps/catalogue/src/hooks.client.ts",
+          "releases": 3,
+          "weight": 14
+        },
+        {
+          "path": "apps/live/src/hooks.client.ts",
+          "releases": 3,
+          "weight": 14
+        },
+        {
+          "path": "apps/catalogue/src/app.css",
+          "releases": 3,
+          "weight": 11
+        },
+        {
+          "path": "apps/live/src/app.css",
+          "releases": 3,
+          "weight": 11
+        }
+      ],
+      "touched": []
+    },
+    "ownership": {
+      "files": []
+    },
+    "orphans": {
+      "diffs": {
+        "status": "measured",
+        "source": "pnpm release:changelog --json",
+        "items": []
+      },
+      "entries": {
+        "status": "not measured",
+        "reason": "CHANGELOG.md at 7d5732ae9d121a18cbe99572f0c106100424c241 has no \"### v7d5732ae9d121a18cbe99572f0c106100424c241\" entries under a product section"
+      }
+    },
+    "tests": {
+      "packages": []
+    },
+    "reviews": {
+      "status": "measured",
+      "reviewed": [],
+      "unreviewed": [],
+      "unknown": [],
+      "problems": [],
+      "direct": []
+    },
+    "dependencies": {
+      "status": "measured",
+      "majorBumps": [],
+      "newPackages": []
+    }
+  },
+  "notMeasured": [
+    {
+      "signal": "orphan entries (a changelog entry with no diff)",
+      "reason": "CHANGELOG.md at 7d5732ae9d121a18cbe99572f0c106100424c241 has no \"### v7d5732ae9d121a18cbe99572f0c106100424c241\" entries under a product section"
+    }
+  ],
+  "changeRisk": {
+    "score": 100,
+    "prs": [],
+    "direct": [],
+    "deductions": [],
+    "gaps": [
+      "orphan entries (a changelog entry with no diff): CHANGELOG.md at 7d5732ae9d121a18cbe99572f0c106100424c241 has no \"### v7d5732ae9d121a18cbe99572f0c106100424c241\" entries under a product section"
+    ],
+    "orphans": 0,
+    "evidence": "changes.json"
+  },
+  "harness": {
+    "version": "1.67.2",
+    "contractVersion": "1.67.2"
+  },
+  "traceability": {
+    "entries": [],
+    "untracedClaims": [
+      "6 (logs reader-auth/{courseId,role}) names #320, not between 18.0.0 and 7d5732ae9d121a18cbe99572f0c106100424c241",
+      "7 (image-manifest */base) names #541, not between 18.0.0 and 7d5732ae9d121a18cbe99572f0c106100424c241",
+      "8 (sbom */node) names #541, not between 18.0.0 and 7d5732ae9d121a18cbe99572f0c106100424c241",
+      "9 (network POST /api/live/activity) names #481, not between 18.0.0 and 7d5732ae9d121a18cbe99572f0c106100424c241",
+      "10 (persistence */realtime_claim_live_publish) names #481, not between 18.0.0 and 7d5732ae9d121a18cbe99572f0c106100424c241",
+      "11 (persistence */realtime_watch) names #481, not between 18.0.0 and 7d5732ae9d121a18cbe99572f0c106100424c241",
+      "12 (network GET /_app/immutable/chunks/\\{\\{hash\\}\\}.js) names #478, #481, not between 18.0.0 and 7d5732ae9d121a18cbe99572f0c106100424c241"
+    ],
+    "evidence": "changes.json and claims.yaml"
+  }
+}
