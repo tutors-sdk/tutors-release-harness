@@ -2240,7 +2240,7 @@ runs it in a `production` job before the A/A, and Main to RC through `harness pr
 
 The release note is [releases/1.68.0.md](releases/1.68.0.md). A minor: `harness reports keep --claims <file>` keeps
 beside a forecast the claims it proposes (`claims-proposed.yaml`, `.json`, `.md`, see [Main to RC](#main-to-rc)), and
-the index entry gains the optional `proposal`. `main-preview.yml` passes main's claims as the run judged them. Verdicts,
+the index entry gains the optional `proposal`. `main-preview.yml` passes main's claims as the run judged them. The ledger also reads each PR's `atBase` from the run's own range, so a window kept before 1.67.3 no longer names a release merged back. Verdicts,
 the Gate and exit codes are unchanged, and the harness still writes to no repository but its own.
 
 ### 1.67.3 (patch; a release merged back is not named for what production already ships)

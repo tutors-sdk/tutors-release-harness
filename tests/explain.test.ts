@@ -44,6 +44,18 @@ describe("the gap, explained", () => {
     ]);
   });
 
+  it("reads which files a PR left at the baseline from the run's own range, so a window kept before 1.67.3 does not name a merge-back (14 Dec, #671) (since 1.68.0)", () => {
+    const mergeBack = pr(671, ["pnpm-lock.yaml", "deploy/k8s/overlays/reader/kustomization.yaml"]);
+    const bump = pr(652, ["pnpm-lock.yaml"]);
+    // kept by 1.67.2: no atBase, so both touch the lockfile and the merge-back, merged first, ties the group
+    const before = run(13, report([]), changes(ui));
+    const old = run(14, report([sbom("node")]), changes(ui, mergeBack, bump));
+    const withBase = { ...mergeBack, atBase: ["pnpm-lock.yaml"] } as PrRisk;
+    const now = run(15, report([sbom("node")]), changes(ui, withBase, bump));
+    const e = explainGap(now, [before, old]);
+    expect(e.contributed.rows).toMatchObject([{ hunks: 1, pinned: true, prs: [{ pr: 652 }], firstSeen: [{ id: "d14" }] }]);
+  });
+
   it("leaves a difference unexplained when no PR merged between the forecasts it appeared between", () => {
     const a = run(10, report([]), changes(ui));
     const b = run(11, report([dom("reader:topic")]), changes(ui));
