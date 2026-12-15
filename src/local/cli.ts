@@ -177,7 +177,7 @@ export function overrideCommand(sub: string | undefined, v: Values): number {
 
 /** Keep a run's report where it outlives the artifact: the store's reports/ directory and its index.json (src/ci/report-archive.ts). */
 export function reportsCommand(sub: string | undefined, v: Values, log: (m: string) => void = (m) => console.log(m)): number {
-  if (sub !== "keep") throw new UsageError("reports keep --dir <run directory | report.json> [--store dir] [--run-url u] [--keep-last n] [--keep-days n] [--rules rules.json] [--migration dir] [--upgrade dir]");
+  if (sub !== "keep") throw new UsageError("reports keep --dir <run directory | report.json> [--store dir] [--run-url u] [--keep-last n] [--keep-days n] [--rules rules.json] [--migration dir] [--upgrade dir] [--claims claims.yaml]");
   const dir = str(v, "dir");
   if (!dir) throw new UsageError("reports keep needs --dir <run directory | report.json>");
   const keepLast = v["keep-last"] === undefined ? undefined : integer(v, "keep-last", 0, 1);
@@ -191,11 +191,13 @@ export function reportsCommand(sub: string | undefined, v: Values, log: (m: stri
     ...(keepDays ? { keepDays } : {}),
     ...(opt("rules") ? { rules: opt("rules")! } : {}),
     ...(opt("migration") ? { migration: opt("migration")! } : {}),
-    ...(opt("upgrade") ? { upgrade: opt("upgrade")! } : {})
+    ...(opt("upgrade") ? { upgrade: opt("upgrade")! } : {}),
+    ...(opt("claims") ? { claims: opt("claims")! } : {})
   });
   const rehearsals = entry.files.filter((f) => /\/(migration|upgrade)\/report\.json$/.test(f)).map((f) => f.split("/")[1]);
   log(`kept ${entry.mode} ${entry.ranAt} (${entry.verdict.toUpperCase()}): reports/${entry.id}/ ${entry.files.length} file(s)${entry.score ? `, score ${entry.score.score} (${entry.score.grade})` : ""}${rehearsals.length ? `, with the ${rehearsals.join(" and ")} rehearsal${rehearsals.length > 1 ? "s" : ""}` : ""}${dropped.length ? `; removed ${dropped.length} older` : ""}`);
   for (const why of notKept) log(`  rehearsal not kept: ${why}`);
+  if (entry.proposal) log(`  claims proposed: ${entry.proposal.added} added, ${entry.proposal.removed} removed, ${entry.proposal.needsPerson} cause(s) need a person${entry.proposal.changed ? "" : " (the claims file is unchanged)"}`);
   return 0;
 }
 

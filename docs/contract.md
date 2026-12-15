@@ -1,6 +1,6 @@
 # The integration contract
 
-Contract version: `1.67.3`
+Contract version: `1.68.0`
 
 This is what `tutors-sdk/tutors-mono-repo` (or anything else) may build
 against. Everything here is derived from the code, and
@@ -2138,6 +2138,18 @@ and it cannot be mistaken for a judged candidate, because it never writes the
   Since 1.20.2 it shows the claims it owes, one draft per cause, where the glance was.
   Since 1.18.0 the quality record the score read is kept beside it (`quality.json`).
   The report pages show the newest at the top.
+- **Claims proposed** (since 1.68.0) beside each kept forecast: `claims-proposed.yaml` is main's
+  `release/claims.yaml` as the run judged it, with one claim appended for each cause whose every difference
+  the ledger of the gap (`src/changes/explain.ts`) puts on a PR, declared in its CHANGELOG line or pinned
+  on it by its code, and the claims production already ships taken out. A claim's scope is the cause's
+  draft from "Claims owed"; its reason names the PR as `PR #n (title)` (a declared cause keeps its CHANGELOG
+  line) and no Rule is guessed. A cause no PR explains, one only partly explained, or one whose narrowest
+  scope would also take another cause's differences, is never claimed: `claims-proposed.json` lists it under
+  `needsPerson` with the ledger's reason, beside `added`, `removed`, `changed` and `claimsSha256` (the sha256
+  of the file judged, so a reader can tell whether main's file has moved since), and `claims-proposed.md`
+  says the same in words for a pull request. The index entry carries `proposal` (the three counts and
+  `changed`). Advisory: nothing that judges reads it. The harness writes to no other repository; the
+  monorepo's own workflow, with its own token, turns the newest proposal into its claims pull request.
 
 ## What the harness does to a pull request
 
@@ -2223,6 +2235,13 @@ tag found. A reader that names a commit none of these match is drift too, and th
 runs it in a `production` job before the A/A, and Main to RC through `harness preview resolve`.
 
 ## Changes
+
+### 1.68.0 (minor; Main to RC proposes the next release's claims)
+
+The release note is [releases/1.68.0.md](releases/1.68.0.md). A minor: `harness reports keep --claims <file>` keeps
+beside a forecast the claims it proposes (`claims-proposed.yaml`, `.json`, `.md`, see [Main to RC](#main-to-rc)), and
+the index entry gains the optional `proposal`. `main-preview.yml` passes main's claims as the run judged them. Verdicts,
+the Gate and exit codes are unchanged, and the harness still writes to no repository but its own.
 
 ### 1.67.3 (patch; a release merged back is not named for what production already ships)
 

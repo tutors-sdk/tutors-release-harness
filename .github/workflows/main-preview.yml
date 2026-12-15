@@ -556,6 +556,9 @@ jobs:
           upgrade="$(find rehearsals/upgrade -path '*-upgrade/report.json' 2>/dev/null | head -1)"
           if [ -n "$migration" ]; then keep_flags+=(--migration "../$(dirname "$migration")"); fi
           if [ -n "$upgrade" ]; then keep_flags+=(--upgrade "../$(dirname "$upgrade")"); fi
+          # Since 1.68.0: main's claims as the run judged them (fetched for changes.json above), so the kept forecast carries
+          # the claims it proposes (claims-proposed.yaml, .json, .md), which the monorepo's claims workflow turns into a PR.
+          if [ -s trace-claims.yaml ]; then keep_flags+=(--claims ../trace-claims.yaml); fi
           (cd harness && pnpm harness reports keep --dir "../$(dirname "$report")" --store ../publish --run-url "$RUN_URL" --keep-last 60 --keep-days 10 "${keep_flags[@]}")
           cat > publish/README.md <<'README'
           # main-preview
@@ -579,6 +582,10 @@ jobs:
             Since 1.20.1 the lead names each cause's PRs: a new cause against the PRs merged since the last forecast.
             Since 1.20.2 it shows the claims owed, one draft per cause to paste into release/claims.yaml, where the
             glance was.
+          - Since 1.68.0 also `claims-proposed.yaml`, `.json` and `.md` beside a forecast: main's release/claims.yaml
+            with a claim added for each cause a PR explains (declared or pinned by its code) and the claims production
+            already ships taken out; causes no PR explains are listed for a person, never claimed. The monorepo's
+            claims workflow reads the newest and opens or updates its claims pull request with it.
 
           See `docs/contract.md`, "Main to RC", on the default branch.
           README
