@@ -83,6 +83,23 @@ describe("engines catch one planted change each", () => {
     expect(hunks[0]!.summary).toContain("response schema");
   });
 
+  it("network: a request made twice on a page is compared occurrence by occurrence, in either arrival order", () => {
+    // A signed-in 18.0.0 page asks GET /actor anonymous, then signed in: identical sides must not read as a schema change.
+    const anonymous = { method: "GET", url: "{{origin}}/actor", status: 200, contentType: "application/json", cacheControl: "", schemaHash: "c5e1bb3a4ca4c6f8" };
+    const signedIn = { ...anonymous, schemaHash: "67631cad1e1f4189" };
+    const a = capture("a");
+    a.journeys[0]!.pages[0]!.network.push({ ...anonymous }, { ...signedIn });
+    const b = capture("b");
+    b.journeys[0]!.pages[0]!.network.push({ ...signedIn }, { ...anonymous });
+    expect(diff(a, b)).toEqual([]);
+
+    const changed = capture("b");
+    changed.journeys[0]!.pages[0]!.network.push({ ...anonymous }, { ...signedIn, schemaHash: "cafebabe" });
+    const hunks = diff(a, changed);
+    expect(hunks).toHaveLength(1);
+    expect(hunks[0]!.summary).toContain("GET /actor response schema changed");
+  });
+
   it("network: a body one side never got to read is not a schema change, but status and content type are still compared", () => {
     const b = capture("b");
     const entry = b.journeys[0]!.pages[0]!.network[1]!;
