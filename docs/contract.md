@@ -1,6 +1,6 @@
 # The integration contract
 
-Contract version: `1.67.3`
+Contract version: `1.67.4`
 
 This is what `tutors-sdk/tutors-mono-repo` (or anything else) may build
 against. Everything here is derived from the code, and
@@ -2223,6 +2223,14 @@ tag found. A reader that names a commit none of these match is drift too, and th
 runs it in a `production` job before the A/A, and Main to RC through `harness preview resolve`.
 
 ## Changes
+
+### 1.67.4 (patch; a request made twice on a page is compared occurrence by occurrence)
+
+The release note is [releases/1.67.4.md](releases/1.67.4.md). A patch to the `network` engine: when a page made the same
+request more than once on both sides, each occurrence is paired with one on the other side (an identical answer first,
+whatever order they arrived in, the rest in arrival order), where every a occurrence was compared with b's last one. An
+A/A of 18.0.0 no longer reads the two `GET /actor` answers of a signed-in page (anonymous, then signed in) as a schema
+change. Outputs and exit codes are unchanged; a real change to one occurrence is still one hunk.
 
 ### 1.67.3 (patch; a release merged back is not named for what production already ships)
 
