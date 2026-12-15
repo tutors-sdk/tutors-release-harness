@@ -2243,6 +2243,14 @@ beside a forecast the claims it proposes (`claims-proposed.yaml`, `.json`, `.md`
 the index entry gains the optional `proposal`. `main-preview.yml` passes main's claims as the run judged them. The ledger also reads each PR's `atBase` from the run's own range, so a window kept before 1.67.3 no longer names a release merged back. Verdicts,
 the Gate and exit codes are unchanged, and the harness still writes to no repository but its own.
 
+### 1.67.4 (patch; a request made twice on a page is compared occurrence by occurrence)
+
+The release note is [releases/1.67.4.md](releases/1.67.4.md). A patch to the `network` engine: when a page made the same
+request more than once on both sides, each occurrence is paired with one on the other side (an identical answer first,
+whatever order they arrived in, the rest in arrival order), where every a occurrence was compared with b's last one. An
+A/A of 18.0.0 no longer reads the two `GET /actor` answers of a signed-in page (anonymous, then signed in) as a schema
+change. Outputs and exit codes are unchanged; a real change to one occurrence is still one hunk.
+
 ### 1.67.3 (patch; a release merged back is not named for what production already ships)
 
 The release note is [releases/1.67.3.md](releases/1.67.3.md). A patch: `harness changes` records, per PR, the files it
