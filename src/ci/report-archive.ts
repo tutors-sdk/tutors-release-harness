@@ -60,10 +60,11 @@ import type { Confidence } from "../score/confidence.ts";
 import { CONFIDENCE_FILE } from "../score/read.ts";
 import { LEAD_CSS, attributionLeadHtml, attributionLeadMarkdown, claimsOwedHtml, claimsOwedMarkdown, deltaLeadHtml, deltaLeadMarkdown, gateLineHtml, scoreLeadHtml, scoreLeadMarkdown } from "../report/lead.ts";
 import { attribute, type Attribution } from "../changes/attribute.ts";
-import { declaredPass, explainGap } from "../changes/explain.ts";
+import { declaredPass, explainGap, type Explanation } from "../changes/explain.ts";
 import { causeKey, foldCauses } from "../report/causes.ts";
 import { rulesRun, unrunRule } from "../report/rules-touched.ts";
 import { draftClaims, type ClaimDraft } from "../claims/draft.ts";
+import { PROPOSED_JSON, PROPOSED_MD, PROPOSED_YAML, proposalMarkdown, proposeClaims, proposedClaimsYaml, sha256, type ClaimsProposal } from "../claims/propose.ts";
 import { deltaCounts, unclaimedDelta, type DeltaLead, type ReportDelta } from "../report/delta.ts";
 import { renderGateSummary } from "../local/tasks.ts";
 import { QUALITY_FILE, parseQualityRecord } from "../a3/quality.ts";
@@ -99,6 +100,11 @@ export interface ReportEntry {
    * baseline. Absent on a run kept before 1.16.1 or of another mode; `against: null` when there was no such run.
    */
   delta?: ReportDelta;
+  /**
+   * Since 1.68.0, forecasts kept with --claims only: the claims proposed beside the run (claims-proposed.yaml, .json,
+   * .md): how many claims it adds and removes, how many causes need a person, and whether the file changed.
+   */
+  proposal?: { added: number; removed: number; needsPerson: number; changed: boolean };
   /** Paths relative to the store's reports/ directory. */
   files: string[];
 }
@@ -170,6 +176,8 @@ export interface KeepOptions {
   /** Since 1.16.0: the migration and upgrade rehearsals of this run, a run directory or its report.json each. */
   migration?: string;
   upgrade?: string;
+  /** Since 1.68.0: the claims file the run judged; a forecast then keeps the claims it proposes beside it. */
+  claims?: string;
 }
 
 export function keepReport(opts: KeepOptions): { entry: ReportEntry; dropped: string[]; notKept: string[] } {
@@ -229,6 +237,10 @@ export function keepReport(opts: KeepOptions): { entry: ReportEntry; dropped: st
     files.push(`${id}/${QUALITY_FILE}`);
   }
 
+  // Since 1.68.0: the claims a forecast proposes, beside it, for the monorepo's claims workflow to read.
+  const proposal = opts.claims && scored ? keepProposal(report, id, before, root, target, opts.claims, scored, attribution, opts.runUrl) : undefined;
+  if (proposal) files.push(...[PROPOSED_YAML, PROPOSED_JSON, PROPOSED_MD].map((f) => `${id}/${f}`));
+
   const card = scorecard(report, readRulePrs(opts.rules));
   writeFileSync(join(target, "scorecard.json"), JSON.stringify(card, null, 2) + "\n");
   writeFileSync(join(target, "scorecard.md"), renderScorecard(card));
@@ -247,6 +259,7 @@ export function keepReport(opts: KeepOptions): { entry: ReportEntry; dropped: st
     ...(scored ? { confidence: confidenceHeadline(scored.confidence) } : {}),
     ...(scored?.changes ? { changes: changesHeadline(scored.changes) } : {}),
     ...(delta ? { delta: delta.delta } : {}),
+    ...(proposal ? { proposal: { added: proposal.added.length, removed: proposal.removed.length, needsPerson: proposal.needsPerson.length, changed: proposal.changed } } : {}),
     files
   };
   const floor = opts.keepDays ? { keepDays: opts.keepDays, now: opts.now ?? Date.now() } : undefined;
@@ -347,6 +360,12 @@ function otherBuild(report: RunReport, id: string, index: ReportIndex, root: str
  */
 export function passExplained(s: Scored, report: RunReport, id: string, index: ReportIndex, root: string): Scored {
   if (!s.confidence.gate.startsWith("FAIL") || !report.compare) return s;
+  const passed = declaredPass(report, explanationOf(report, id, index, root, s.changes));
+  return passed ? { ...s, confidence: { ...s.confidence, gate: "PASS", note: passed } } : s;
+}
+
+/** The run's ledger (src/changes/explain.ts) against the kept release runs of the store. */
+function explanationOf(report: RunReport, id: string, index: ReportIndex, root: string, changes: Changes | undefined): Explanation {
   const history = index.runs
     .filter((r) => r.id !== id && r.mode === "release")
     .flatMap((r) => {
@@ -355,8 +374,35 @@ export function passExplained(s: Scored, report: RunReport, id: string, index: R
       const ch = readJson<Changes>(join(root, r.id, CHANGES_FILE));
       return [{ id: r.id, ranAt: r.ranAt, report: rep, ...(ch && Array.isArray(ch.prs) ? { changes: ch } : {}) }];
     });
-  const passed = declaredPass(report, explainGap({ id, ranAt: report.ranAt, report, ...(s.changes ? { changes: s.changes } : {}) }, history));
-  return passed ? { ...s, confidence: { ...s.confidence, gate: "PASS", note: passed } } : s;
+  return explainGap({ id, ranAt: report.ranAt, report, ...(changes ? { changes } : {}) }, history);
+}
+
+// ---- claims proposed (since 1.68.0) ----------------------------------------------------------------------
+
+/**
+ * Write claims-proposed.yaml, .json and .md beside a kept forecast (src/claims/propose.ts): the claims file it judged
+ * with a claim added for each cause a PR explains and the claims production already ships taken out. A release
+ * candidate, or a run with no unclaimed set, proposes nothing. A claims file that cannot be read is said on stderr and
+ * the run is kept without a proposal: it must not cost the run its record.
+ */
+function keepProposal(report: RunReport, id: string, index: ReportIndex, root: string, target: string, claimsFile: string, s: Scored, attribution: Attribution | undefined, runUrl: string | undefined): ClaimsProposal | undefined {
+  if (report.mode !== "release" || !isForecast(report) || !report.compare) return undefined;
+  let text: string;
+  try {
+    text = readFileSync(resolve(claimsFile), "utf8");
+  } catch (e) {
+    console.error(`claims proposed: ${claimsFile} could not be read (${e instanceof Error ? e.message : String(e)}): the forecast is kept without a proposal`);
+    return undefined;
+  }
+  const drafts = claimsOwed(report, attribution) ?? [];
+  const p = proposeClaims(drafts, explanationOf(report, id, index, root, s.changes));
+  const candidate = tagOf(report.sides?.b?.reader);
+  const yaml = proposedClaimsYaml(text, p, `${candidate} (${report.ranAt.slice(0, 10)})`);
+  const proposal: ClaimsProposal = { schemaVersion: 1, ranAt: report.ranAt, production: tagOf(report.sides?.a?.reader), candidate, claimsSha256: sha256(text), ...p, changed: yaml !== text };
+  writeFileSync(join(target, PROPOSED_YAML), yaml);
+  writeFileSync(join(target, PROPOSED_JSON), `${JSON.stringify(proposal, null, 2)}\n`);
+  writeFileSync(join(target, PROPOSED_MD), proposalMarkdown(proposal, runUrl));
+  return proposal;
 }
 
 // ---- claims owed, in place of the glance on a forecast (since 1.20.2) -------------------------------------
