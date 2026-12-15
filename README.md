@@ -19,5 +19,9 @@ forecast, never a gate or a release record.
   Since 1.20.1 the lead names each cause's PRs: a new cause against the PRs merged since the last forecast.
   Since 1.20.2 it shows the claims owed, one draft per cause to paste into release/claims.yaml, where the
   glance was.
+- Since 1.68.0 also `claims-proposed.yaml`, `.json` and `.md` beside a forecast: main's release/claims.yaml
+  with a claim added for each cause a PR explains (declared or pinned by its code) and the claims production
+  already ships taken out; causes no PR explains are listed for a person, never claimed. The monorepo's
+  claims workflow reads the newest and opens or updates its claims pull request with it.
 
 See `docs/contract.md`, "Main to RC", on the default branch.

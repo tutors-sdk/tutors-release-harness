@@ -1,0 +1,1342 @@
+{
+  "schemaVersion": 1,
+  "a": "18.0.0",
+  "b": "378ff0d7f9e36813f0f859a9d7475cef960b1cbe",
+  "refs": {
+    "a": "v18.0.0",
+    "b": "378ff0d7f9e36813f0f859a9d7475cef960b1cbe"
+  },
+  "version": "378ff0d7f9e36813f0f859a9d7475cef960b1cbe",
+  "repo": "tutors-sdk/tutors-mono-repo",
+  "history": {
+    "asked": 6,
+    "releases": [
+      {
+        "from": "v17.1.0",
+        "to": "v18.0.0"
+      },
+      {
+        "from": "v17.0.0",
+        "to": "v17.1.0"
+      },
+      {
+        "from": "v16.2.2",
+        "to": "v17.0.0"
+      },
+      {
+        "from": "v16.2.1",
+        "to": "v16.2.2"
+      },
+      {
+        "from": "v16.2.0",
+        "to": "v16.2.1"
+      },
+      {
+        "from": "v16.1.8",
+        "to": "v16.2.0"
+      }
+    ]
+  },
+  "score": 31,
+  "lost": 69,
+  "floorBreached": false,
+  "prs": [
+    {
+      "pr": 671,
+      "sha": "f54158c4a62184405cdbc93c4c2b13dfc1c3c1d5",
+      "title": "release: merge 18.0.0 back to main and pin production to it (sbom, image-manifest)",
+      "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/671",
+      "direct": false,
+      "release": false,
+      "author": "Eamonn de Leastar",
+      "firstContribution": false,
+      "files": [
+        "CHANGELOG.md",
+        "apps/catalogue/package.json",
+        "apps/live/package.json",
+        "apps/reader/package.json",
+        "apps/time/package.json",
+        "apps/validator/package.json",
+        "deploy/k8s/overlays/catalogue/kustomization.yaml",
+        "deploy/k8s/overlays/live/kustomization.yaml",
+        "deploy/k8s/overlays/reader/kustomization.yaml",
+        "deploy/k8s/overlays/time/kustomization.yaml",
+        "package.json",
+        "release/claims.yaml",
+        "release/claims/17.1.0.yaml",
+        "release/deployed.json",
+        "tests/generator/claims.yaml"
+      ],
+      "atBase": [
+        "CHANGELOG.md",
+        "apps/catalogue/package.json",
+        "apps/live/package.json",
+        "apps/reader/package.json",
+        "apps/time/package.json",
+        "apps/validator/package.json",
+        "package.json",
+        "release/claims.yaml",
+        "release/claims/17.1.0.yaml",
+        "tests/generator/claims.yaml"
+      ],
+      "churn": 352,
+      "hotspotsTouched": [],
+      "testDelta": {
+        "production": 0,
+        "tests": 27,
+        "ratio": null,
+        "packages": []
+      },
+      "reviewed": true,
+      "points": 10,
+      "deductions": [
+        {
+          "points": 10,
+          "rule": "orphan",
+          "why": "PR #671 changed Infrastructure, Reader, Live, Catalogue, Time, Development but no changelog entry under v378ff0d7f9e36813f0f859a9d7475cef960b1cbe names it",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/671/files#diff-c19c016987c6b7d3f8a014d7e4df17402c3557f0741538318a2b573727ddfff4",
+          "file": "apps/catalogue/package.json",
+          "pr": 671,
+          "author": "Eamonn de Leastar"
+        }
+      ],
+      "declares": {
+        "artefacts": [
+          "sbom",
+          "image-manifest"
+        ],
+        "entry": "release: merge 18.0.0 back to main and pin production to it",
+        "source": "title"
+      }
+    },
+    {
+      "pr": 652,
+      "sha": "e1cd5f0d46b63a736c2b9031dcc04a55925dc3dc",
+      "title": "build(deps): bump Node to 26.14.0 and patch cross-spawn, ws and minimatch advisories (sbom, image-manifest)",
+      "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/652",
+      "direct": false,
+      "release": false,
+      "author": "Leigh Griffin",
+      "firstContribution": false,
+      "files": [
+        "Dockerfile",
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml"
+      ],
+      "churn": 49,
+      "hotspotsTouched": [],
+      "testDelta": {
+        "production": 0,
+        "tests": 0,
+        "ratio": null,
+        "packages": []
+      },
+      "reviewed": true,
+      "points": 0,
+      "deductions": [],
+      "declares": {
+        "artefacts": [
+          "sbom",
+          "image-manifest"
+        ],
+        "entry": "build(deps): bump Node to 26.14.0 and patch cross-spawn, ws and minimatch advisories",
+        "source": "title"
+      }
+    },
+    {
+      "pr": 644,
+      "sha": "ac238daf6b48af813cf64624c15d61360a35b6a9",
+      "title": "feat(checks): portability ratchet for vendor ties (#345)",
+      "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/644",
+      "direct": false,
+      "release": false,
+      "author": "Leigh Griffin",
+      "firstContribution": false,
+      "files": [
+        ".github/workflows/ci.yml",
+        "package.json",
+        "scripts/checks/portability.ts",
+        "tests/architecture/known-portability.txt",
+        "tests/bdd/features/developer/vendor-portability.feature",
+        "tests/bdd/steps/developer/vendor-portability.steps.ts"
+      ],
+      "churn": 342,
+      "hotspotsTouched": [],
+      "testDelta": {
+        "production": 0,
+        "tests": 208,
+        "ratio": null,
+        "packages": []
+      },
+      "reviewed": true,
+      "points": 0,
+      "deductions": []
+    },
+    {
+      "pr": 633,
+      "sha": "1b6028ebe2963d11fdc285d4f1d22870ae1a3c61",
+      "title": "docs: ui-components ships no compiled CSS (follow-up to #624)",
+      "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/633",
+      "direct": false,
+      "release": false,
+      "author": "Leigh Griffin",
+      "firstContribution": false,
+      "files": [
+        "ARCHITECTURE.md",
+        "docs/COURSE-PAGE-WALKTHROUGH.md"
+      ],
+      "churn": 4,
+      "hotspotsTouched": [],
+      "testDelta": {
+        "production": 0,
+        "tests": 0,
+        "ratio": null,
+        "packages": []
+      },
+      "reviewed": true,
+      "points": 0,
+      "deductions": []
+    },
+    {
+      "pr": 632,
+      "sha": "cf750f16b18f3548b85a49d4d8480999680b36c0",
+      "title": "course-rules: V022 warns when a card's .md holds writing Tutors never shows",
+      "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/632",
+      "direct": false,
+      "release": false,
+      "author": "Leigh Griffin",
+      "firstContribution": false,
+      "files": [
+        "packages/jsr/course-rules/README.md",
+        "packages/jsr/course-rules/src/finding.ts",
+        "packages/jsr/course-rules/src/messages.ts",
+        "packages/jsr/course-rules/src/validate.ts",
+        "packages/jsr/course-rules/src/warnings.ts",
+        "packages/jsr/create/src/pattern-course.ts",
+        "packages/jsr/create/src/templates.ts",
+        "tests/bdd/features/instructor/course-warnings.feature",
+        "tests/bdd/steps/instructor/course-warnings.steps.ts",
+        "tests/fixtures/validate/V022.yaml",
+        "tests/unit/course-rules/course-rich.test.ts",
+        "tests/unit/course-rules/course-rules.test.ts",
+        "tests/unit/course-rules/report.test.ts"
+      ],
+      "churn": 144,
+      "hotspotsTouched": [],
+      "testDelta": {
+        "production": 52,
+        "tests": 63,
+        "ratio": 1.21,
+        "packages": [
+          {
+            "package": "packages/jsr/course-rules",
+            "production": 40,
+            "tests": 63,
+            "ratio": 1.58
+          },
+          {
+            "package": "packages/jsr/create",
+            "production": 12,
+            "tests": 63,
+            "ratio": 5.25
+          }
+        ]
+      },
+      "reviewed": true,
+      "points": 10,
+      "deductions": [
+        {
+          "points": 10,
+          "rule": "orphan",
+          "why": "PR #632 changed Shared Packages, Development but no changelog entry under v378ff0d7f9e36813f0f859a9d7475cef960b1cbe names it",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/632/files#diff-e87e62cad4d9620b66c90fa51631f42e0f08f5b109a45ebb5b10bbf8d900cd65",
+          "file": "packages/jsr/course-rules/README.md",
+          "pr": 632,
+          "author": "Leigh Griffin"
+        }
+      ]
+    },
+    {
+      "pr": 651,
+      "sha": "c30b8927c76f43153a6fc75f326327445269bcdb",
+      "title": "fix(reader): keep notebook pictures when the code style changes (dom)",
+      "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/651",
+      "direct": false,
+      "release": false,
+      "author": "Leigh Griffin",
+      "firstContribution": false,
+      "files": [
+        "packages/svelte/course/src/course/services/course.svelte.ts",
+        "tests/mutation/nightly-mutation-floors.json",
+        "tests/suite-health/coverage-floors.json",
+        "tests/unit/course/refresh-after-code-theme.test.ts"
+      ],
+      "churn": 71,
+      "hotspotsTouched": [
+        "packages/svelte/course/src/course/services/course.svelte.ts"
+      ],
+      "testDelta": {
+        "production": 5,
+        "tests": 66,
+        "ratio": 13.2,
+        "packages": [
+          {
+            "package": "packages/svelte/course",
+            "production": 5,
+            "tests": 66,
+            "ratio": 13.2
+          }
+        ]
+      },
+      "reviewed": true,
+      "points": 13,
+      "deductions": [
+        {
+          "points": 3,
+          "rule": "hotspot",
+          "why": "PR #651 touches hotspot packages/svelte/course/src/course/services/course.svelte.ts (4 of the last 6 releases)",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/651/files#diff-591289a6032b0ce77d2f793c555ae4b8928975c79841152b88685d84fdb809c6",
+          "file": "packages/svelte/course/src/course/services/course.svelte.ts",
+          "pr": 651,
+          "author": "Leigh Griffin"
+        },
+        {
+          "points": 10,
+          "rule": "orphan",
+          "why": "PR #651 changed Reader, Development but no changelog entry under v378ff0d7f9e36813f0f859a9d7475cef960b1cbe names it",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/651/files#diff-591289a6032b0ce77d2f793c555ae4b8928975c79841152b88685d84fdb809c6",
+          "file": "packages/svelte/course/src/course/services/course.svelte.ts",
+          "pr": 651,
+          "author": "Leigh Griffin"
+        }
+      ],
+      "declares": {
+        "artefacts": [
+          "dom"
+        ],
+        "entry": "fix(reader): keep notebook pictures when the code style changes",
+        "source": "title"
+      }
+    },
+    {
+      "pr": 654,
+      "sha": "2a79dadeb5798d3b6ae20516326ea68d30a69d3b",
+      "title": "feat(reader): richer code blocks - line numbers, marked lines, titles, light/dark code style (dom, sbom)",
+      "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/654",
+      "direct": false,
+      "release": false,
+      "author": "Leigh Griffin",
+      "firstContribution": false,
+      "files": [
+        "packages/jsr/model/src/utils/markdown-utils.ts",
+        "packages/svelte/course/package.json",
+        "packages/svelte/course/src/markdown/actions/copy-code-action.ts",
+        "packages/svelte/course/src/markdown/index.ts",
+        "packages/svelte/course/src/markdown/services/code-highlighter.ts",
+        "packages/svelte/course/src/markdown/services/code-themes.ts",
+        "packages/svelte/course/src/markdown/services/markdown.svelte.ts",
+        "packages/svelte/course/src/markdown/services/shiki-highlighter.ts",
+        "packages/svelte/course/src/markdown/types.ts",
+        "packages/svelte/themes/src/styles/code-blocks.css",
+        "packages/svelte/themes/src/styles/index.css",
+        "packages/svelte/ui-components/src/learning-objects/content/Note.svelte",
+        "packages/svelte/ui-components/src/learning-objects/content/notebook/NotebookCodeEditor.svelte",
+        "packages/svelte/ui-navigators/src/layout/CodeThemeSwitcher.svelte",
+        "packages/svelte/utils/i18n/src/messages/de.ts",
+        "packages/svelte/utils/i18n/src/messages/en.ts",
+        "packages/svelte/utils/i18n/src/messages/es.ts",
+        "packages/svelte/utils/i18n/src/messages/fr.ts",
+        "packages/svelte/utils/i18n/src/messages/ga.ts",
+        "packages/svelte/utils/i18n/src/messages/it.ts",
+        "pnpm-lock.yaml",
+        "tests/bdd/features/course/course-loading.feature",
+        "tests/bdd/features/student/code-blocks.feature",
+        "tests/bdd/steps/course/course-loading.steps.ts",
+        "tests/bdd/steps/student/code-blocks.steps.ts",
+        "tests/mutation/nightly-mutation-floors.json",
+        "tests/performance/bundle-budgets.json",
+        "tests/suite-health/coverage-floors.json",
+        "tests/unit/course/notebook-code-highlighter.test.ts",
+        "tests/unit/markdown/code-blocks.test.ts",
+        "tests/unit/markdown/lazy-code-highlighter.test.ts"
+      ],
+      "churn": 1172,
+      "hotspotsTouched": [
+        "packages/svelte/utils/i18n/src/messages/fr.ts",
+        "packages/svelte/utils/i18n/src/messages/es.ts",
+        "packages/svelte/utils/i18n/src/messages/de.ts",
+        "packages/svelte/utils/i18n/src/messages/it.ts",
+        "packages/svelte/utils/i18n/src/messages/ga.ts",
+        "packages/svelte/utils/i18n/src/messages/en.ts",
+        "packages/svelte/course/src/markdown/services/markdown.svelte.ts",
+        "packages/jsr/model/src/utils/markdown-utils.ts"
+      ],
+      "testDelta": {
+        "production": 450,
+        "tests": 709,
+        "ratio": 1.58,
+        "packages": [
+          {
+            "package": "packages/jsr/model",
+            "production": 8,
+            "tests": 709,
+            "ratio": 88.63
+          },
+          {
+            "package": "packages/svelte/course",
+            "production": 330,
+            "tests": 709,
+            "ratio": 2.15
+          },
+          {
+            "package": "packages/svelte/themes",
+            "production": 65,
+            "tests": 709,
+            "ratio": 10.91
+          },
+          {
+            "package": "packages/svelte/ui-components",
+            "production": 13,
+            "tests": 709,
+            "ratio": 54.54
+          },
+          {
+            "package": "packages/svelte/ui-navigators",
+            "production": 16,
+            "tests": 709,
+            "ratio": 44.31
+          },
+          {
+            "package": "packages/svelte/utils",
+            "production": 18,
+            "tests": 709,
+            "ratio": 39.39
+          }
+        ]
+      },
+      "reviewed": true,
+      "points": 13,
+      "deductions": [
+        {
+          "points": 3,
+          "rule": "hotspot",
+          "why": "PR #654 touches 8 hotspots packages/svelte/utils/i18n/src/messages/fr.ts (5 of the last 6 releases), packages/svelte/utils/i18n/src/messages/es.ts (5 of the last 6 releases), packages/svelte/utils/i18n/src/messages/de.ts (5 of the last 6 releases) and 5 more",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/654/files#diff-6b04260c901911736eca0c9f57d6921cf6ec7c4c4308d209b08bfb4774bc8741",
+          "file": "packages/svelte/utils/i18n/src/messages/fr.ts",
+          "pr": 654,
+          "author": "Leigh Griffin"
+        },
+        {
+          "points": 10,
+          "rule": "orphan",
+          "why": "PR #654 changed Reader, Shared Packages, Development but no changelog entry under v378ff0d7f9e36813f0f859a9d7475cef960b1cbe names it",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/654/files#diff-0bed45cf539797293e19c127f2e5e79381503a0e1365f5bedffd4150035507b1",
+          "file": "packages/jsr/model/src/utils/markdown-utils.ts",
+          "pr": 654,
+          "author": "Leigh Griffin"
+        }
+      ],
+      "declares": {
+        "artefacts": [
+          "dom",
+          "sbom"
+        ],
+        "entry": "feat(reader): richer code blocks - line numbers, marked lines, titles, light/dark code style",
+        "source": "title"
+      }
+    },
+    {
+      "pr": 658,
+      "sha": "09ce874a88b022d0b314ff1038ad612e8f2328ef",
+      "title": "build(ui): drop svelte-package; the UI packages export their source",
+      "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/658",
+      "direct": false,
+      "release": false,
+      "author": "Leigh Griffin",
+      "firstContribution": false,
+      "files": [
+        ".devcontainer/post-create.sh",
+        "ARCHITECTURE.md",
+        "CONTRIBUTING.md",
+        "README.md",
+        "docs/COURSE-PAGE-WALKTHROUGH.md",
+        "package.json",
+        "packages/svelte/ui-components/package.json",
+        "packages/svelte/ui-navigators/package.json",
+        "packages/svelte/ui-primitives/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "churn": 147,
+      "hotspotsTouched": [],
+      "testDelta": {
+        "production": 0,
+        "tests": 0,
+        "ratio": null,
+        "packages": []
+      },
+      "reviewed": true,
+      "points": 10,
+      "deductions": [
+        {
+          "points": 10,
+          "rule": "orphan",
+          "why": "PR #658 changed Reader, Development but no changelog entry under v378ff0d7f9e36813f0f859a9d7475cef960b1cbe names it",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/658/files#diff-0e4d66190c620885f02d057e03c9ae358219a8f3b228a1b60ee3ca51e6fdb571",
+          "file": "packages/svelte/ui-components/package.json",
+          "pr": 658,
+          "author": "Leigh Griffin"
+        }
+      ]
+    },
+    {
+      "pr": 665,
+      "sha": "32e4a95739d28c9423c0c62e58c255bd4b0f8c7f",
+      "title": "fix(gen): the same PDFs give the same zip on every build (none)",
+      "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/665",
+      "direct": false,
+      "release": false,
+      "author": "Leigh Griffin",
+      "firstContribution": false,
+      "files": [
+        "packages/jsr/gen/src/utils/file-utils.ts",
+        "tests/bdd/features/generator/rebuild.feature",
+        "tests/bdd/steps/generator/rebuild.steps.ts",
+        "tests/unit/gen/pdf-zip.test.ts"
+      ],
+      "churn": 112,
+      "hotspotsTouched": [
+        "packages/jsr/gen/src/utils/file-utils.ts"
+      ],
+      "testDelta": {
+        "production": 22,
+        "tests": 90,
+        "ratio": 4.09,
+        "packages": [
+          {
+            "package": "packages/jsr/gen",
+            "production": 22,
+            "tests": 90,
+            "ratio": 4.09
+          }
+        ]
+      },
+      "reviewed": true,
+      "points": 13,
+      "deductions": [
+        {
+          "points": 3,
+          "rule": "hotspot",
+          "why": "PR #665 touches hotspot packages/jsr/gen/src/utils/file-utils.ts (3 of the last 6 releases)",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/665/files#diff-66f12e85eb5d21ed255d523516d649282b98029d9f7eae2113f3a39a99024878",
+          "file": "packages/jsr/gen/src/utils/file-utils.ts",
+          "pr": 665,
+          "author": "Leigh Griffin"
+        },
+        {
+          "points": 10,
+          "rule": "orphan",
+          "why": "PR #665 changed Shared Packages, Development but no changelog entry under v378ff0d7f9e36813f0f859a9d7475cef960b1cbe names it",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/665/files#diff-66f12e85eb5d21ed255d523516d649282b98029d9f7eae2113f3a39a99024878",
+          "file": "packages/jsr/gen/src/utils/file-utils.ts",
+          "pr": 665,
+          "author": "Leigh Griffin"
+        }
+      ]
+    },
+    {
+      "pr": 672,
+      "sha": "378ff0d7f9e36813f0f859a9d7475cef960b1cbe",
+      "title": "release: record the claims 18.0.0 shipped with (none)",
+      "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/672",
+      "direct": false,
+      "release": false,
+      "author": "Leigh Griffin",
+      "firstContribution": false,
+      "files": [
+        "release/claims/18.0.0.yaml"
+      ],
+      "churn": 81,
+      "hotspotsTouched": [],
+      "testDelta": {
+        "production": 0,
+        "tests": 0,
+        "ratio": null,
+        "packages": []
+      },
+      "reviewed": true,
+      "points": 0,
+      "deductions": []
+    }
+  ],
+  "signals": {
+    "churn": {
+      "status": "measured",
+      "apps": [
+        {
+          "app": "reader",
+          "churn": 0,
+          "median": 213.5,
+          "above": false,
+          "history": [
+            318,
+            2135,
+            3795,
+            2,
+            109,
+            94
+          ]
+        },
+        {
+          "app": "catalogue",
+          "churn": 0,
+          "median": 52.5,
+          "above": false,
+          "history": [
+            45,
+            60,
+            206,
+            2,
+            11,
+            73
+          ]
+        },
+        {
+          "app": "live",
+          "churn": 0,
+          "median": 47.5,
+          "above": false,
+          "history": [
+            45,
+            50,
+            308,
+            2,
+            3,
+            73
+          ]
+        },
+        {
+          "app": "time",
+          "churn": 0,
+          "median": 76,
+          "above": false,
+          "history": [
+            45,
+            1088,
+            2177,
+            2,
+            15,
+            107
+          ]
+        }
+      ]
+    },
+    "hotspots": {
+      "status": "measured",
+      "files": [
+        {
+          "path": "packages/svelte/utils/i18n/src/messages/fr.ts",
+          "releases": 5,
+          "weight": 451
+        },
+        {
+          "path": "packages/svelte/utils/i18n/src/messages/es.ts",
+          "releases": 5,
+          "weight": 431
+        },
+        {
+          "path": "packages/svelte/utils/i18n/src/messages/de.ts",
+          "releases": 5,
+          "weight": 417
+        },
+        {
+          "path": "packages/svelte/utils/i18n/src/messages/it.ts",
+          "releases": 5,
+          "weight": 367
+        },
+        {
+          "path": "apps/reader/src/hooks.server.ts",
+          "releases": 5,
+          "weight": 187
+        },
+        {
+          "path": "apps/time/src/hooks.server.ts",
+          "releases": 5,
+          "weight": 60
+        },
+        {
+          "path": "packages/svelte/utils/i18n/src/messages/ga.ts",
+          "releases": 4,
+          "weight": 344
+        },
+        {
+          "path": "packages/svelte/utils/i18n/src/messages/en.ts",
+          "releases": 4,
+          "weight": 343
+        },
+        {
+          "path": "packages/svelte/utils/logger/src/request-logger.ts",
+          "releases": 4,
+          "weight": 224
+        },
+        {
+          "path": "packages/svelte/course/src/course/services/course.svelte.ts",
+          "releases": 4,
+          "weight": 137
+        },
+        {
+          "path": "packages/svelte/course/src/markdown/services/markdown.svelte.ts",
+          "releases": 4,
+          "weight": 117
+        },
+        {
+          "path": "packages/svelte/course/src/course/services/lo-tree.ts",
+          "releases": 4,
+          "weight": 109
+        },
+        {
+          "path": "packages/jsr/tutors-lite/main.ts",
+          "releases": 4,
+          "weight": 53
+        },
+        {
+          "path": "packages/jsr/model/src/utils/markdown-utils.ts",
+          "releases": 4,
+          "weight": 52
+        },
+        {
+          "path": "apps/catalogue/src/hooks.server.ts",
+          "releases": 4,
+          "weight": 47
+        },
+        {
+          "path": "apps/live/src/hooks.server.ts",
+          "releases": 4,
+          "weight": 47
+        },
+        {
+          "path": "packages/svelte/community/src/utils/supabase-client.ts",
+          "releases": 3,
+          "weight": 544
+        },
+        {
+          "path": "packages/svelte/quiz/src/services/quiz-parser.ts",
+          "releases": 3,
+          "weight": 484
+        },
+        {
+          "path": "packages/svelte/ui-components/src/learning-objects/content/whiteboard/WhiteboardViewer.svelte",
+          "releases": 3,
+          "weight": 308
+        },
+        {
+          "path": "packages/svelte/ui-components/src/quiz/QuizQuestion.svelte",
+          "releases": 3,
+          "weight": 298
+        },
+        {
+          "path": "apps/time/src/lib/server/api/moodle.ts",
+          "releases": 3,
+          "weight": 266
+        },
+        {
+          "path": "packages/svelte/community/src/services/presence.svelte.ts",
+          "releases": 3,
+          "weight": 229
+        },
+        {
+          "path": "packages/svelte/ui-navigators/src/CourseNavigation.svelte",
+          "releases": 3,
+          "weight": 227
+        },
+        {
+          "path": "packages/jsr/gen/src/utils/file-utils.ts",
+          "releases": 3,
+          "weight": 168
+        },
+        {
+          "path": "packages/svelte/ui-primitives/src/components/LoContextTreeView.svelte",
+          "releases": 3,
+          "weight": 159
+        },
+        {
+          "path": "packages/svelte/quiz/src/services/quiz-content.ts",
+          "releases": 3,
+          "weight": 158
+        },
+        {
+          "path": "packages/svelte/connect/src/services/connect.svelte.ts",
+          "releases": 3,
+          "weight": 135
+        },
+        {
+          "path": "apps/time/src/lib/server/db/submissionsRepository.ts",
+          "releases": 3,
+          "weight": 132
+        },
+        {
+          "path": "packages/svelte/community/src/services/live.svelte.ts",
+          "releases": 3,
+          "weight": 93
+        },
+        {
+          "path": "apps/reader/src/routes/(course-reader)/+layout.svelte",
+          "releases": 3,
+          "weight": 74
+        },
+        {
+          "path": "packages/svelte/ui-components/src/learning-objects/content/talk/TalkMarp.svelte",
+          "releases": 3,
+          "weight": 70
+        },
+        {
+          "path": "packages/svelte/app-config/src/env.js",
+          "releases": 3,
+          "weight": 60
+        },
+        {
+          "path": "apps/time/src/lib/server/services/AssignmentsSyncService.ts",
+          "releases": 3,
+          "weight": 50
+        },
+        {
+          "path": "packages/svelte/utils/logger/src/index.ts",
+          "releases": 3,
+          "weight": 47
+        },
+        {
+          "path": "apps/reader/src/hooks.client.ts",
+          "releases": 3,
+          "weight": 46
+        },
+        {
+          "path": "packages/jsr/create/src/cli.ts",
+          "releases": 3,
+          "weight": 43
+        },
+        {
+          "path": "packages/jsr/model/src/utils/course-utils.ts",
+          "releases": 3,
+          "weight": 43
+        },
+        {
+          "path": "apps/reader/playwright.config.ts",
+          "releases": 3,
+          "weight": 38
+        },
+        {
+          "path": "packages/svelte/community/src/utils/error-transport.ts",
+          "releases": 3,
+          "weight": 37
+        },
+        {
+          "path": "packages/jsr/gen/src/tutors.ts",
+          "releases": 3,
+          "weight": 36
+        },
+        {
+          "path": "apps/time/src/hooks.client.ts",
+          "releases": 3,
+          "weight": 35
+        },
+        {
+          "path": "apps/reader/src/routes/+layout.server.ts",
+          "releases": 3,
+          "weight": 32
+        },
+        {
+          "path": "apps/time/src/routes/[courseid]/(calendar-lab)/+layout.ts",
+          "releases": 3,
+          "weight": 32
+        },
+        {
+          "path": "apps/time/src/routes/[courseid]/[studentid]/+page.ts",
+          "releases": 3,
+          "weight": 24
+        },
+        {
+          "path": "packages/jsr/gen/src/services/course-builder.ts",
+          "releases": 3,
+          "weight": 21
+        },
+        {
+          "path": "apps/reader/src/app.css",
+          "releases": 3,
+          "weight": 15
+        },
+        {
+          "path": "apps/catalogue/src/hooks.client.ts",
+          "releases": 3,
+          "weight": 14
+        },
+        {
+          "path": "apps/live/src/hooks.client.ts",
+          "releases": 3,
+          "weight": 14
+        },
+        {
+          "path": "apps/catalogue/src/app.css",
+          "releases": 3,
+          "weight": 11
+        },
+        {
+          "path": "apps/live/src/app.css",
+          "releases": 3,
+          "weight": 11
+        }
+      ],
+      "touched": [
+        {
+          "path": "packages/svelte/course/src/course/services/course.svelte.ts",
+          "prs": [
+            651
+          ]
+        },
+        {
+          "path": "packages/svelte/utils/i18n/src/messages/fr.ts",
+          "prs": [
+            654
+          ]
+        },
+        {
+          "path": "packages/svelte/utils/i18n/src/messages/es.ts",
+          "prs": [
+            654
+          ]
+        },
+        {
+          "path": "packages/svelte/utils/i18n/src/messages/de.ts",
+          "prs": [
+            654
+          ]
+        },
+        {
+          "path": "packages/svelte/utils/i18n/src/messages/it.ts",
+          "prs": [
+            654
+          ]
+        },
+        {
+          "path": "packages/svelte/utils/i18n/src/messages/ga.ts",
+          "prs": [
+            654
+          ]
+        },
+        {
+          "path": "packages/svelte/utils/i18n/src/messages/en.ts",
+          "prs": [
+            654
+          ]
+        },
+        {
+          "path": "packages/svelte/course/src/markdown/services/markdown.svelte.ts",
+          "prs": [
+            654
+          ]
+        },
+        {
+          "path": "packages/jsr/model/src/utils/markdown-utils.ts",
+          "prs": [
+            654
+          ]
+        },
+        {
+          "path": "packages/jsr/gen/src/utils/file-utils.ts",
+          "prs": [
+            665
+          ]
+        }
+      ]
+    },
+    "ownership": {
+      "files": []
+    },
+    "orphans": {
+      "diffs": {
+        "status": "measured",
+        "source": "pnpm release:changelog --json",
+        "items": [
+          {
+            "pr": 671,
+            "sha": "f54158c",
+            "title": "Merge 18.0.0 back to main and pin production to it",
+            "sections": [
+              "Infrastructure",
+              "Reader",
+              "Live",
+              "Catalogue",
+              "Time",
+              "Development"
+            ]
+          },
+          {
+            "pr": 632,
+            "sha": "cf750f1",
+            "title": "Course-rules: V022 warns when a card's .md holds writing Tutors never shows",
+            "sections": [
+              "Shared Packages",
+              "Development"
+            ]
+          },
+          {
+            "pr": 651,
+            "sha": "c30b892",
+            "title": "Keep notebook pictures when the code style changes",
+            "sections": [
+              "Reader",
+              "Development"
+            ]
+          },
+          {
+            "pr": 654,
+            "sha": "2a79dad",
+            "title": "Richer code blocks - line numbers, marked lines, titles, light/dark code style",
+            "sections": [
+              "Reader",
+              "Shared Packages",
+              "Development"
+            ]
+          },
+          {
+            "pr": 658,
+            "sha": "09ce874",
+            "title": "Drop svelte-package; the UI packages export their source",
+            "sections": [
+              "Reader",
+              "Development"
+            ]
+          },
+          {
+            "pr": 665,
+            "sha": "32e4a95",
+            "title": "The same PDFs give the same zip on every build (none)",
+            "sections": [
+              "Shared Packages",
+              "Development"
+            ]
+          }
+        ]
+      },
+      "entries": {
+        "status": "not measured",
+        "reason": "CHANGELOG.md at 378ff0d7f9e36813f0f859a9d7475cef960b1cbe has no \"### v378ff0d7f9e36813f0f859a9d7475cef960b1cbe\" entries under a product section"
+      }
+    },
+    "tests": {
+      "packages": [
+        {
+          "package": "packages/jsr/course-rules",
+          "production": 40,
+          "tests": 63,
+          "ratio": 1.58,
+          "below": false
+        },
+        {
+          "package": "packages/jsr/create",
+          "production": 12,
+          "tests": 63,
+          "ratio": 5.25,
+          "below": false
+        },
+        {
+          "package": "packages/jsr/gen",
+          "production": 22,
+          "tests": 90,
+          "ratio": 4.09,
+          "below": false
+        },
+        {
+          "package": "packages/jsr/model",
+          "production": 8,
+          "tests": 709,
+          "ratio": 88.63,
+          "below": false
+        },
+        {
+          "package": "packages/svelte/course",
+          "production": 335,
+          "tests": 775,
+          "ratio": 2.31,
+          "below": false
+        },
+        {
+          "package": "packages/svelte/themes",
+          "production": 65,
+          "tests": 709,
+          "ratio": 10.91,
+          "below": false
+        },
+        {
+          "package": "packages/svelte/ui-components",
+          "production": 13,
+          "tests": 709,
+          "ratio": 54.54,
+          "below": false
+        },
+        {
+          "package": "packages/svelte/ui-navigators",
+          "production": 16,
+          "tests": 709,
+          "ratio": 44.31,
+          "below": false
+        },
+        {
+          "package": "packages/svelte/utils",
+          "production": 18,
+          "tests": 709,
+          "ratio": 39.39,
+          "below": false
+        }
+      ]
+    },
+    "reviews": {
+      "status": "measured",
+      "reviewed": [
+        671,
+        652,
+        644,
+        633,
+        632,
+        651,
+        654,
+        658,
+        665,
+        672
+      ],
+      "unreviewed": [],
+      "unknown": [],
+      "problems": [],
+      "direct": []
+    },
+    "dependencies": {
+      "status": "measured",
+      "majorBumps": [],
+      "newPackages": [
+        {
+          "kind": "new",
+          "name": "@shikijs/transformers",
+          "importer": "packages/svelte/course",
+          "to": "4.5.0",
+          "pr": 654
+        }
+      ]
+    }
+  },
+  "notMeasured": [
+    {
+      "signal": "orphan entries (a changelog entry with no diff)",
+      "reason": "CHANGELOG.md at 378ff0d7f9e36813f0f859a9d7475cef960b1cbe has no \"### v378ff0d7f9e36813f0f859a9d7475cef960b1cbe\" entries under a product section"
+    }
+  ],
+  "changeRisk": {
+    "score": 31,
+    "prs": [
+      {
+        "number": 671,
+        "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/671",
+        "reviewed": true,
+        "firstTimeContributor": false,
+        "hotspots": []
+      },
+      {
+        "number": 652,
+        "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/652",
+        "reviewed": true,
+        "firstTimeContributor": false,
+        "hotspots": []
+      },
+      {
+        "number": 644,
+        "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/644",
+        "reviewed": true,
+        "firstTimeContributor": false,
+        "hotspots": []
+      },
+      {
+        "number": 633,
+        "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/633",
+        "reviewed": true,
+        "firstTimeContributor": false,
+        "hotspots": []
+      },
+      {
+        "number": 632,
+        "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/632",
+        "reviewed": true,
+        "firstTimeContributor": false,
+        "hotspots": []
+      },
+      {
+        "number": 651,
+        "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/651",
+        "reviewed": true,
+        "firstTimeContributor": false,
+        "hotspots": [
+          "packages/svelte/course/src/course/services/course.svelte.ts"
+        ]
+      },
+      {
+        "number": 654,
+        "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/654",
+        "reviewed": true,
+        "firstTimeContributor": false,
+        "hotspots": [
+          "packages/svelte/utils/i18n/src/messages/fr.ts",
+          "packages/svelte/utils/i18n/src/messages/es.ts",
+          "packages/svelte/utils/i18n/src/messages/de.ts",
+          "packages/svelte/utils/i18n/src/messages/it.ts",
+          "packages/svelte/utils/i18n/src/messages/ga.ts",
+          "packages/svelte/utils/i18n/src/messages/en.ts",
+          "packages/svelte/course/src/markdown/services/markdown.svelte.ts",
+          "packages/jsr/model/src/utils/markdown-utils.ts"
+        ]
+      },
+      {
+        "number": 658,
+        "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/658",
+        "reviewed": true,
+        "firstTimeContributor": false,
+        "hotspots": []
+      },
+      {
+        "number": 665,
+        "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/665",
+        "reviewed": true,
+        "firstTimeContributor": false,
+        "hotspots": [
+          "packages/jsr/gen/src/utils/file-utils.ts"
+        ]
+      },
+      {
+        "number": 672,
+        "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/672",
+        "reviewed": true,
+        "firstTimeContributor": false,
+        "hotspots": []
+      }
+    ],
+    "direct": [],
+    "deductions": [
+      {
+        "points": 10,
+        "rule": "orphan",
+        "why": "PR #671 changed Infrastructure, Reader, Live, Catalogue, Time, Development but no changelog entry under v378ff0d7f9e36813f0f859a9d7475cef960b1cbe names it",
+        "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/671/files#diff-c19c016987c6b7d3f8a014d7e4df17402c3557f0741538318a2b573727ddfff4",
+        "file": "apps/catalogue/package.json",
+        "pr": 671,
+        "author": "Eamonn de Leastar"
+      },
+      {
+        "points": 10,
+        "rule": "orphan",
+        "why": "PR #632 changed Shared Packages, Development but no changelog entry under v378ff0d7f9e36813f0f859a9d7475cef960b1cbe names it",
+        "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/632/files#diff-e87e62cad4d9620b66c90fa51631f42e0f08f5b109a45ebb5b10bbf8d900cd65",
+        "file": "packages/jsr/course-rules/README.md",
+        "pr": 632,
+        "author": "Leigh Griffin"
+      },
+      {
+        "points": 3,
+        "rule": "hotspot",
+        "why": "PR #651 touches hotspot packages/svelte/course/src/course/services/course.svelte.ts (4 of the last 6 releases)",
+        "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/651/files#diff-591289a6032b0ce77d2f793c555ae4b8928975c79841152b88685d84fdb809c6",
+        "file": "packages/svelte/course/src/course/services/course.svelte.ts",
+        "pr": 651,
+        "author": "Leigh Griffin"
+      },
+      {
+        "points": 10,
+        "rule": "orphan",
+        "why": "PR #651 changed Reader, Development but no changelog entry under v378ff0d7f9e36813f0f859a9d7475cef960b1cbe names it",
+        "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/651/files#diff-591289a6032b0ce77d2f793c555ae4b8928975c79841152b88685d84fdb809c6",
+        "file": "packages/svelte/course/src/course/services/course.svelte.ts",
+        "pr": 651,
+        "author": "Leigh Griffin"
+      },
+      {
+        "points": 3,
+        "rule": "hotspot",
+        "why": "PR #654 touches 8 hotspots packages/svelte/utils/i18n/src/messages/fr.ts (5 of the last 6 releases), packages/svelte/utils/i18n/src/messages/es.ts (5 of the last 6 releases), packages/svelte/utils/i18n/src/messages/de.ts (5 of the last 6 releases) and 5 more",
+        "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/654/files#diff-6b04260c901911736eca0c9f57d6921cf6ec7c4c4308d209b08bfb4774bc8741",
+        "file": "packages/svelte/utils/i18n/src/messages/fr.ts",
+        "pr": 654,
+        "author": "Leigh Griffin"
+      },
+      {
+        "points": 10,
+        "rule": "orphan",
+        "why": "PR #654 changed Reader, Shared Packages, Development but no changelog entry under v378ff0d7f9e36813f0f859a9d7475cef960b1cbe names it",
+        "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/654/files#diff-0bed45cf539797293e19c127f2e5e79381503a0e1365f5bedffd4150035507b1",
+        "file": "packages/jsr/model/src/utils/markdown-utils.ts",
+        "pr": 654,
+        "author": "Leigh Griffin"
+      },
+      {
+        "points": 10,
+        "rule": "orphan",
+        "why": "PR #658 changed Reader, Development but no changelog entry under v378ff0d7f9e36813f0f859a9d7475cef960b1cbe names it",
+        "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/658/files#diff-0e4d66190c620885f02d057e03c9ae358219a8f3b228a1b60ee3ca51e6fdb571",
+        "file": "packages/svelte/ui-components/package.json",
+        "pr": 658,
+        "author": "Leigh Griffin"
+      },
+      {
+        "points": 3,
+        "rule": "hotspot",
+        "why": "PR #665 touches hotspot packages/jsr/gen/src/utils/file-utils.ts (3 of the last 6 releases)",
+        "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/665/files#diff-66f12e85eb5d21ed255d523516d649282b98029d9f7eae2113f3a39a99024878",
+        "file": "packages/jsr/gen/src/utils/file-utils.ts",
+        "pr": 665,
+        "author": "Leigh Griffin"
+      },
+      {
+        "points": 10,
+        "rule": "orphan",
+        "why": "PR #665 changed Shared Packages, Development but no changelog entry under v378ff0d7f9e36813f0f859a9d7475cef960b1cbe names it",
+        "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/665/files#diff-66f12e85eb5d21ed255d523516d649282b98029d9f7eae2113f3a39a99024878",
+        "file": "packages/jsr/gen/src/utils/file-utils.ts",
+        "pr": 665,
+        "author": "Leigh Griffin"
+      }
+    ],
+    "gaps": [
+      "orphan entries (a changelog entry with no diff): CHANGELOG.md at 378ff0d7f9e36813f0f859a9d7475cef960b1cbe has no \"### v378ff0d7f9e36813f0f859a9d7475cef960b1cbe\" entries under a product section"
+    ],
+    "orphans": 6,
+    "evidence": "changes.json"
+  },
+  "harness": {
+    "version": "1.68.0",
+    "contractVersion": "1.68.0"
+  },
+  "traceability": {
+    "entries": [
+      {
+        "entry": "#644 feat(checks): portability ratchet for vendor ties (#345)",
+        "kind": "feature",
+        "ears": "tests/bdd/features/developer/vendor-portability.feature",
+        "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/644"
+      },
+      {
+        "entry": "#651 fix(reader): keep notebook pictures when the code style changes (dom)",
+        "kind": "fix",
+        "ears": null,
+        "claimed": false,
+        "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/651"
+      },
+      {
+        "entry": "#654 feat(reader): richer code blocks - line numbers, marked lines, titles, light/dark code style (dom, sbom)",
+        "kind": "feature",
+        "ears": "tests/bdd/features/course/course-loading.feature",
+        "claimed": false,
+        "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/654"
+      },
+      {
+        "entry": "#665 fix(gen): the same PDFs give the same zip on every build (none)",
+        "kind": "fix",
+        "ears": "tests/bdd/features/generator/rebuild.feature",
+        "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/665"
+      }
+    ],
+    "evidence": "changes.json and claims.yaml"
+  }
+}

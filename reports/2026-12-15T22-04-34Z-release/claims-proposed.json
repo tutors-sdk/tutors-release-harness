@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "ranAt": "2026-12-15T22:04:34.315Z",
+  "production": "18.0.0",
+  "candidate": "sha-378ff0d",
+  "claimsSha256": "9cc98e4eb701baeb01048200f810b8fb54c417cd285b133d4da63d2381bc422e",
+  "added": [
+    {
+      "artefact": "network",
+      "scope": "GET /_app/immutable/chunks/\\{\\{hash\\}\\}.js",
+      "reason": "PR #654 (feat(reader): richer code blocks - line numbers, marked lines, titles, light/dark code style (dom, sbom)) made it, traced by the code: network: GET {{asset}} requested #× on a, #× on b",
+      "key": "network: GET {{asset}} requested #× on a, #× on b",
+      "covers": 12,
+      "prs": [
+        "#654"
+      ],
+      "how": "pinned"
+    },
+    {
+      "artefact": "sbom",
+      "scope": "*/node",
+      "reason": "PR #652 (build(deps): bump Node to 26.14.0 and patch cross-spawn, ws and minimatch advisories (sbom, image-manifest)) made it, declared in the CHANGELOG line: sbom: package bumped",
+      "key": "sbom: package bumped",
+      "covers": 4,
+      "prs": [
+        "#652"
+      ],
+      "how": "declared"
+    },
+    {
+      "artefact": "screenshot",
+      "scope": "{reader-auth:rule-0584-notebook-cell-2,reader:home}",
+      "reason": "PR #654 (feat(reader): richer code blocks - line numbers, marked lines, titles, light/dark code style (dom, sbom)) made it, traced by the code: screenshot: #% of pixels differ in #×# at (#, #) (threshold #%)",
+      "key": "screenshot: #% of pixels differ in #×# at (#, #) (threshold #%)",
+      "covers": 2,
+      "prs": [
+        "#654"
+      ],
+      "how": "pinned"
+    },
+    {
+      "artefact": "dom",
+      "scope": "reader-auth:rule-0585-preferences-after-reload",
+      "reason": "CHANGELOG: feat(reader): richer code blocks - line numbers, marked lines, titles, light/dark code style (#654)",
+      "key": "dom: semantic DOM differs (+# −# lines at line #)",
+      "covers": 1,
+      "prs": [
+        "#654"
+      ],
+      "how": "declared"
+    }
+  ],
+  "removed": [],
+  "needsPerson": [],
+  "changed": true
+}
