@@ -8,6 +8,7 @@ import { buildCommand, channelShift, channelShiftText, checkDeployCommand, type 
 import { jsrSpecs, resolveJsr } from "./jsr.ts";
 import { npmSpecs, resolveNpm } from "./npm.ts";
 import { materialise } from "./source.ts";
+import { bothLayouts, inLayout, layoutOfTree } from "../monorepo-layout.ts";
 
 /**
  * `harness validate deploy|forecast` (since 1.63.0, docs/validate-forecast.md). The mono-repo's `tutors validate`
@@ -23,10 +24,16 @@ type Values = Record<string, string | boolean | string[] | undefined>;
 
 export class ValidateUsageError extends Error {}
 
-/** The template the standard netlify.toml comes from, in a mono-repo checkout. */
+/**
+ * The template the standard netlify.toml comes from, in a mono-repo checkout. Since 1.68.1 this and CREATE_MAIN are read
+ * in the checkout's own layout (src/monorepo-layout.ts): src/course/rules/src/templates.ts after the restructure.
+ */
 export const TEMPLATE = "packages/jsr/course-rules/src/templates.ts";
-/** main's validate, run from source in a mono-repo checkout. */
+/** main's validate, run from source in a mono-repo checkout (src/course/creation/main.ts after the restructure). */
 export const CREATE_MAIN = "packages/jsr/create/main.ts";
+
+/** A mono-repo file in a checkout, in the checkout's layout. */
+const inCheckout = (dir: string, path: string) => join(dir, inLayout(path, layoutOfTree(dir)));
 /** A Deno-era checkout (mono-repo 17.x and before) pins Deno here; #641 deleted it when the tools moved to Node. */
 export const DENO_PIN = ".dvmrc";
 /** tsx in a checkout's node_modules: how main's validate runs from source under Node (`pnpm install` in the checkout). */
@@ -45,7 +52,7 @@ export const realValidator: ValidatorRun = (program, args, cwd) => {
 
 /** main's validate from the checkout's source: Deno for a Deno-era checkout, otherwise Node with the checkout's tsx. */
 export function mainValidator(dir: string, root: string): { program: string; args: string[] } | { problem: string } {
-  const tail = [join(dir, CREATE_MAIN), "validate", root, "--format", "json"];
+  const tail = [inCheckout(dir, CREATE_MAIN), "validate", root, "--format", "json"];
   if (existsSync(join(dir, DENO_PIN))) return { program: "deno", args: ["run", "-A", "--quiet", "--no-check", "--no-lock", ...tail] };
   if (!existsSync(join(dir, CHECKOUT_TSX))) return { problem: `the checkout has no ${CHECKOUT_TSX}: run pnpm install in it` };
   return { program: process.execPath, args: [join(dir, CHECKOUT_TSX), ...tail] };
@@ -63,9 +70,9 @@ const str = (v: Values, k: string) => (typeof v[k] === "string" ? (v[k] as strin
 
 function candidateDir(v: Values): string {
   const dir = str(v, "candidate");
-  if (!dir) throw new ValidateUsageError("--candidate <mono-repo checkout> is required: the folder holding main's packages/jsr");
+  if (!dir) throw new ValidateUsageError("--candidate <mono-repo checkout> is required: the folder holding main's src/course (packages/jsr before the restructure)");
   const abs = resolve(dir);
-  if (!existsSync(join(abs, TEMPLATE))) throw new ValidateUsageError(`${abs} is not a mono-repo checkout with tutors validate: no ${TEMPLATE}`);
+  if (!existsSync(inCheckout(abs, TEMPLATE))) throw new ValidateUsageError(`${abs} is not a mono-repo checkout with tutors validate: no ${bothLayouts(TEMPLATE).join(" nor ")}`);
   return abs;
 }
 
@@ -84,7 +91,7 @@ export function deployText(d: DeployCheck): string {
 
 async function deploy(v: Values, deps: ValidateDeps, log: (l: string) => void): Promise<number> {
   const dir = candidateDir(v);
-  const result = await checkDeployCommand(readFileSync(join(dir, TEMPLATE), "utf8"), deps.fetch ?? (globalThis.fetch as FetchLike));
+  const result = await checkDeployCommand(readFileSync(inCheckout(dir, TEMPLATE), "utf8"), deps.fetch ?? (globalThis.fetch as FetchLike));
   write(str(v, "out"), result);
   log(v.json ? JSON.stringify(result) : deployText(result).trimEnd());
   return result.ok ? 0 : 1;
@@ -108,7 +115,7 @@ async function forecast(v: Values, deps: ValidateDeps, log: (l: string) => void)
   // What lecturers run today: the package the template runs as validate, as its registry resolves it now (or
   // --production). From mono-repo 18.0.0 (#641) that is `tutors` on npm, run by npx; before, tutors-create on JSR.
   const asked = str(v, "production") ?? "auto";
-  const template = buildCommand(readFileSync(join(dir, TEMPLATE), "utf8")) ?? "";
+  const template = buildCommand(readFileSync(inCheckout(dir, TEMPLATE), "utf8")) ?? "";
   const npmSpecText = asked === "auto" ? (npmSpecs(template).find((s) => s.name === "tutors")?.spec ?? (jsrSpecs(template).length === 0 ? "tutors" : undefined)) : asked.startsWith("npm:") ? asked.slice(4) : undefined;
   let production: { spec: string; version?: string; problem?: string };
   let prodRunner: { program: string; args: (root: string) => string[] } | undefined;
@@ -156,9 +163,10 @@ async function forecast(v: Values, deps: ValidateDeps, log: (l: string) => void)
 
 /**
  * Where a tag's standard netlify.toml is written, newest first: course-rules' template (from mono-repo #591), else the
- * creator's (packages/jsr/create, which wrote every lecturer's netlify.toml up to 17.x).
+ * creator's (packages/jsr/create, which wrote every lecturer's netlify.toml up to 17.x). Since 1.68.1 each in both
+ * layouts, the restructured one first (src/monorepo-layout.ts): a tag has the one its tree is in.
  */
-export const CHANNEL_TEMPLATES = [TEMPLATE, "packages/jsr/create/src/templates.ts"];
+export const CHANNEL_TEMPLATES = [TEMPLATE, "packages/jsr/create/src/templates.ts"].flatMap(bothLayouts);
 
 /** A mono-repo file at a release tag: `v<ref>` first (the release tags), then the ref as given. */
 export type ShowAt = (ref: string, path: string) => string | undefined;

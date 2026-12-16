@@ -1,6 +1,6 @@
 # The integration contract
 
-Contract version: `1.68.0`
+Contract version: `1.68.1`
 
 This is what `tutors-sdk/tutors-mono-repo` (or anything else) may build
 against. Everything here is derived from the code, and
@@ -1272,6 +1272,11 @@ not a release).
 | reviews | at least one `APPROVED` review, from `GET /repos/{repo}/pulls/{n}/reviews` with `GITHUB_TOKEN` (else `GH_TOKEN`) | floor, no points, per PR without one and per commit straight to main (known without a token) | no token, or an origin that is not GitHub; a PR GitHub cannot answer for is `reviewed: null` and named |
 | dependencies | the direct dependencies of each importer in `pnpm-lock.yaml`, `A` against `B` | −5 per major bump (for 0.x, a minor), on the PR that moved it; new ones listed | a side has no `pnpm-lock.yaml` |
 
+The paths above are the mono-repo's 18.0.0 layout. Since 1.68.1 a path of its restructured layout (mono-repo #681:
+`src/apps/<x>`, `src/{course,ui,services,platform}/<x>`, `operate/*`, `tools/*`, `reports/api`) is read as its 18.0.0
+spelling (`src/monorepo-layout.ts`), so a range that spans the move measures one file as one file. A file a PR only moved
+there, unchanged, is left out of its `files` and counted in `moved`; one moved with edits is one change at its new path.
+
 **The traceability block** (since 1.56.0; harness hardening plan, E1). `traceability` is the
 score's Requirements traceability input, built from `prs` and, with `--claims <claims.yaml>`, the
 release's claims (`src/score/traceability.ts`):
@@ -2005,7 +2010,8 @@ it: those in this run's `changes.json` and not in that run's. Of those, the ones
 match the cause's paths are named, or all of them when none match. Every other cause is matched
 by path: for a page, log, metric or journey table the app's own source (`apps/<app>/**`, direct)
 and then `packages/**`; for an image a Dockerfile (direct) and then a package manifest or
-`pnpm-lock.yaml` (`sbom`, `vulns`). Documentation, tests and workflows never match. The first
+`pnpm-lock.yaml` (`sbom`, `vulns`). Since 1.68.1 the same in the mono-repo's restructured layout
+(`src/apps/<app>/**`, `src/{course,ui,services,platform}/**`), matched through `src/monorepo-layout.ts`. Documentation, tests and workflows never match. The first
 three PRs of each cause are named, most direct files first. No field is added to `report.json` or
 the index; a lead to ask, never read by a verdict, the Gate or an exit code.
 
@@ -2090,7 +2096,8 @@ and it cannot be mistaken for a judged candidate, because it never writes the
 - **Side a** is, since 1.61.0, what production's reader serves (see
   [Production as it is served](#production-as-it-is-served)); when it cannot be matched, production as the
   monorepo's `release-dispatch.yml` reads it: the first `newTag` of
-  `deploy/k8s/overlays/reader/kustomization.yaml` on main.
+  `operate/deploy/k8s/overlays/reader/kustomization.yaml` on main, or, since 1.68.1 when main has not that,
+  `deploy/k8s/overlays/reader/kustomization.yaml` (the layout up to 18.0.0).
 - **Side b** is `sha-<short>` of the newest commit on main whose `image-build.yml`
   push run succeeded, so its four images are signed and attested. (`:main` is
   pushed before it is signed; a run that picks it up in that window cannot verify it.)
@@ -2235,6 +2242,17 @@ tag found. A reader that names a commit none of these match is drift too, and th
 runs it in a `production` job before the A/A, and Main to RC through `harness preview resolve`.
 
 ## Changes
+
+### 1.68.1 (patch; the mono-repo's restructured layout is read beside its 18.0.0 layout)
+
+The release note is [releases/1.68.1.md](releases/1.68.1.md). A patch: mono-repo #681 moves `apps/*` to `src/apps/*`,
+`packages/**` to `src/{course,ui,services,platform}/**`, `supabase`, `deploy` and `observability` to `operate/*` and
+`scripts` to `tools/scripts`. Everything the harness reads from the mono-repo by path now reads both layouts, through one
+map (`src/monorepo-layout.ts`, the mono-repo's own `tools/scripts/restructure/path-map.mjs`): `harness changes` and the
+attribution of causes to PRs, `harness validate` (the template, main's validate and the npm program's directory), the
+Main to RC resolve (the reader overlay on main) and the migration rehearsal's `scripts/fetch-migrations.sh`.
+`changes.json` gains the optional per-PR `moved`, the files a PR only moved, unchanged, into the new layout, which are
+no longer in its `files`. A path of the 18.0.0 layout is read exactly as before; verdicts and exit codes are unchanged.
 
 ### 1.68.0 (minor; Main to RC proposes the next release's claims)
 

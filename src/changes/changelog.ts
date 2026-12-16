@@ -9,8 +9,10 @@
  *     PRs they name. It answers both halves.
  * Neither usable, and the orphan check is "not measured", with the reason; it is never passed by default.
  *
- * The sections and the paths each covers are the monorepo's own (scripts/release-changelog.ts, SECTION_BY_PATH).
+ * The sections and the paths each covers are the monorepo's own (scripts/release-changelog.ts, SECTION_BY_PATH), in its
+ * 18.0.0 layout; since 1.68.1 a path of its moved layout is read as its 18.0.0 spelling (src/monorepo-layout.ts).
  */
+import { toOld } from "../monorepo-layout.ts";
 
 export const PRODUCT_SECTIONS = ["Reader", "Live", "Catalogue", "Time", "Shared Packages", "Infrastructure"] as const;
 export type ProductSection = (typeof PRODUCT_SECTIONS)[number];
@@ -28,7 +30,8 @@ const SECTION_BY_PATH: readonly [RegExp, ProductSection][] = [
 ];
 
 export function sectionOf(path: string): ProductSection | undefined {
-  return SECTION_BY_PATH.find(([re]) => re.test(path))?.[1];
+  const old = toOld(path);
+  return SECTION_BY_PATH.find(([re]) => re.test(old))?.[1];
 }
 
 export interface ChangelogEntry {

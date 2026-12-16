@@ -16,10 +16,13 @@
  *    (persistence) matches the reader and the packages. Documentation, tests and workflows never match: they cannot
  *    change what an image does. The PRs are ranked by how many files matched the direct paths (the app's source, a
  *    Dockerfile, for an image's packages the app's own package.json), then the indirect ones (the packages, a manifest), then by merge order.
+ *    Since 1.68.1 the globs are matched against a file's 18.0.0 spelling (src/monorepo-layout.ts, toOld), so a PR after the
+ *    mono-repo's restructure (`src/apps/<app>/**`, `src/{course,ui,services,platform}/**`) matches as one before it does.
  *
  * The attribution is a lead to read, never a verdict: it names who to ask, and nothing that judges reads it.
  */
 import picomatch from "picomatch";
+import { toOld } from "../monorepo-layout.ts";
 import type { Hunk } from "../types.ts";
 import type { Cause } from "../report/causes.ts";
 import type { Declaration } from "./declares.ts";
@@ -134,7 +137,7 @@ export function byPath(c: Pick<Cause, "artefact" | "apps">, prs: PrRisk[]): Attr
   const secondary = paths.secondary.length ? picomatch(paths.secondary, { dot: true }) : () => false;
   return prs
     .map((p, i) => {
-      const live = movedFiles(p).filter((f) => !INERT(f));
+      const live = movedFiles(p).map(toOld).filter((f) => !INERT(f));
       const one = live.filter((f) => primary(f)).length;
       return { p, i, one, two: live.filter((f) => !primary(f) && secondary(f)).length };
     })
@@ -163,7 +166,7 @@ export function byRoute(h: Pick<Hunk, "artefact" | "summary">, prs: PrRisk[]): P
   const path = REQUEST.exec(h.summary)?.[1]?.replace(/\/+$/, "") || undefined;
   if (!path) return [];
   return prs.filter((p) => movedFiles(p).some((f) => {
-    const m = ENDPOINT.exec(f);
+    const m = ENDPOINT.exec(toOld(f));
     return !!m && routePattern(m[1] ?? "").test(path);
   }));
 }

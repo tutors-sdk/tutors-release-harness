@@ -7,6 +7,7 @@
  * A line reader, not a YAML parser: the importers section of a pnpm lock (v6 to v9) is regular enough, and this keeps
  * a 20 000-line lock cheap to read twice per pull request.
  */
+import { toOld } from "../monorepo-layout.ts";
 
 /** `importer path -> dependency name -> resolved version` (peer suffixes and `link:` versions left out). */
 export type DirectDeps = Map<string, Map<string, string>>;
@@ -63,8 +64,10 @@ export function majorOf(version: string): string {
 /** Direct dependencies that moved a major, and ones that are new to their workspace package. */
 export function lockDelta(before: DirectDeps, after: DirectDeps): DepChange[] {
   const out: DepChange[] = [];
+  // Since 1.68.1 an importer the mono-repo's restructure moved (apps/reader -> src/apps/reader) is the same importer.
+  const beforeByOld = new Map([...before].map(([k, v]) => [toOld(k), v]));
   for (const [importer, deps] of after) {
-    const was = before.get(importer);
+    const was = before.get(importer) ?? beforeByOld.get(toOld(importer));
     for (const [name, to] of deps) {
       const from = was?.get(name);
       if (from === undefined) out.push({ kind: "new", name, importer, to });
