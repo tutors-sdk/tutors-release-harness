@@ -1,5 +1,6 @@
 import type { FetchLike } from "../course/capture.ts";
 import { pick } from "./jsr.ts";
+import { bothLayouts } from "../monorepo-layout.ts";
 
 /**
  * What an npm package in a lecturer's netlify.toml resolves to today (since 1.67.0, docs/validate-forecast.md).
@@ -35,6 +36,8 @@ export function npmSpecs(text: string): NpmSpec[] {
 
 /** Where the Tutors program is built in the mono-repo: a version published from anywhere else is not it. */
 export const TUTORS_PROGRAM_DIRECTORY = "packages/npm/tutors";
+/** Since 1.68.1 the program is published from src/apps/cli/npm/tutors after the mono-repo's restructure: either is it. */
+const TUTORS_PROGRAM_DIRECTORIES = bothLayouts(TUTORS_PROGRAM_DIRECTORY);
 
 export interface NpmResolution {
   spec: string;
@@ -75,10 +78,10 @@ export async function resolveNpm(spec: NpmSpec, fetch: FetchLike, needsValidate 
   const found = { ...base, version, ...(published ? { published } : {}) };
   if (!needsValidate) return found;
   const repo = pkg.versions?.[version]?.repository;
-  const hasValidate = typeof repo === "object" && repo.directory === TUTORS_PROGRAM_DIRECTORY && /tutors-sdk\/tutors-mono-repo/.test(repo.url ?? "");
+  const hasValidate = typeof repo === "object" && TUTORS_PROGRAM_DIRECTORIES.includes(repo.directory ?? "") && /tutors-sdk\/tutors-mono-repo/.test(repo.url ?? "");
   return {
     ...found,
     hasValidate,
-    ...(hasValidate ? {} : { problem: `${spec.name} ${version}, which ${spec.spec} resolves to, is not the Tutors program from the mono-repo's ${TUTORS_PROGRAM_DIRECTORY}, so it has no validate command` })
+    ...(hasValidate ? {} : { problem: `${spec.name} ${version}, which ${spec.spec} resolves to, is not the Tutors program from the mono-repo's ${TUTORS_PROGRAM_DIRECTORIES.join(" or ")}, so it has no validate command` })
   };
 }

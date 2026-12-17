@@ -3,7 +3,7 @@
 `harness run --mode migration --a <ref> --b <ref>` rehearses the candidate's
 database migrations against the production schema on a throwaway Postgres:
 
-1. Fetch `supabase/migrations/*.sql` from the monorepo at ref **a** (the
+1. Fetch `operate/supabase/migrations/*.sql` (`supabase/migrations/` up to 18.0.0) from the monorepo at ref **a** (the
    deployed version) and ref **b** (the candidate) — `scripts/fetch-migrations.sh`,
    a sparse checkout, nothing else from the repo.
 2. Start `postgres:16-alpine`, apply `supabase-baseline.sql` and

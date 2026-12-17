@@ -93,7 +93,7 @@ pnpm harness run --mode migration --a dir:tests/fixtures/migrations/a --b dir:te
 ```
 
 No app stacks. A throwaway `postgres:16-alpine` gets the Supabase baseline
-roles, then a's `supabase/migrations`, is snapshotted with `pg_dump`, gets the
+roles, then a's `supabase/migrations` (`operate/supabase/migrations` after the mono-repo's restructure), is snapshotted with `pg_dump`, gets the
 migrations b adds, and the two schema catalogues are compared with the
 expand/contract rule (`fixtures/migrations/README.md`). The snapshot is then
 restored into a fresh database and must equal a's catalogue. `--snapshot

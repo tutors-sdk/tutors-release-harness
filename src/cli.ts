@@ -331,7 +331,7 @@ const USAGE = `tutors-release-harness
   harness validate channel --monorepo <mono-repo checkout with tags> --a <production tag> --b <candidate tag> [--out f] [--json]
       The mono-repo's tutors validate, which decides whether a lecturer's course deploys since the standard netlify.toml
       runs it before the generator (since 1.63.0; docs/validate-forecast.md). deploy reads the build command in the
-      checkout's template (packages/jsr/course-rules/src/templates.ts) and asks its registry whether every package in it
+      checkout's template (src/course/rules/src/templates.ts; packages/jsr/course-rules/... before the restructure) and asks its registry whether every package in it
       resolves (npm since mono-repo 18.0.0, #641: npx --yes tutors@5; jsr.io before), and whether the one it runs as
       validate has that command; exit 1 when a course built from the template would fail its deploy. forecast runs
       main's validate (from the checkout's source: under Node with the checkout's tsx, or Deno for a Deno-era checkout)

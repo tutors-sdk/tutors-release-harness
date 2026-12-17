@@ -192,7 +192,7 @@ tags the candidate when a `release/**` branch is pushed and dispatches the harne
 
 **The tag that is deployed is the tag to pass as `--a`.** Do not compare
 against `main` when you mean production. The monorepo's kustomize overlays
-carry the deployed version (`deploy/k8s/overlays/<app>/kustomization.yaml`,
+carry the deployed version (`operate/deploy/k8s/overlays/<app>/kustomization.yaml`; `deploy/k8s/...` up to 18.0.0;
 `images[].newTag`) — that value is the production tag, and the release
 workflow records it in the report.
 

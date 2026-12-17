@@ -23,6 +23,7 @@ import { MONOREPO_PULLS, prsIn } from "../ci/scorecard.ts";
 import { claimLabel } from "../claims/rules.ts";
 import type { Changes, PrRisk } from "../changes/signals.ts";
 import { applyMarks, type MarkRecord } from "../glance/marks.ts";
+import { toOld } from "../monorepo-layout.ts";
 import { APP_OF_PREFIX, GLANCE_KINDS, KIND_TITLES, hunkJourneys, journeySet, type GlanceInputs, type GlanceItem, type GlanceKind } from "../glance/rank.ts";
 import { hunkAnchor, type Confidence } from "../score/confidence.ts";
 import type { RunRuleFiring, RunRuleId, Trends } from "../scoreboard/trends.ts";
@@ -272,7 +273,7 @@ function prsFor(h: Hunk, c: WhyContext, claim: Claim | undefined): string {
   const named = prsIn(claim?.reason).map((n) => ch.prs.find((p) => p.pr === n)).filter((p): p is PrRisk => !!p);
   if (named.length) return named.map((p) => prFact(p, ch)).join("; ");
   const app = APP_OF_PREFIX[h.scope.split("/")[0]!.split(":")[0]!];
-  const byApp = app ? ch.prs.filter((p) => !p.release && p.files.some((f) => f.startsWith(`apps/${app}/`))).sort((x, y) => y.churn - x.churn) : [];
+  const byApp = app ? ch.prs.filter((p) => !p.release && p.files.some((f) => toOld(f).startsWith(`apps/${app}/`))).sort((x, y) => y.churn - x.churn) : [];
   if (!byApp.length) return `no PR between ${ch.a} and ${ch.b} is tied to it (no claim names one${app ? `, and none changed apps/${app}/` : ", and the hunk is in no app"})`;
   return `none named by a claim; ${plural(byApp.length, "PR")} changed apps/${app}/ between ${ch.a} and ${ch.b}, largest first: ${byApp
     .slice(0, 3)

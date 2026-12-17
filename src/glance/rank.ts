@@ -22,6 +22,7 @@ import { MONOREPO_PULLS, isBroad, prsIn } from "../ci/scorecard.ts";
 import { decisionsOf } from "../claims/decisions.ts";
 import { claimLabel } from "../claims/rules.ts";
 import type { Changes } from "../changes/signals.ts";
+import { toOld } from "../monorepo-layout.ts";
 import { hunkAnchor, reportLink, type Located } from "../score/confidence.ts";
 import { RULES } from "../score/weights.ts";
 import type { ScoreboardLine } from "../scoreboard/line.ts";
@@ -157,7 +158,8 @@ function median(xs: number[]): number | null {
 
 /** A page key's first part is the app (or the signed-in reader) it was read from: `reader-auth:topic`. */
 export const APP_OF_PREFIX: Record<string, string> = { reader: "reader", "reader-auth": "reader", "live-auth": "live", "time-auth": "time", reference: "reader", catalogue: "catalogue", live: "live", time: "time" };
-const appOfFile = (path: string) => /^apps\/([^/]+)\//.exec(path)?.[1];
+/** The app a mono-repo file is in, in either layout (src/monorepo-layout.ts). */
+const appOfFile = (path: string) => /^apps\/([^/]+)\//.exec(toOld(path))?.[1];
 
 // ---- the journey set -------------------------------------------------------------------------------------
 

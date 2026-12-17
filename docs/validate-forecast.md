@@ -32,7 +32,8 @@ lecturers that no image the harness compares would show.
 pnpm harness validate deploy --candidate ../tutors-mono-repo [--out deploy.json] [--json]
 ```
 
-This reads the build command in the checkout's template (`packages/jsr/course-rules/src/templates.ts`). It asks
+This reads the build command in the checkout's template (`src/course/rules/src/templates.ts`, or
+`packages/jsr/course-rules/src/templates.ts` in a checkout from before the mono-repo's restructure, since 1.68.1). It asks
 `jsr.io/@scope/name/meta.json` which version Deno would run for each `jsr:` specifier (the highest in range, never a
 pre-release). For the specifier run as `validate`, it also asks `<version>_meta.json` whether that version exports
 `./validate`. The command exits 1 when a course built from the template would fail its deploy.
