@@ -10,7 +10,8 @@
  *
  * This file decides WHAT to judge, from the same sources the monorepo's release-dispatch.yml uses:
  *
- *   production  the reader overlay's `newTag` on the monorepo's main (deploy/k8s/overlays/reader/kustomization.yaml)
+ *   production  the reader overlay's `newTag` on the monorepo's main (operate/deploy/k8s/overlays/reader/kustomization.yaml,
+ *               deploy/k8s/... before the mono-repo's restructure)
  *   candidate   `sha-<short>` of the newest commit on main whose image-build.yml push run succeeded. A run that
  *               succeeded has pushed, signed and attested all four images, so the tag is never caught mid-build (the
  *               `:main` tag is pushed before it is signed, and a run that picks it up in that window cannot verify it)
@@ -27,10 +28,21 @@ import { appendFileSync } from "node:fs";
 import { parseIndex, type ReportIndex } from "./report-archive.ts";
 import { harnessInfo } from "../version.ts";
 import { liveProduction, type LiveProduction } from "./live-production.ts";
+import { READER_OVERLAYS } from "../monorepo-layout.ts";
 
 export const MONOREPO = "tutors-sdk/tutors-mono-repo";
 export const PREVIEW_BRANCH = "main-preview";
-export const READER_OVERLAY = "deploy/k8s/overlays/reader/kustomization.yaml";
+/**
+ * Since 1.68.1: the reader overlay on main, wherever main's layout keeps it (src/monorepo-layout.ts): the restructured
+ * path first, then 18.0.0's. `get` answers undefined for a file main does not have.
+ */
+export async function readerOverlay(get: (path: string) => Promise<string | undefined>): Promise<string> {
+  for (const path of READER_OVERLAYS) {
+    const text = await get(path);
+    if (text !== undefined) return text;
+  }
+  throw new Error(`${MONOREPO}@main has none of ${READER_OVERLAYS.join(", ")}`);
+}
 export const IMAGE_WORKFLOW = "image-build.yml";
 
 const TAG = /^[0-9A-Za-z][0-9A-Za-z._-]{0,127}$/;
@@ -142,7 +154,7 @@ export async function decide(src: Sources, o: { production?: string | undefined;
     live = src.live ? await src.live(pinned) : undefined;
     production = live && (live.source === "live" || !pinned) && live.tag !== "main" ? live.tag : pinned;
   }
-  if (!production) throw new Error(`could not read a version from newTag in ${READER_OVERLAY} on ${MONOREPO}@main`);
+  if (!production) throw new Error(`could not read a version from newTag in the reader overlay (${READER_OVERLAYS.join(" or ")}) on ${MONOREPO}@main`);
   let candidate = o.candidate;
   let sha = "";
   let built = "";
@@ -165,7 +177,7 @@ export async function decide(src: Sources, o: { production?: string | undefined;
   const claimsUrl = `https://raw.githubusercontent.com/${MONOREPO}/${sha || "main"}/release/claims.yaml`;
   // Only when production is the overlay's: a production given by hand is what the person meant. A failed lookup is no warning.
   const released = o.production || live?.source === "live" || !src.tags ? undefined : newerRelease(await src.tags().catch(() => []), production);
-  const stalePin = released && `the monorepo has tagged ${released}, but ${READER_OVERLAY} on main still pins ${production}: production is judged as ${production} until the \`pnpm deploy:pin ${released}\` pull request merges (release/SOP.md, step 10)`;
+  const stalePin = released && `the monorepo has tagged ${released}, but the reader overlay on main still pins ${production}: production is judged as ${production} until the \`pnpm deploy:pin ${released}\` pull request merges (release/SOP.md, step 10)`;
   const extra = { ...(stalePin ? { stalePin } : {}), ...(live?.drift ? { drift: live.drift } : {}) };
   const harnessVersion = o.harnessVersion ?? harnessInfo().version;
   const seen = o.force ? undefined : judgedBefore(parseIndex(await src.index()), { production, candidate, harnessVersion });
@@ -184,7 +196,7 @@ export function githubSources(env: NodeJS.ProcessEnv = process.env): Sources {
     return res.text();
   };
   return {
-    overlay: async () => (await get(`repos/${MONOREPO}/contents/${READER_OVERLAY}?ref=main`, true))!,
+    overlay: () => readerOverlay((path) => get(`repos/${MONOREPO}/contents/${path}?ref=main`, true, true)),
     imageRuns: async () => (JSON.parse((await get(`repos/${MONOREPO}/actions/workflows/${IMAGE_WORKFLOW}/runs?branch=main&event=push&status=success&per_page=20`))!) as { workflow_runs: WorkflowRun[] }).workflow_runs,
     index: () => get(`repos/${repo}/contents/reports/index.json?ref=${PREVIEW_BRANCH}`, true, true),
     tags: async () => (JSON.parse((await get(`repos/${MONOREPO}/tags?per_page=100`))!) as { name: string }[]).map((t) => t.name),

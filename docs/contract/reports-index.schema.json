@@ -103,6 +103,18 @@
             }
           }
         },
+        "proposal": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["added", "removed", "needsPerson", "changed"],
+          "description": "Since 1.68.0, Main to RC forecasts kept with --claims only: the claims proposed beside the run (claims-proposed.yaml, claims-proposed.json, claims-proposed.md). added: claims for causes a PR explains (declared or pinned by its code); removed: claims production already ships; needsPerson: causes no PR explains, never claimed by the proposal; changed: whether claims-proposed.yaml differs from the claims file judged. Advisory: never read by a verdict or the Gate.",
+          "properties": {
+            "added": { "type": "integer", "minimum": 0 },
+            "removed": { "type": "integer", "minimum": 0 },
+            "needsPerson": { "type": "integer", "minimum": 0 },
+            "changed": { "type": "boolean" }
+          }
+        },
         "files": { "type": "array", "items": { "type": "string" }, "description": "Paths relative to reports/." }
       }
     }

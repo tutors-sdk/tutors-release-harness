@@ -138,6 +138,11 @@ export function isStreamedMedia(n: { status: number; contentType: string }): boo
   return n.status === 206 || /^(video|audio)\//i.test(n.contentType);
 }
 
+/** What a request answered, as one string: two occurrences of a request that answered the same are a pair. */
+function answerOf(n: { status: number; contentType: string; cacheControl: string; schemaHash: string }): string {
+  return `${n.status} ${n.contentType} ${n.cacheControl} ${n.schemaHash}`;
+}
+
 export const network: Engine = (a, b) => {
   const hunks: Hunk[] = [];
   for (const pair of pagePairs(a, b)) {
@@ -162,22 +167,48 @@ export const network: Engine = (a, b) => {
       hunks.push({ id: hunkId("network", scope), artefact: "network", scope, path: pair.path, severity: "fail", summary: `${pair.pageKey}: new request on b: ${scope}` });
     }
 
-    // Per-entry comparison for requests both sides made.
-    const firstB = new Map(pair.b.network.map((n) => [key(n), n] as const));
-    for (const na of pair.a.network) {
-      const nb = firstB.get(key(na));
-      if (!nb) continue;
-      const scope = `${na.method} ${routeOf(na.url)}`;
-      const fields: [string, string | number, string | number][] = [
-        ["status", na.status, nb.status],
-        ["content-type", na.contentType, nb.contentType],
-        ["cache-control", na.cacheControl, nb.cacheControl],
-        ["response schema", na.schemaHash, nb.schemaHash]
-      ];
-      for (const [field, va, vb] of fields) {
-        // A body one side never got to read says nothing about the release (src/collectors/browser.ts, SCHEMA_UNREAD).
-        if (field === "response schema" && (va === "unread" || vb === "unread")) continue;
-        if (va !== vb) hunks.push({ id: hunkId("network", scope), artefact: "network", scope, path: pair.path, severity: "fail", summary: `${pair.pageKey}: ${scope} ${field} changed: ${va || "∅"} → ${vb || "∅"}` });
+    // Per-entry comparison for requests both sides made. Since 1.67.4 a request made more than once on a page is
+    // compared occurrence by occurrence, not every a occurrence against one b occurrence: a signed-in 18.0.0 page asks
+    // GET /actor twice, anonymous then signed in, and comparing both a answers with b's last read as a schema change on
+    // every page of an A/A. An occurrence that answered the same on both sides is paired first, whatever order they
+    // arrived in; what is left is paired in arrival order, and only those pairs can differ.
+    const group = (entries: typeof pair.a.network) => {
+      const groups = new Map<string, typeof entries>();
+      for (const n of entries) groups.set(key(n), [...(groups.get(key(n)) ?? []), n]);
+      return groups;
+    };
+    const unmatched = (entries: typeof pair.a.network, other: typeof pair.a.network) => {
+      const left = [...other];
+      return entries.filter((n) => {
+        const i = left.findIndex((m) => answerOf(m) === answerOf(n));
+        if (i < 0) return true;
+        left.splice(i, 1);
+        return false;
+      });
+    };
+    const groupsB = group(pair.b.network);
+    for (const [k, entriesA] of group(pair.a.network)) {
+      const entriesB = groupsB.get(k);
+      if (!entriesB) continue;
+      // Streamed media is requested as often as buffering needs: its first request on each side stands for it.
+      const streamed = isStreamedMedia(entriesA[0]!);
+      const pairsA = streamed ? entriesA.slice(0, 1) : unmatched(entriesA, entriesB);
+      const pairsB = streamed ? entriesB.slice(0, 1) : unmatched(entriesB, entriesA);
+      for (let i = 0; i < Math.min(pairsA.length, pairsB.length); i++) {
+        const na = pairsA[i]!;
+        const nb = pairsB[i]!;
+        const scope = `${na.method} ${routeOf(na.url)}`;
+        const fields: [string, string | number, string | number][] = [
+          ["status", na.status, nb.status],
+          ["content-type", na.contentType, nb.contentType],
+          ["cache-control", na.cacheControl, nb.cacheControl],
+          ["response schema", na.schemaHash, nb.schemaHash]
+        ];
+        for (const [field, va, vb] of fields) {
+          // A body one side never got to read says nothing about the release (src/collectors/browser.ts, SCHEMA_UNREAD).
+          if (field === "response schema" && (va === "unread" || vb === "unread")) continue;
+          if (va !== vb) hunks.push({ id: hunkId("network", scope), artefact: "network", scope, path: pair.path, severity: "fail", summary: `${pair.pageKey}: ${scope} ${field} changed: ${va || "∅"} → ${vb || "∅"}` });
+        }
       }
     }
   }

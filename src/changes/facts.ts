@@ -5,6 +5,7 @@
  * temporary repository), and returns plain data. The rules that turn that data into points are in signals.ts, which
  * is pure. Nothing here guesses: a file git cannot show is absent, and the signal that needed it says "not measured".
  */
+import { layoutMoves, mayHoldLayoutMoves, parseNumstatZ, toOld } from "../monorepo-layout.ts";
 import { parseLock, lockDelta, type DepChange } from "./lock.ts";
 
 /** `git <args>` in the monorepo checkout; throws when git fails. */
@@ -49,6 +50,18 @@ export interface Unit {
   firstContribution: boolean;
   /** The direct dependencies its pnpm-lock.yaml change moved. */
   deps: DepChange[];
+  /**
+   * Since 1.67.3: the files it changed that it leaves exactly as they are at the older tag. A merge-back of a release
+   * (mono-repo #671 brought 18.0.0's version bumps and changelog back to main as a squash) changes them on main, yet
+   * they hold production's own content, so they cannot make a difference from production. Absent when there are none.
+   */
+  atBase?: string[];
+  /**
+   * Since 1.68.1: how many files it only moved, unchanged, to where the mono-repo's restructure puts them
+   * (src/monorepo-layout.ts). They are left out of `files`: a file moved byte for byte cannot change what an app does.
+   * Absent when there are none.
+   */
+  moved?: number;
 }
 
 export interface Release {
@@ -175,6 +188,41 @@ function show(git: Git, ref: string, path: string): string | undefined {
   }
 }
 
+/**
+ * `git diff --numstat` between two commits, every rename read as a delete and an add, as since 1.10.0. Since 1.68.1 a
+ * diff that moves files to the mono-repo's new layout (src/monorepo-layout.ts) is asked again with rename detection: a
+ * file moved unchanged is left out (`moved` lists both its paths), and one moved with edits is one change at its new
+ * path: with the lines it changed when git sees the rename, else with its old file's lines deleted and its new file's
+ * added. A diff with no path in both layouts is read exactly as before, with one git call.
+ */
+export function diffFiles(git: Git, from: string, to: string): { files: FileChange[]; moved: string[] } {
+  const files = parseNumstat(git(["diff", "--numstat", "--no-renames", from, to]));
+  if (!mayHoldLayoutMoves(files.map((f) => f.path))) return { files, moved: [] };
+  let moves: ReturnType<typeof layoutMoves>;
+  try {
+    moves = layoutMoves(parseNumstatZ(git(["diff", "--numstat", "-M", "-z", from, to])));
+  } catch {
+    return { files, moved: [] };
+  }
+  const gone = new Set([...moves.pure, ...moves.edited].flatMap((e) => [e.from!, e.path]));
+  const left = files.filter((f) => !gone.has(f.path));
+  // A file rewritten too much for git to call it a rename (a short tsconfig.json) is still one file: its 18.0.0 path
+  // deleted and its new one added become one change at the new path.
+  const byPath = new Map(left.map((f) => [f.path, f]));
+  const paired = new Set<string>();
+  const kept: FileChange[] = moves.edited.map((e) => ({ path: e.path, added: e.added, deleted: e.deleted }));
+  for (const f of left) {
+    const was = toOld(f.path) !== f.path ? byPath.get(toOld(f.path)) : undefined;
+    if (was && was.added === 0 && f.deleted === 0) {
+      kept.push({ path: f.path, added: f.added, deleted: was.deleted });
+      paired.add(was.path).add(f.path);
+    }
+  }
+  kept.push(...left.filter((f) => !paired.has(f.path)));
+  kept.sort((x, y) => (x.path < y.path ? -1 : x.path > y.path ? 1 : 0));
+  return { files: kept, moved: moves.pure.flatMap((e) => [e.from!, e.path]) };
+}
+
 /** Commits of a range with their author and files, oldest first, merges left out. */
 function commitsIn(git: Git, range: string[]): Commit[] {
   const text = git(["log", "--no-merges", "--reverse", "--no-renames", "--name-only", `--format=${F_SEP}%H${F_NUL}%an${F_NUL}%ae`, ...range]);
@@ -210,6 +258,21 @@ function depsBetween(git: Git, from: string, to: string): DepChange[] | undefine
   return lockDelta(parseLock(before), parseLock(after));
 }
 
+/**
+ * Since 1.67.3: of `paths` (a commit's changed files), those that hold the same content at `sha` as at `base` (both
+ * absent counts as the same). `git diff --name-only base sha` lists those that differ; the rest are the base's own.
+ */
+export function filesAtBase(git: Git, base: string, sha: string, paths: string[]): string[] {
+  if (!paths.length) return [];
+  let differ: Set<string>;
+  try {
+    differ = new Set(git(["diff", "--name-only", "--no-renames", base, sha, "--", ...paths]).split("\n").map((l) => l.trim()).filter(Boolean));
+  } catch {
+    return [];
+  }
+  return paths.filter((p) => !differ.has(p));
+}
+
 /** Read what changed between `a` and `b` (harness or monorepo tag names), with `history` releases before `a`. */
 export function collect(git: Git, o: { a: string; b: string; history: number }): ChangeFacts {
   const refs = { a: resolveTag(git, o.a), b: resolveTag(git, o.b) };
@@ -221,15 +284,18 @@ export function collect(git: Git, o: { a: string; b: string; history: number }):
     const [parents = "", name = "", email = "", subject = "", body = ""] = git(["log", "-1", `--format=%P${F_NUL}%an${F_NUL}%ae${F_NUL}%s${F_NUL}%b`, sha]).split(NUL);
     const merge = parents.trim().split(/\s+/).length > 1;
     const { pr, title, release } = pullRequestOf(subject, body);
-    const files = parseNumstat(git(["diff", "--numstat", "--no-renames", `${sha}^1`, sha]));
-    const commits = merge ? commitsIn(git, [`${sha}^1..${sha}`]) : [{ sha, author: { name, email }, files: files.map((f) => f.path) }];
+    const { files, moved } = diffFiles(git, `${sha}^1`, sha);
+    const movedPaths = new Set(moved);
+    const unmoved = (c: Commit): Commit => (movedPaths.size ? { ...c, files: c.files.filter((p) => !movedPaths.has(p)) } : c);
+    const commits = merge ? commitsIn(git, [`${sha}^1..${sha}`]).map(unmoved) : [{ sha, author: { name, email }, files: files.map((f) => f.path) }];
     const author = commits[0]?.author ?? { name, email };
     const deps = files.some((f) => f.path === LOCKFILE) ? (depsBetween(git, `${sha}^1`, sha) ?? []) : [];
-    units.push({ sha, pr, title, release, author, files, commits, firstContribution: !isKnown(known, author), deps });
+    const atBase = filesAtBase(git, refs.a, sha, files.map((f) => f.path));
+    units.push({ sha, pr, title, release, author, files, commits, firstContribution: !isKnown(known, author), deps, ...(atBase.length ? { atBase } : {}), ...(moved.length ? { moved: moved.length / 2 } : {}) });
   }
   const tags = git(["tag", "--list"]).split("\n").filter(Boolean);
-  const history = historyRanges(tags, refs.a, o.history).map((r) => ({ ...r, files: parseNumstat(git(["diff", "--numstat", "--no-renames", r.from, r.to])) }));
-  const net = parseNumstat(git(["diff", "--numstat", "--no-renames", refs.a, refs.b]));
+  const history = historyRanges(tags, refs.a, o.history).map((r) => ({ ...r, files: diffFiles(git, r.from, r.to).files }));
+  const net = diffFiles(git, refs.a, refs.b).files;
   const changelog = show(git, refs.b, "CHANGELOG.md");
   const deps = depsBetween(git, refs.a, refs.b);
   let repo: string | undefined;

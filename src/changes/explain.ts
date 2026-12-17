@@ -223,6 +223,14 @@ export function explainGap(run: LedgerRun, history: LedgerRun[]): Explanation {
     const d = live.get(prId(p));
     return d ? { ...p, declares: d } : p;
   };
+  // Since 1.68.0: which files a PR leaves at the baseline's own content (1.67.3, `atBase`) is read from the run's own
+  // range too. A window kept by 1.67.2 or before has none, and named a release merged back (#671 beside 18.0.0) by the
+  // files it only brought back from production.
+  const atBaseNow = new Map((run.changes?.prs ?? []).filter((p) => p.atBase?.length).map((p) => [prId(p), p.atBase!]));
+  const withAtBase = <P extends { pr: number | null; sha: string; atBase?: string[] }>(p: P): P => {
+    const a = atBaseNow.get(prId(p));
+    return a && !p.atBase?.length ? { ...p, atBase: a } : p;
+  };
 
   // Claimed: one row per claim.
   const claims = new Map<string, ClaimRow>();
@@ -275,7 +283,7 @@ export function explainGap(run: LedgerRun, history: LedgerRun[]): Explanation {
     const before = first > 0 && !unrun ? chain[first - 1] : undefined;
     // The oldest kept forecast's window is its whole range, every PR since the baseline; when it kept no range, the
     // oldest range that was kept.
-    const window = before ? (at.changes && before.changes ? mergedSince(at.changes, before.changes) : []) : ((at.changes ?? chain.find((r) => r.changes)?.changes)?.prs.filter((p) => !p.release) ?? []);
+    const window = (before ? (at.changes && before.changes ? mergedSince(at.changes, before.changes) : []) : ((at.changes ?? chain.find((r) => r.changes)?.changes)?.prs.filter((p) => !p.release) ?? [])).map(withAtBase);
     if (!window.length) {
       if (before) orphan("no-merge", h, at);
       else orphan(unrun ? "first-measured" : "before-record", h, at, [], at.ranAt);

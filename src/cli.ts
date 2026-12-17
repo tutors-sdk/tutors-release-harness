@@ -133,13 +133,15 @@ const USAGE = `tutors-release-harness
   harness override list [--since <date>] [--json]
       The local, append-only record of every FAIL a person overrode.
   harness reports keep --dir <run dir | report.json> [--store dir] [--run-url u] [--keep-last n] [--keep-days n] [--rules f]
-                       [--migration <run dir>] [--upgrade <run dir>]
+                       [--migration <run dir>] [--upgrade <run dir>] [--claims claims.yaml]
       Keep a run's report.json, report.md and report.html, and its scorecard, under <store>/reports/<ranAt>-<mode>/ and
       list it in <store>/reports/index.json, newest first, so it outlives the artifact. --keep-last drops older runs, but
       never one younger than --keep-days (since 1.16.0). Since 1.13.1 a release run scored beside it (confidence.json,
       changes.json) is kept with them, its report.md and report.html led by the Gate, the RCS and its band, the glance and
       the change risk per PR, as harness release leads its own. Since 1.16.0 --migration and --upgrade keep the run's
-      rehearsals beside it (migration/, upgrade/), and the kept confidence.json links them there. Not stable.
+      rehearsals beside it (migration/, upgrade/), and the kept confidence.json links them there. Since 1.68.0 --claims (the
+      claims file the run judged) keeps beside a forecast the claims it proposes (claims-proposed.yaml, .json, .md): a
+      claim for each cause a PR explains, shipped claims taken out. Not stable.
   harness scorecard --report <run dir | report.json> [--rules rules.json] [--json]
       A 0-100 score with every deduction, the A/A normalness, EARS Rule -> diffs -> PRs, and at most five pages to test
       by hand. PRs come from a Rule's "prs" in rules.json and "PR #n" in claim reasons. Never changes a verdict. Not stable.
@@ -329,7 +331,7 @@ const USAGE = `tutors-release-harness
   harness validate channel --monorepo <mono-repo checkout with tags> --a <production tag> --b <candidate tag> [--out f] [--json]
       The mono-repo's tutors validate, which decides whether a lecturer's course deploys since the standard netlify.toml
       runs it before the generator (since 1.63.0; docs/validate-forecast.md). deploy reads the build command in the
-      checkout's template (packages/jsr/course-rules/src/templates.ts) and asks its registry whether every package in it
+      checkout's template (src/course/rules/src/templates.ts; packages/jsr/course-rules/... before the restructure) and asks its registry whether every package in it
       resolves (npm since mono-repo 18.0.0, #641: npx --yes tutors@5; jsr.io before), and whether the one it runs as
       validate has that command; exit 1 when a course built from the template would fail its deploy. forecast runs
       main's validate (from the checkout's source: under Node with the checkout's tsx, or Deno for a Deno-era checkout)

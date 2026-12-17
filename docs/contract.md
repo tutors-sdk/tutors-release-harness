@@ -1,6 +1,6 @@
 # The integration contract
 
-Contract version: `1.67.1`
+Contract version: `1.68.1`
 
 This is what `tutors-sdk/tutors-mono-repo` (or anything else) may build
 against. Everything here is derived from the code, and
@@ -1272,6 +1272,11 @@ not a release).
 | reviews | at least one `APPROVED` review, from `GET /repos/{repo}/pulls/{n}/reviews` with `GITHUB_TOKEN` (else `GH_TOKEN`) | floor, no points, per PR without one and per commit straight to main (known without a token) | no token, or an origin that is not GitHub; a PR GitHub cannot answer for is `reviewed: null` and named |
 | dependencies | the direct dependencies of each importer in `pnpm-lock.yaml`, `A` against `B` | −5 per major bump (for 0.x, a minor), on the PR that moved it; new ones listed | a side has no `pnpm-lock.yaml` |
 
+The paths above are the mono-repo's 18.0.0 layout. Since 1.68.1 a path of its restructured layout (mono-repo #681:
+`src/apps/<x>`, `src/{course,ui,services,platform}/<x>`, `operate/*`, `tools/*`, `reports/api`) is read as its 18.0.0
+spelling (`src/monorepo-layout.ts`), so a range that spans the move measures one file as one file. A file a PR only moved
+there, unchanged, is left out of its `files` and counted in `moved`; one moved with edits is one change at its new path.
+
 **The traceability block** (since 1.56.0; harness hardening plan, E1). `traceability` is the
 score's Requirements traceability input, built from `prs` and, with `--claims <claims.yaml>`, the
 release's claims (`src/score/traceability.ts`):
@@ -2005,7 +2010,8 @@ it: those in this run's `changes.json` and not in that run's. Of those, the ones
 match the cause's paths are named, or all of them when none match. Every other cause is matched
 by path: for a page, log, metric or journey table the app's own source (`apps/<app>/**`, direct)
 and then `packages/**`; for an image a Dockerfile (direct) and then a package manifest or
-`pnpm-lock.yaml` (`sbom`, `vulns`). Documentation, tests and workflows never match. The first
+`pnpm-lock.yaml` (`sbom`, `vulns`). Since 1.68.1 the same in the mono-repo's restructured layout
+(`src/apps/<app>/**`, `src/{course,ui,services,platform}/**`), matched through `src/monorepo-layout.ts`. Documentation, tests and workflows never match. The first
 three PRs of each cause are named, most direct files first. No field is added to `report.json` or
 the index; a lead to ask, never read by a verdict, the Gate or an exit code.
 
@@ -2090,7 +2096,8 @@ and it cannot be mistaken for a judged candidate, because it never writes the
 - **Side a** is, since 1.61.0, what production's reader serves (see
   [Production as it is served](#production-as-it-is-served)); when it cannot be matched, production as the
   monorepo's `release-dispatch.yml` reads it: the first `newTag` of
-  `deploy/k8s/overlays/reader/kustomization.yaml` on main.
+  `operate/deploy/k8s/overlays/reader/kustomization.yaml` on main, or, since 1.68.1 when main has not that,
+  `deploy/k8s/overlays/reader/kustomization.yaml` (the layout up to 18.0.0).
 - **Side b** is `sha-<short>` of the newest commit on main whose `image-build.yml`
   push run succeeded, so its four images are signed and attested. (`:main` is
   pushed before it is signed; a run that picks it up in that window cannot verify it.)
@@ -2138,6 +2145,18 @@ and it cannot be mistaken for a judged candidate, because it never writes the
   Since 1.20.2 it shows the claims it owes, one draft per cause, where the glance was.
   Since 1.18.0 the quality record the score read is kept beside it (`quality.json`).
   The report pages show the newest at the top.
+- **Claims proposed** (since 1.68.0) beside each kept forecast: `claims-proposed.yaml` is main's
+  `release/claims.yaml` as the run judged it, with one claim appended for each cause whose every difference
+  the ledger of the gap (`src/changes/explain.ts`) puts on a PR, declared in its CHANGELOG line or pinned
+  on it by its code, and the claims production already ships taken out. A claim's scope is the cause's
+  draft from "Claims owed"; its reason names the PR as `PR #n (title)` (a declared cause keeps its CHANGELOG
+  line) and no Rule is guessed. A cause no PR explains, one only partly explained, or one whose narrowest
+  scope would also take another cause's differences, is never claimed: `claims-proposed.json` lists it under
+  `needsPerson` with the ledger's reason, beside `added`, `removed`, `changed` and `claimsSha256` (the sha256
+  of the file judged, so a reader can tell whether main's file has moved since), and `claims-proposed.md`
+  says the same in words for a pull request. The index entry carries `proposal` (the three counts and
+  `changed`). Advisory: nothing that judges reads it. The harness writes to no other repository; the
+  monorepo's own workflow, with its own token, turns the newest proposal into its claims pull request.
 
 ## What the harness does to a pull request
 
@@ -2223,6 +2242,46 @@ tag found. A reader that names a commit none of these match is drift too, and th
 runs it in a `production` job before the A/A, and Main to RC through `harness preview resolve`.
 
 ## Changes
+
+### 1.68.1 (patch; the mono-repo's restructured layout is read beside its 18.0.0 layout)
+
+The release note is [releases/1.68.1.md](releases/1.68.1.md). A patch: mono-repo #681 moves `apps/*` to `src/apps/*`,
+`packages/**` to `src/{course,ui,services,platform}/**`, `supabase`, `deploy` and `observability` to `operate/*` and
+`scripts` to `tools/scripts`. Everything the harness reads from the mono-repo by path now reads both layouts, through one
+map (`src/monorepo-layout.ts`, the mono-repo's own `tools/scripts/restructure/path-map.mjs`): `harness changes` and the
+attribution of causes to PRs, `harness validate` (the template, main's validate and the npm program's directory), the
+Main to RC resolve (the reader overlay on main) and the migration rehearsal's `scripts/fetch-migrations.sh`.
+`changes.json` gains the optional per-PR `moved`, the files a PR only moved, unchanged, into the new layout, which are
+no longer in its `files`. A path of the 18.0.0 layout is read exactly as before; verdicts and exit codes are unchanged.
+
+### 1.68.0 (minor; Main to RC proposes the next release's claims)
+
+The release note is [releases/1.68.0.md](releases/1.68.0.md). A minor: `harness reports keep --claims <file>` keeps
+beside a forecast the claims it proposes (`claims-proposed.yaml`, `.json`, `.md`, see [Main to RC](#main-to-rc)), and
+the index entry gains the optional `proposal`. `main-preview.yml` passes main's claims as the run judged them. The ledger also reads each PR's `atBase` from the run's own range, so a window kept before 1.67.3 no longer names a release merged back. Verdicts,
+the Gate and exit codes are unchanged, and the harness still writes to no repository but its own.
+
+### 1.67.4 (patch; a request made twice on a page is compared occurrence by occurrence)
+
+The release note is [releases/1.67.4.md](releases/1.67.4.md). A patch to the `network` engine: when a page made the same
+request more than once on both sides, each occurrence is paired with one on the other side (an identical answer first,
+whatever order they arrived in, the rest in arrival order), where every a occurrence was compared with b's last one. An
+A/A of 18.0.0 no longer reads the two `GET /actor` answers of a signed-in page (anonymous, then signed in) as a schema
+change. Outputs and exit codes are unchanged; a real change to one occurrence is still one hunk.
+
+### 1.67.3 (patch; a release merged back is not named for what production already ships)
+
+The release note is [releases/1.67.3.md](releases/1.67.3.md). A patch: `harness changes` records, per PR, the files it
+leaves at the older tag's own content (`atBase` in changes.json, optional), and attribution by path and by route skips
+them. A squashed merge-back of a release (mono-repo #671) is then no longer named beside every cause of main against that
+release. Verdicts and exit codes are unchanged; a cause can now be pinned on one PR where it could not.
+
+### 1.67.2 (patch; post-deploy claims the signed-in requests production makes since 18.0.0)
+
+The release note is [releases/1.67.2.md](releases/1.67.2.md). A patch to `post-deploy/claims.yaml` only: the three
+claims for issue #131 that expired with 17.0.1 are removed, and two claims cover `GET /actor` and
+`POST /api/courses/visit`, which tutors.dev (sign-in on) makes and the anonymous recorded reader does not since mono-repo
+#605. Outputs, verdicts and exit codes are otherwise unchanged.
 
 ### 1.67.1 (patch; a Main to RC candidate given by hand is judged at its own commit)
 

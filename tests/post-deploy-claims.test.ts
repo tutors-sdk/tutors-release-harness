@@ -3,7 +3,8 @@
  * Every claim is narrow and has an `until` and an issue; and post-deploy.yml and `harness local watch` both pass the
  * file. The five claims of tutors-release-harness#38 expired with 17.0.0, which replaced the build they explained, and
  * were removed in 1.40.0. Since 1.48.2 it claims the cache header Netlify leaves off SvelteKit's hashed assets (issue
- * #131, fixed by tutors-mono-repo#500), until the recorded release reaches 17.0.1.
+ * #131, fixed by tutors-mono-repo#500), until the recorded release reaches 17.0.1. Since 1.67.2 those expired claims are
+ * gone, and it claims the two requests signed-in tutors.dev makes that the anonymous recorded reader does not.
  */
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -46,22 +47,24 @@ describe("post-deploy/claims.yaml", () => {
     expect(gate({ mode: "post-deploy", compare, noise: clean, noiseWaived: false, noiseMaxAgeDays: 7, ranAt }).verdict).toBe("fail");
   });
 
-  it("claims the cache header of issue #131 on SvelteKit's hashed assets, not the focus order that moved with it (since 1.48.2)", () => {
-    const cache = ["GET /_app/immutable/assets/0.{{hash}}.css", "GET /_app/immutable/chunks/{{hash}}.js", "GET /_app/immutable/entry/app.{{hash}}.js", "GET /_app/immutable/nodes/17.{{hash}}.js"].map((s) => hunk("network", s));
-    const focus = hunk("focus", "reference:course");
-    const compare = matchClaims([...cache, focus], claims);
-    expect(compare.unclaimed.map((h) => h.id)).toEqual([focus.id]);
-    expect(claims.find((c) => c.artefact === "network")).toMatchObject({ until: "17.0.1" });
-    // The focus order is not explained by the header, so the monitor still fails on it.
-    expect(gate({ mode: "post-deploy", compare, noise: clean, noiseWaived: false, noiseMaxAgeDays: 7, ranAt }).verdict).toBe("fail");
+  it("no longer claims issue #131's cache header or focus walk: they expired with 17.0.1 and matched nothing beside 18.0.0 (since 1.67.2)", () => {
+    const old = [hunk("network", "GET /_app/immutable/chunks/{{hash}}.js"), hunk("focus", "reference:topic"), hunk("focus", "reference:lab")];
+    const compare = matchClaims(old, claims);
+    expect(compare.unclaimed.map((h) => h.id)).toEqual(old.map((h) => h.id));
   });
 
-  it("claims the keyboard order of reference:topic and reference:lab the recorded run walked from the clicked card, not reference:course (since 1.48.5)", () => {
-    const recorded = [hunk("focus", "reference:topic", "/topic/reference-course/topic-07-reference"), hunk("focus", "reference:lab", "/lab/reference-course/topic-07-reference/book-a")];
-    const course = hunk("focus", "reference:course");
-    const compare = matchClaims([...recorded, course], claims);
-    expect(compare.unclaimed.map((h) => h.id)).toEqual([course.id]);
-    for (const c of claims.filter((c) => c.artefact === "focus")) expect(c.until).toBe("17.0.1");
+  it("claims the two requests signed-in tutors.dev makes and the anonymous recorded 18.0.0 reader does not, on any page (since 1.67.2)", () => {
+    const signedIn = [
+      hunk("network", "GET /actor"),
+      hunk("network", "POST /api/courses/visit"),
+      hunk("network", "GET /actor", "/note/reference-course/topic-07/note-1"),
+      hunk("network", "POST /api/courses/visit", "/note/reference-course/topic-07/note-1")
+    ];
+    const compare = matchClaims(signedIn, claims);
+    expect(compare.unclaimed).toEqual([]);
+    expect(compare.staleClaims).toEqual([]);
+    for (const c of claims) expect(c.until).toBe("19.0.0");
+    expect(gate({ mode: "post-deploy", compare, noise: clean, noiseWaived: false, noiseMaxAgeDays: 7, ranAt }).verdict).toBe("pass");
   });
 
   it("does not claim what sits next to them", () => {
@@ -69,6 +72,9 @@ describe("post-deploy/claims.yaml", () => {
       hunk("network", "GET {{course}}/other.png"),
       hunk("network", "GET {{course}}/topic-01/course.png"),
       hunk("network", "GET /_app/version.json"),
+      hunk("network", "GET /actors"),
+      hunk("network", "POST /api/courses/visits"),
+      hunk("network", "GET /api/courses/visit"),
       hunk("headers", "reference:course/cache-control"),
       hunk("console", "reference:topic"),
       hunk("console", "reader:home"),

@@ -6,7 +6,10 @@ import { copyFileSync, mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { attribute, byPath, mergedSince, pathsOf } from "../src/changes/attribute.ts";
+import { attribute, byPath, byRoute, mergedSince, movedFiles, pathsOf } from "../src/changes/attribute.ts";
+import { filesAtBase } from "../src/changes/facts.ts";
+import { git as gitIn } from "./support/changes-repo.ts";
+import { writeFileSync, mkdirSync } from "node:fs";
 import type { Changes, PrRisk } from "../src/changes/signals.ts";
 import { keepReport } from "../src/ci/report-archive.ts";
 import { foldCauses, type Cause } from "../src/report/causes.ts";
@@ -53,6 +56,36 @@ describe("attribution by path", () => {
     ]);
     const [reader] = causes(h("dom", "reader:home", "reader:home: semantic DOM differs (+1 −1 lines at line 2)"));
     expect(byPath(reader!, [DOCS]).length).toBe(0);
+  });
+
+  it("never names a PR for files it leaves at production's own content: a release merged back (14 Dec, #671 beside 18.0.0) (since 1.67.3)", () => {
+    const MERGE_BACK = pr(671, ["CHANGELOG.md", "apps/reader/package.json", "apps/live/package.json", "deploy/k8s/overlays/reader/kustomization.yaml", "release/deployed.json"], { atBase: ["CHANGELOG.md", "apps/reader/package.json", "apps/live/package.json"] });
+    const NODE = pr(652, ["apps/reader/Dockerfile", "apps/live/Dockerfile"]);
+    const CODE = pr(654, ["apps/reader/src/routes/+page.svelte", "packages/svelte/ui/src/Code.svelte"]);
+    expect(movedFiles(MERGE_BACK)).toEqual(["deploy/k8s/overlays/reader/kustomization.yaml", "release/deployed.json"]);
+    const [sbom] = causes(h("sbom", "reader/node", "reader: package bumped: node 26.13.1 → 26.14.0"));
+    expect(byPath(sbom!, [MERGE_BACK, NODE, CODE]).map((p) => p.pr)).toEqual([652]);
+    const [dom] = causes(h("dom", "reader:course", "reader:course: semantic DOM differs (+1 −1 lines at line 2)"));
+    expect(byPath(dom!, [MERGE_BACK, NODE, CODE]).map((p) => p.pr)).toEqual([654, 652]);
+    // Without atBase (a PR on main that really changed the manifest) it is still named.
+    expect(byPath(sbom!, [pr(671, MERGE_BACK.files), NODE]).map((p) => p.pr).sort()).toEqual([652, 671]);
+    const ROUTE = pr(605, ["apps/reader/src/routes/actor/+server.ts"], { atBase: ["apps/reader/src/routes/actor/+server.ts"] });
+    expect(byRoute(h("network", "GET /actor", "reader:course: new request on b: GET /actor"), [ROUTE])).toEqual([]);
+  });
+
+  it("filesAtBase: the changed files whose content at the commit is the base tag's (since 1.67.3)", () => {
+    const dir = mkdtempSync(join(tmpdir(), "harness-atbase-"));
+    gitIn(dir, ["init", "-q", "-b", "main"]);
+    const put = (f: string, t: string) => { mkdirSync(join(dir, f, ".."), { recursive: true }); writeFileSync(join(dir, f), t); };
+    put("a.txt", "1\n"); put("b.txt", "1\n");
+    gitIn(dir, ["add", "-A"]); gitIn(dir, ["commit", "-q", "-m", "base"]); gitIn(dir, ["tag", "v1.0.0"]);
+    put("a.txt", "2\n"); put("b.txt", "2\n"); gitIn(dir, ["commit", "-qam", "release"]); gitIn(dir, ["tag", "v1.1.0"]);
+    gitIn(dir, ["checkout", "-q", "v1.0.0"]); gitIn(dir, ["checkout", "-q", "-b", "side"]);
+    put("a.txt", "2\n"); put("c.txt", "new\n"); gitIn(dir, ["add", "-A"]); gitIn(dir, ["commit", "-q", "-m", "merge-back"]);
+    const run = (args: string[]) => gitIn(dir, args);
+    expect(filesAtBase(run, "v1.1.0", "HEAD", ["a.txt", "c.txt"])).toEqual(["a.txt"]);
+    expect(filesAtBase(run, "v1.1.0", "HEAD", [])).toEqual([]);
+    expect(filesAtBase(run, "no-such-ref", "HEAD", ["a.txt"])).toEqual([]);
   });
 
   it("a package that moved from one app's image to another's is the PR that changed that app's own manifest (20 Oct, #518 and #519)", () => {

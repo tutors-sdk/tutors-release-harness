@@ -22,6 +22,7 @@
  *   deps        −5 per major bump of a direct dependency in pnpm-lock.yaml
  */
 import { createHash } from "node:crypto";
+import { toOld } from "../monorepo-layout.ts";
 import { RULES } from "../score/weights.ts";
 import type { Traceability } from "../score/confidence.ts";
 import { declarationOf, type Declaration } from "./declares.ts";
@@ -83,6 +84,10 @@ export interface PrRisk {
   author: string;
   firstContribution: boolean;
   files: string[];
+  /** Since 1.67.3: its files that hold the older tag's own content (a release merged back): never a cause's path. */
+  atBase?: string[];
+  /** Since 1.68.1: how many files it moved unchanged into the mono-repo's new layout; they are not in `files`. */
+  moved?: number;
   churn: number;
   hotspotsTouched: string[];
   testDelta: TestDelta;
@@ -142,12 +147,14 @@ export interface Changes {
 }
 
 // ---- what a path is ------------------------------------------------------------------------------------
+// Since 1.68.1 a path of the mono-repo's moved layout is read as its 18.0.0 spelling (src/monorepo-layout.ts, toOld), so
+// these rules, and a file's history across the move, are the same in both layouts.
 
 const CODE = /\.(ts|tsx|js|jsx|mjs|cjs|mts|cts|svelte|vue|css|scss|sql)$/;
 export const isTest = (p: string) => /(^|\/)(tests?|__tests__|__snapshots__|e2e)\//.test(p) || /\.(test|spec)\.[a-z]+$/.test(p) || p.endsWith(".snap");
 /** Code that ships: a source file in a workspace package, not a test and not a type declaration. */
 export const isProduction = (p: string) => CODE.test(p) && !isTest(p) && !p.endsWith(".d.ts") && packageOf(p) !== undefined;
-export const packageOf = (p: string) => /^(apps\/[^/]+|packages\/(?:jsr|svelte)\/[^/]+|packages\/[^/]+)\//.exec(p)?.[1];
+export const packageOf = (p: string) => /^(apps\/[^/]+|packages\/(?:jsr|svelte)\/[^/]+|packages\/[^/]+)\//.exec(toOld(p))?.[1];
 
 const lines = (f: FileChange) => f.added + f.deleted;
 const sum = (xs: number[]) => xs.reduce((n, x) => n + x, 0);
@@ -161,7 +168,9 @@ export function median(xs: number[]): number | null {
   return s.length % 2 ? s[mid]! : (s[mid - 1]! + s[mid]!) / 2;
 }
 
-export const appChurn = (files: FileChange[], app: string) => sum(files.filter((f) => f.path.startsWith(`apps/${app}/`)).map(lines));
+/** A file of an app's own source, in either layout. */
+const inApp = (path: string, app: string) => toOld(path).startsWith(`apps/${app}/`);
+export const appChurn = (files: FileChange[], app: string) => sum(files.filter((f) => inApp(f.path, app)).map(lines));
 
 /** Test lines ÷ production lines per package. Tests outside any package (the monorepo's root tests/) count for every package the PR changed. */
 export function testDeltaOf(files: FileChange[]): TestDelta {
@@ -249,7 +258,7 @@ export function computeChanges(f: ChangeFacts, o: ComputeOptions): Changes {
       const above = med !== null && med > 0 && now > R.churnFactor * med;
       if (above) {
         const top = [...f.units].sort((x, y) => appChurn(y.files, app) - appChurn(x.files, app))[0];
-        const biggest = top?.files.filter((x) => x.path.startsWith(`apps/${app}/`)).sort((x, y) => lines(y) - lines(x))[0]?.path;
+        const biggest = top?.files.filter((x) => inApp(x.path, app)).sort((x, y) => lines(y) - lines(x))[0]?.path;
         land(top, {
           points: R.churnApp,
           rule: "churn",
@@ -267,10 +276,10 @@ export function computeChanges(f: ChangeFacts, o: ComputeOptions): Changes {
   const releasesOf = new Map<string, { releases: number; weight: number }>();
   for (const r of f.history)
     for (const x of r.files.filter((x) => isProduction(x.path))) {
-      const h = releasesOf.get(x.path) ?? { releases: 0, weight: 0 };
+      const h = releasesOf.get(toOld(x.path)) ?? { releases: 0, weight: 0 };
       h.releases += 1;
       h.weight += lines(x);
-      releasesOf.set(x.path, h);
+      releasesOf.set(toOld(x.path), h);
     }
   const hotspotFiles = [...releasesOf].filter(([, h]) => h.releases >= R.hotspotReleases).map(([path, h]) => ({ path, ...h })).sort((x, y) => y.releases - x.releases || y.weight - x.weight || x.path.localeCompare(y.path));
   const hot = new Map(hotspotFiles.map((h) => [h.path, h]));
@@ -278,11 +287,11 @@ export function computeChanges(f: ChangeFacts, o: ComputeOptions): Changes {
   const touched = new Map<Unit, string[]>();
   if (hotspotsMeasured)
     for (const u of changing) {
-      const paths = u.files.map((x) => x.path).filter((p) => hot.has(p)).sort((x, y) => hot.get(y)!.weight - hot.get(x)!.weight);
+      const paths = u.files.map((x) => x.path).filter((p) => hot.has(toOld(p))).sort((x, y) => hot.get(toOld(y))!.weight - hot.get(toOld(x))!.weight);
       if (!paths.length) continue;
       touched.set(u, paths);
       const first = u.firstContribution;
-      const names = paths.map((p) => `${p} (${hot.get(p)!.releases} of the last ${f.history.length} releases)`);
+      const names = paths.map((p) => `${p} (${hot.get(toOld(p))!.releases} of the last ${f.history.length} releases)`);
       land(u, {
         points: first ? R.hotspotFirstTime : R.hotspot,
         rule: "hotspot",
@@ -298,17 +307,19 @@ export function computeChanges(f: ChangeFacts, o: ComputeOptions): Changes {
 
   // Ownership dispersion: many hands on one production file this release. The point lands on the PR that brought the third.
   const id = identities();
-  const authors = new Map<string, { ids: Set<number>; units: Unit[]; third?: Unit }>();
+  // One file across the layout move is one file: keyed by its 18.0.0 spelling, named as it was last changed.
+  const authors = new Map<string, { path: string; ids: Set<number>; units: Unit[]; third?: Unit }>();
   for (const u of changing)
     for (const c of u.commits)
       for (const path of c.files.filter(isProduction)) {
-        const a = authors.get(path) ?? { ids: new Set<number>(), units: [] };
+        const a = authors.get(toOld(path)) ?? { path, ids: new Set<number>(), units: [] };
+        a.path = path;
         a.ids.add(id(c.author));
         if (!a.units.includes(u)) a.units.push(u);
         if (!a.third && a.ids.size >= R.dispersionAuthors) a.third = u;
-        authors.set(path, a);
+        authors.set(toOld(path), a);
       }
-  const dispersed = [...authors].filter(([, a]) => a.third).sort(([p, x], [q, y]) => y.ids.size - x.ids.size || p.localeCompare(q));
+  const dispersed = [...authors.values()].map((a) => [a.path, a] as const).filter(([, a]) => a.third).sort(([p, x], [q, y]) => y.ids.size - x.ids.size || p.localeCompare(q));
   let left = R.dispersionMax;
   dispersed.forEach(([path, a], i) => {
     if (left <= 0) return;
@@ -447,6 +458,8 @@ export function computeChanges(f: ChangeFacts, o: ComputeOptions): Changes {
       author: u.author.name,
       firstContribution: u.firstContribution,
       files: u.files.map((x) => x.path),
+      ...(u.atBase?.length ? { atBase: u.atBase } : {}),
+      ...(u.moved ? { moved: u.moved } : {}),
       churn: sum(u.files.map(lines)),
       hotspotsTouched: touched.get(u) ?? [],
       testDelta: deltas.get(u)!,
