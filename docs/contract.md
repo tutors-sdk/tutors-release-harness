@@ -1,6 +1,6 @@
 # The integration contract
 
-Contract version: `1.68.1`
+Contract version: `1.68.2`
 
 This is what `tutors-sdk/tutors-mono-repo` (or anything else) may build
 against. Everything here is derived from the code, and
@@ -2242,6 +2242,12 @@ tag found. A reader that names a commit none of these match is drift too, and th
 runs it in a `production` job before the A/A, and Main to RC through `harness preview resolve`.
 
 ## Changes
+
+### 1.68.2 (patch; dependency updates)
+
+The release note is [releases/1.68.2.md](releases/1.68.2.md). A patch: Dependabot's #169 moves playwright 1.64.0 to
+1.65.2, @axe-core/playwright to 4.14.1, zod to 4.6.7 and the dev tools (vitest, eslint, typescript-eslint, @types/node).
+No harness code changes; nothing in the contract changes.
 
 ### 1.68.1 (patch; the mono-repo's restructured layout is read beside its 18.0.0 layout)
 
