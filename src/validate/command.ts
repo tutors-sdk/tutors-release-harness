@@ -1,6 +1,6 @@
 import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join, relative, resolve, isAbsolute } from "node:path";
 import type { FetchLike } from "../course/capture.ts";
 import { loadValidateCorpus, VALIDATE_CORPUS_FILE, ValidateCorpusError, type ValidateCourse } from "./corpus.ts";
 import { buildForecast, forecastCourse, forecastFails, forecastText, type Finding, type SideRun } from "./forecast.ts";
@@ -32,8 +32,17 @@ export const TEMPLATE = "packages/jsr/course-rules/src/templates.ts";
 /** main's validate, run from source in a mono-repo checkout (src/course/creation/main.ts after the restructure). */
 export const CREATE_MAIN = "packages/jsr/create/main.ts";
 
-/** A mono-repo file in a checkout, in the checkout's layout. */
-const inCheckout = (dir: string, path: string) => join(dir, inLayout(path, layoutOfTree(dir)));
+/**
+ * A mono-repo file in a checkout, in the checkout's layout. The file must stay inside the checkout: a layout path that
+ * climbs out of it (`..`) is refused rather than read.
+ */
+const inCheckout = (dir: string, path: string): string => {
+  const root = resolve(dir);
+  const file = resolve(root, inLayout(path, layoutOfTree(root)));
+  const rel = relative(root, file);
+  if (rel === "" || rel.startsWith("..") || isAbsolute(rel)) throw new ValidateUsageError(`${path} is not a file inside the checkout ${root}`);
+  return file;
+};
 /** A Deno-era checkout (mono-repo 17.x and before) pins Deno here; #641 deleted it when the tools moved to Node. */
 export const DENO_PIN = ".dvmrc";
 /** tsx in a checkout's node_modules: how main's validate runs from source under Node (`pnpm install` in the checkout). */

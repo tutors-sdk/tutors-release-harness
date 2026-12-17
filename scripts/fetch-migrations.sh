@@ -31,6 +31,6 @@ printf '%s/\n' "${migrations[@]}" > "$work/.git/info/sparse-checkout"
 git -C "$work" fetch --quiet --depth 1 origin "$ref"
 git -C "$work" checkout --quiet FETCH_HEAD
 for dir in "${migrations[@]}"; do
-  if [ -d "$work/$dir" ]; then cp "$work/$dir"/*.sql "$out"/ 2>/dev/null || true; break; fi
+  if [[ -d "$work/$dir" ]]; then cp "$work/$dir"/*.sql "$out"/ 2>/dev/null || true; break; fi
 done
 echo "fetched $(ls "$out" | wc -l | tr -d ' ') migration(s) from $ref ($(git -C "$work" rev-parse --short HEAD))"
