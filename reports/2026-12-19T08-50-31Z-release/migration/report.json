@@ -1,25 +1,25 @@
 {
   "schemaVersion": 1,
   "harness": {
-    "version": "1.41.1",
-    "gitSha": "e5cbd181ce3992129789e01d58a601336d7b555f",
-    "contractVersion": "1.41.0"
+    "version": "1.68.2",
+    "gitSha": "da3d943f34ade3e7b1e9017a2fa43f11926e8258",
+    "contractVersion": "1.68.2"
   },
-  "harnessVersion": "1.41.1",
+  "harnessVersion": "1.68.2",
   "mode": "migration",
   "substrate": "compose",
-  "ranAt": "2026-10-17T09:14:32.586Z",
+  "ranAt": "2026-12-19T08:21:34.140Z",
   "now": "2026-09-16T09:05:00.000Z",
   "runs": 1,
   "sides": {
     "a": {
-      "reader": "migrations:v17.0.0",
+      "reader": "migrations:v18.0.0",
       "catalogue": "-",
       "live": "-",
       "time": "-"
     },
     "b": {
-      "reader": "migrations:83d4ccf7f5ca2440bbc94224e40c5bfef3e410d9",
+      "reader": "migrations:1605b2d4ef3adc2015bd1a7a327593d8089016b8",
       "catalogue": "-",
       "live": "-",
       "time": "-"
@@ -32,77 +32,105 @@
   "compare": {
     "hunks": [
       {
-        "id": "migration:realtime_budget:1",
+        "id": "migration:calendar:anon_insert:1",
         "artefact": "migration",
-        "scope": "realtime_budget",
-        "severity": "info",
-        "summary": "new table realtime_budget"
+        "scope": "calendar:anon_insert",
+        "severity": "fail",
+        "summary": "policy calendar:anon_insert removed"
       },
       {
-        "id": "migration:realtime_settings:2",
+        "id": "migration:calendar:anon_select:2",
         "artefact": "migration",
-        "scope": "realtime_settings",
-        "severity": "info",
-        "summary": "new table realtime_settings"
+        "scope": "calendar:anon_select",
+        "severity": "fail",
+        "summary": "policy calendar:anon_select removed"
       },
       {
-        "id": "migration:realtime_watchers:3",
+        "id": "migration:calendar:anon_update:3",
         "artefact": "migration",
-        "scope": "realtime_watchers",
-        "severity": "info",
-        "summary": "new table realtime_watchers"
+        "scope": "calendar:anon_update",
+        "severity": "fail",
+        "summary": "policy calendar:anon_update removed"
       },
       {
-        "id": "migration:idx_calendar_course_day:4",
+        "id": "migration:learning_records:anon_insert:4",
         "artefact": "migration",
-        "scope": "idx_calendar_course_day",
-        "severity": "info",
-        "summary": "new index idx_calendar_course_day"
+        "scope": "learning_records:anon_insert",
+        "severity": "fail",
+        "summary": "policy learning_records:anon_insert removed"
       },
       {
-        "id": "migration:realtime_budget_pkey:5",
+        "id": "migration:learning_records:anon_select:5",
         "artefact": "migration",
-        "scope": "realtime_budget_pkey",
-        "severity": "info",
-        "summary": "new index realtime_budget_pkey"
+        "scope": "learning_records:anon_select",
+        "severity": "fail",
+        "summary": "policy learning_records:anon_select removed"
       },
       {
-        "id": "migration:realtime_settings_pkey:6",
+        "id": "migration:learning_records:anon_update:6",
         "artefact": "migration",
-        "scope": "realtime_settings_pkey",
-        "severity": "info",
-        "summary": "new index realtime_settings_pkey"
+        "scope": "learning_records:anon_update",
+        "severity": "fail",
+        "summary": "policy learning_records:anon_update removed"
       },
       {
-        "id": "migration:realtime_watchers_pkey:7",
+        "id": "migration:tutors-connect-courses:anon_delete:7",
         "artefact": "migration",
-        "scope": "realtime_watchers_pkey",
-        "severity": "info",
-        "summary": "new index realtime_watchers_pkey"
+        "scope": "tutors-connect-courses:anon_delete",
+        "severity": "fail",
+        "summary": "policy tutors-connect-courses:anon_delete removed"
       },
       {
-        "id": "migration:live_budget_tier/1:8",
+        "id": "migration:tutors-connect-courses:anon_insert:8",
         "artefact": "migration",
-        "scope": "live_budget_tier/1",
-        "severity": "info",
-        "summary": "new function live_budget_tier/1"
+        "scope": "tutors-connect-courses:anon_insert",
+        "severity": "fail",
+        "summary": "policy tutors-connect-courses:anon_insert removed"
       },
       {
-        "id": "migration:realtime_claim_live_publish/1:9",
+        "id": "migration:tutors-connect-courses:anon_update:9",
         "artefact": "migration",
-        "scope": "realtime_claim_live_publish/1",
-        "severity": "info",
-        "summary": "new function realtime_claim_live_publish/1"
+        "scope": "tutors-connect-courses:anon_update",
+        "severity": "fail",
+        "summary": "policy tutors-connect-courses:anon_update removed"
       },
       {
-        "id": "migration:realtime_watch/2:10",
+        "id": "migration:tutors-connect-latest:anon_insert:10",
         "artefact": "migration",
-        "scope": "realtime_watch/2",
-        "severity": "info",
-        "summary": "new function realtime_watch/2"
+        "scope": "tutors-connect-latest:anon_insert",
+        "severity": "fail",
+        "summary": "policy tutors-connect-latest:anon_insert removed"
       },
       {
-        "id": "migration:rollback:11",
+        "id": "migration:tutors-connect-latest:anon_update:11",
+        "artefact": "migration",
+        "scope": "tutors-connect-latest:anon_update",
+        "severity": "fail",
+        "summary": "policy tutors-connect-latest:anon_update removed"
+      },
+      {
+        "id": "migration:tutors-connect-users:anon_insert:12",
+        "artefact": "migration",
+        "scope": "tutors-connect-users:anon_insert",
+        "severity": "fail",
+        "summary": "policy tutors-connect-users:anon_insert removed"
+      },
+      {
+        "id": "migration:tutors-connect-users:anon_select:13",
+        "artefact": "migration",
+        "scope": "tutors-connect-users:anon_select",
+        "severity": "fail",
+        "summary": "policy tutors-connect-users:anon_select removed"
+      },
+      {
+        "id": "migration:tutors-connect-users:anon_update:14",
+        "artefact": "migration",
+        "scope": "tutors-connect-users:anon_update",
+        "severity": "fail",
+        "summary": "policy tutors-connect-users:anon_update removed"
+      },
+      {
+        "id": "migration:rollback:15",
         "artefact": "migration",
         "scope": "rollback",
         "severity": "info",
@@ -112,97 +140,203 @@
     "matches": [
       {
         "hunk": {
-          "id": "migration:realtime_budget:1",
+          "id": "migration:calendar:anon_insert:1",
           "artefact": "migration",
-          "scope": "realtime_budget",
-          "severity": "info",
-          "summary": "new table realtime_budget"
+          "scope": "calendar:anon_insert",
+          "severity": "fail",
+          "summary": "policy calendar:anon_insert removed"
+        },
+        "claim": {
+          "artefact": "migration",
+          "scope": "calendar:anon_*",
+          "reason": "CHANGELOG Unreleased: the anon access to student data, assignment rows, content-lock writes and the student-counter functions is revoked (migration); contracts for v18.0.0, whose code no longer uses it (#321)"
         }
       },
       {
         "hunk": {
-          "id": "migration:realtime_settings:2",
+          "id": "migration:calendar:anon_select:2",
           "artefact": "migration",
-          "scope": "realtime_settings",
-          "severity": "info",
-          "summary": "new table realtime_settings"
+          "scope": "calendar:anon_select",
+          "severity": "fail",
+          "summary": "policy calendar:anon_select removed"
+        },
+        "claim": {
+          "artefact": "migration",
+          "scope": "calendar:anon_*",
+          "reason": "CHANGELOG Unreleased: the anon access to student data, assignment rows, content-lock writes and the student-counter functions is revoked (migration); contracts for v18.0.0, whose code no longer uses it (#321)"
         }
       },
       {
         "hunk": {
-          "id": "migration:realtime_watchers:3",
+          "id": "migration:calendar:anon_update:3",
           "artefact": "migration",
-          "scope": "realtime_watchers",
-          "severity": "info",
-          "summary": "new table realtime_watchers"
+          "scope": "calendar:anon_update",
+          "severity": "fail",
+          "summary": "policy calendar:anon_update removed"
+        },
+        "claim": {
+          "artefact": "migration",
+          "scope": "calendar:anon_*",
+          "reason": "CHANGELOG Unreleased: the anon access to student data, assignment rows, content-lock writes and the student-counter functions is revoked (migration); contracts for v18.0.0, whose code no longer uses it (#321)"
         }
       },
       {
         "hunk": {
-          "id": "migration:idx_calendar_course_day:4",
+          "id": "migration:learning_records:anon_insert:4",
           "artefact": "migration",
-          "scope": "idx_calendar_course_day",
-          "severity": "info",
-          "summary": "new index idx_calendar_course_day"
+          "scope": "learning_records:anon_insert",
+          "severity": "fail",
+          "summary": "policy learning_records:anon_insert removed"
+        },
+        "claim": {
+          "artefact": "migration",
+          "scope": "learning_records:anon_*",
+          "reason": "CHANGELOG Unreleased: the anon access to student data, assignment rows, content-lock writes and the student-counter functions is revoked (migration); contracts for v18.0.0, whose code no longer uses it (#321)"
         }
       },
       {
         "hunk": {
-          "id": "migration:realtime_budget_pkey:5",
+          "id": "migration:learning_records:anon_select:5",
           "artefact": "migration",
-          "scope": "realtime_budget_pkey",
-          "severity": "info",
-          "summary": "new index realtime_budget_pkey"
+          "scope": "learning_records:anon_select",
+          "severity": "fail",
+          "summary": "policy learning_records:anon_select removed"
+        },
+        "claim": {
+          "artefact": "migration",
+          "scope": "learning_records:anon_*",
+          "reason": "CHANGELOG Unreleased: the anon access to student data, assignment rows, content-lock writes and the student-counter functions is revoked (migration); contracts for v18.0.0, whose code no longer uses it (#321)"
         }
       },
       {
         "hunk": {
-          "id": "migration:realtime_settings_pkey:6",
+          "id": "migration:learning_records:anon_update:6",
           "artefact": "migration",
-          "scope": "realtime_settings_pkey",
-          "severity": "info",
-          "summary": "new index realtime_settings_pkey"
+          "scope": "learning_records:anon_update",
+          "severity": "fail",
+          "summary": "policy learning_records:anon_update removed"
+        },
+        "claim": {
+          "artefact": "migration",
+          "scope": "learning_records:anon_*",
+          "reason": "CHANGELOG Unreleased: the anon access to student data, assignment rows, content-lock writes and the student-counter functions is revoked (migration); contracts for v18.0.0, whose code no longer uses it (#321)"
         }
       },
       {
         "hunk": {
-          "id": "migration:realtime_watchers_pkey:7",
+          "id": "migration:tutors-connect-courses:anon_delete:7",
           "artefact": "migration",
-          "scope": "realtime_watchers_pkey",
-          "severity": "info",
-          "summary": "new index realtime_watchers_pkey"
+          "scope": "tutors-connect-courses:anon_delete",
+          "severity": "fail",
+          "summary": "policy tutors-connect-courses:anon_delete removed"
+        },
+        "claim": {
+          "artefact": "migration",
+          "scope": "tutors-connect-courses:anon_delete",
+          "reason": "CHANGELOG Unreleased: the anon access to student data, assignment rows, content-lock writes and the student-counter functions is revoked (migration); contracts for v18.0.0, whose code no longer uses it (#321)"
         }
       },
       {
         "hunk": {
-          "id": "migration:live_budget_tier/1:8",
+          "id": "migration:tutors-connect-courses:anon_insert:8",
           "artefact": "migration",
-          "scope": "live_budget_tier/1",
-          "severity": "info",
-          "summary": "new function live_budget_tier/1"
+          "scope": "tutors-connect-courses:anon_insert",
+          "severity": "fail",
+          "summary": "policy tutors-connect-courses:anon_insert removed"
+        },
+        "claim": {
+          "artefact": "migration",
+          "scope": "tutors-connect-courses:anon_insert",
+          "reason": "CHANGELOG Unreleased: the anon access to student data, assignment rows, content-lock writes and the student-counter functions is revoked (migration); contracts for v18.0.0, whose code no longer uses it (#321)"
         }
       },
       {
         "hunk": {
-          "id": "migration:realtime_claim_live_publish/1:9",
+          "id": "migration:tutors-connect-courses:anon_update:9",
           "artefact": "migration",
-          "scope": "realtime_claim_live_publish/1",
-          "severity": "info",
-          "summary": "new function realtime_claim_live_publish/1"
+          "scope": "tutors-connect-courses:anon_update",
+          "severity": "fail",
+          "summary": "policy tutors-connect-courses:anon_update removed"
+        },
+        "claim": {
+          "artefact": "migration",
+          "scope": "tutors-connect-courses:anon_update",
+          "reason": "CHANGELOG Unreleased: the anon access to student data, assignment rows, content-lock writes and the student-counter functions is revoked (migration); contracts for v18.0.0, whose code no longer uses it (#321)"
         }
       },
       {
         "hunk": {
-          "id": "migration:realtime_watch/2:10",
+          "id": "migration:tutors-connect-latest:anon_insert:10",
           "artefact": "migration",
-          "scope": "realtime_watch/2",
-          "severity": "info",
-          "summary": "new function realtime_watch/2"
+          "scope": "tutors-connect-latest:anon_insert",
+          "severity": "fail",
+          "summary": "policy tutors-connect-latest:anon_insert removed"
+        },
+        "claim": {
+          "artefact": "migration",
+          "scope": "tutors-connect-latest:anon_insert",
+          "reason": "CHANGELOG Unreleased: the anon access to student data, assignment rows, content-lock writes and the student-counter functions is revoked (migration); contracts for v18.0.0, whose code no longer uses it (#321)"
         }
       },
       {
         "hunk": {
-          "id": "migration:rollback:11",
+          "id": "migration:tutors-connect-latest:anon_update:11",
+          "artefact": "migration",
+          "scope": "tutors-connect-latest:anon_update",
+          "severity": "fail",
+          "summary": "policy tutors-connect-latest:anon_update removed"
+        },
+        "claim": {
+          "artefact": "migration",
+          "scope": "tutors-connect-latest:anon_update",
+          "reason": "CHANGELOG Unreleased: the anon access to student data, assignment rows, content-lock writes and the student-counter functions is revoked (migration); contracts for v18.0.0, whose code no longer uses it (#321)"
+        }
+      },
+      {
+        "hunk": {
+          "id": "migration:tutors-connect-users:anon_insert:12",
+          "artefact": "migration",
+          "scope": "tutors-connect-users:anon_insert",
+          "severity": "fail",
+          "summary": "policy tutors-connect-users:anon_insert removed"
+        },
+        "claim": {
+          "artefact": "migration",
+          "scope": "tutors-connect-users:anon_*",
+          "reason": "CHANGELOG Unreleased: the anon access to student data, assignment rows, content-lock writes and the student-counter functions is revoked (migration); contracts for v18.0.0, whose code no longer uses it (#321)"
+        }
+      },
+      {
+        "hunk": {
+          "id": "migration:tutors-connect-users:anon_select:13",
+          "artefact": "migration",
+          "scope": "tutors-connect-users:anon_select",
+          "severity": "fail",
+          "summary": "policy tutors-connect-users:anon_select removed"
+        },
+        "claim": {
+          "artefact": "migration",
+          "scope": "tutors-connect-users:anon_*",
+          "reason": "CHANGELOG Unreleased: the anon access to student data, assignment rows, content-lock writes and the student-counter functions is revoked (migration); contracts for v18.0.0, whose code no longer uses it (#321)"
+        }
+      },
+      {
+        "hunk": {
+          "id": "migration:tutors-connect-users:anon_update:14",
+          "artefact": "migration",
+          "scope": "tutors-connect-users:anon_update",
+          "severity": "fail",
+          "summary": "policy tutors-connect-users:anon_update removed"
+        },
+        "claim": {
+          "artefact": "migration",
+          "scope": "tutors-connect-users:anon_*",
+          "reason": "CHANGELOG Unreleased: the anon access to student data, assignment rows, content-lock writes and the student-counter functions is revoked (migration); contracts for v18.0.0, whose code no longer uses it (#321)"
+        }
+      },
+      {
+        "hunk": {
+          "id": "migration:rollback:15",
           "artefact": "migration",
           "scope": "rollback",
           "severity": "info",
@@ -226,6 +360,7 @@
     "oauth-callback-state": 0,
     "media-range-status": 0,
     "chromium-compute-pressure-policy": 0,
+    "course-media-http2-reset": 0,
     "hashed-assets": 0,
     "footer-tutors-version": 0,
     "transport-length": 0,
@@ -236,261 +371,17 @@
   },
   "migration": {
     "a": {
-      "ref": "v17.0.0",
-      "files": [
-        "20260822_create_app_errors.sql",
-        "20260924_enable_rls_public_tables.sql",
-        "20261013_tutors_connect_latest_recent_index.sql",
-        "20261014_record_page_view_and_heartbeat.sql"
-      ],
-      "catalog": {
-        "tables": {
-          "app_errors": {
-            "id": {
-              "type": "uuid",
-              "nullable": false,
-              "default": "gen_random_uuid()"
-            },
-            "created_at": {
-              "type": "timestamp with time zone",
-              "nullable": false,
-              "default": "now()"
-            },
-            "app": {
-              "type": "text",
-              "nullable": false,
-              "default": null
-            },
-            "level": {
-              "type": "text",
-              "nullable": false,
-              "default": null
-            },
-            "message": {
-              "type": "text",
-              "nullable": false,
-              "default": null
-            },
-            "context": {
-              "type": "jsonb",
-              "nullable": true,
-              "default": "'{}'::jsonb"
-            },
-            "url": {
-              "type": "text",
-              "nullable": true,
-              "default": null
-            },
-            "user_agent": {
-              "type": "text",
-              "nullable": true,
-              "default": null
-            },
-            "course_id": {
-              "type": "text",
-              "nullable": true,
-              "default": null
-            },
-            "student_id": {
-              "type": "text",
-              "nullable": true,
-              "default": null
-            }
-          },
-          "calendar": {
-            "id": {
-              "type": "date",
-              "nullable": false,
-              "default": null
-            },
-            "studentid": {
-              "type": "text",
-              "nullable": false,
-              "default": null
-            },
-            "courseid": {
-              "type": "text",
-              "nullable": false,
-              "default": null
-            },
-            "timeactive": {
-              "type": "bigint",
-              "nullable": true,
-              "default": null
-            },
-            "pageloads": {
-              "type": "bigint",
-              "nullable": true,
-              "default": null
-            }
-          },
-          "learning_records": {
-            "course_id": {
-              "type": "text",
-              "nullable": false,
-              "default": null
-            },
-            "student_id": {
-              "type": "text",
-              "nullable": false,
-              "default": null
-            },
-            "lo_id": {
-              "type": "text",
-              "nullable": true,
-              "default": null
-            },
-            "duration": {
-              "type": "bigint",
-              "nullable": true,
-              "default": null
-            },
-            "count": {
-              "type": "bigint",
-              "nullable": true,
-              "default": null
-            },
-            "date_last_accessed": {
-              "type": "timestamp with time zone",
-              "nullable": true,
-              "default": null
-            },
-            "type": {
-              "type": "text",
-              "nullable": true,
-              "default": null
-            }
-          },
-          "tutors-connect-courses": {
-            "course_id": {
-              "type": "text",
-              "nullable": false,
-              "default": null
-            },
-            "visited_at": {
-              "type": "timestamp with time zone",
-              "nullable": false,
-              "default": "now()"
-            },
-            "visit_count": {
-              "type": "bigint",
-              "nullable": true,
-              "default": null
-            },
-            "course_record": {
-              "type": "json",
-              "nullable": true,
-              "default": null
-            }
-          },
-          "tutors-connect-latest": {
-            "course_id": {
-              "type": "text",
-              "nullable": false,
-              "default": null
-            },
-            "student_id": {
-              "type": "text",
-              "nullable": false,
-              "default": null
-            },
-            "payload": {
-              "type": "jsonb",
-              "nullable": true,
-              "default": null
-            },
-            "received_at": {
-              "type": "timestamp with time zone",
-              "nullable": true,
-              "default": null
-            }
-          },
-          "tutors-connect-users": {
-            "github_id": {
-              "type": "text",
-              "nullable": false,
-              "default": null
-            },
-            "email": {
-              "type": "text",
-              "nullable": true,
-              "default": null
-            },
-            "full_name": {
-              "type": "text",
-              "nullable": true,
-              "default": null
-            },
-            "avatar_url": {
-              "type": "text",
-              "nullable": true,
-              "default": null
-            },
-            "online_status": {
-              "type": "text",
-              "nullable": true,
-              "default": null
-            },
-            "date_last_accessed": {
-              "type": "timestamp with time zone",
-              "nullable": true,
-              "default": null
-            },
-            "sentiment": {
-              "type": "text",
-              "nullable": true,
-              "default": null
-            }
-          }
-        },
-        "indexes": [
-          "app_errors_pkey",
-          "calendar_id_studentid_courseid_key",
-          "idx_app_errors_app_created",
-          "idx_app_errors_course",
-          "idx_app_errors_level",
-          "idx_tutors_connect_latest_course_recent",
-          "learning_records_student_id_course_id_lo_id_key",
-          "tutors-connect-courses_pkey",
-          "tutors-connect-latest_course_id_student_id_key",
-          "tutors-connect-users_pkey"
-        ],
-        "functions": [
-          "get_error_counts/1",
-          "record_heartbeat/4",
-          "record_page_view/5"
-        ],
-        "policies": [
-          "app_errors:anon_insert_app_errors",
-          "app_errors:anon_select_app_errors",
-          "calendar:anon_insert",
-          "calendar:anon_select",
-          "calendar:anon_update",
-          "learning_records:anon_insert",
-          "learning_records:anon_select",
-          "learning_records:anon_update",
-          "tutors-connect-courses:anon_delete",
-          "tutors-connect-courses:anon_insert",
-          "tutors-connect-courses:anon_select",
-          "tutors-connect-courses:anon_update",
-          "tutors-connect-latest:anon_insert",
-          "tutors-connect-latest:anon_select",
-          "tutors-connect-latest:anon_update",
-          "tutors-connect-users:anon_insert",
-          "tutors-connect-users:anon_select",
-          "tutors-connect-users:anon_update"
-        ]
-      }
-    },
-    "b": {
-      "ref": "83d4ccf7f5ca2440bbc94224e40c5bfef3e410d9",
+      "ref": "v18.0.0",
       "files": [
         "20260822_create_app_errors.sql",
         "20260924_enable_rls_public_tables.sql",
         "20261013_tutors_connect_latest_recent_index.sql",
         "20261014_record_page_view_and_heartbeat.sql",
         "20261015_calendar_course_day_index.sql",
-        "20261016_realtime_live_budget.sql"
+        "20261016_realtime_live_budget.sql",
+        "20261017000000_create_whiteboard_scenes.sql",
+        "20261017000100_restrict_app_errors_reads.sql",
+        "20261017000200_create_get_student_count.sql"
       ],
       "catalog": {
         "tables": {
@@ -746,6 +637,33 @@
               "nullable": true,
               "default": null
             }
+          },
+          "whiteboard_scenes": {
+            "room_id": {
+              "type": "text",
+              "nullable": false,
+              "default": null
+            },
+            "elements": {
+              "type": "jsonb",
+              "nullable": false,
+              "default": "'[]'::jsonb"
+            },
+            "app_state": {
+              "type": "jsonb",
+              "nullable": false,
+              "default": "'{}'::jsonb"
+            },
+            "files": {
+              "type": "jsonb",
+              "nullable": false,
+              "default": "'{}'::jsonb"
+            },
+            "updated_at": {
+              "type": "timestamp with time zone",
+              "nullable": false,
+              "default": "now()"
+            }
           }
         },
         "indexes": [
@@ -762,10 +680,12 @@
           "realtime_watchers_pkey",
           "tutors-connect-courses_pkey",
           "tutors-connect-latest_course_id_student_id_key",
-          "tutors-connect-users_pkey"
+          "tutors-connect-users_pkey",
+          "whiteboard_scenes_pkey"
         ],
         "functions": [
           "get_error_counts/1",
+          "get_student_count/0",
           "live_budget_tier/1",
           "realtime_claim_live_publish/1",
           "realtime_watch/2",
@@ -774,7 +694,6 @@
         ],
         "policies": [
           "app_errors:anon_insert_app_errors",
-          "app_errors:anon_select_app_errors",
           "calendar:anon_insert",
           "calendar:anon_select",
           "calendar:anon_update",
@@ -791,6 +710,337 @@
           "tutors-connect-users:anon_insert",
           "tutors-connect-users:anon_select",
           "tutors-connect-users:anon_update"
+        ]
+      }
+    },
+    "b": {
+      "ref": "1605b2d4ef3adc2015bd1a7a327593d8089016b8",
+      "files": [
+        "20260822_create_app_errors.sql",
+        "20260924_enable_rls_public_tables.sql",
+        "20261013_tutors_connect_latest_recent_index.sql",
+        "20261014_record_page_view_and_heartbeat.sql",
+        "20261015_calendar_course_day_index.sql",
+        "20261016_realtime_live_budget.sql",
+        "20261017000000_create_whiteboard_scenes.sql",
+        "20261017000100_restrict_app_errors_reads.sql",
+        "20261017000200_create_get_student_count.sql",
+        "20261216000000_revoke_anon_student_data.sql",
+        "20261216000100_revoke_anon_live_budget_claim.sql"
+      ],
+      "catalog": {
+        "tables": {
+          "app_errors": {
+            "id": {
+              "type": "uuid",
+              "nullable": false,
+              "default": "gen_random_uuid()"
+            },
+            "created_at": {
+              "type": "timestamp with time zone",
+              "nullable": false,
+              "default": "now()"
+            },
+            "app": {
+              "type": "text",
+              "nullable": false,
+              "default": null
+            },
+            "level": {
+              "type": "text",
+              "nullable": false,
+              "default": null
+            },
+            "message": {
+              "type": "text",
+              "nullable": false,
+              "default": null
+            },
+            "context": {
+              "type": "jsonb",
+              "nullable": true,
+              "default": "'{}'::jsonb"
+            },
+            "url": {
+              "type": "text",
+              "nullable": true,
+              "default": null
+            },
+            "user_agent": {
+              "type": "text",
+              "nullable": true,
+              "default": null
+            },
+            "course_id": {
+              "type": "text",
+              "nullable": true,
+              "default": null
+            },
+            "student_id": {
+              "type": "text",
+              "nullable": true,
+              "default": null
+            }
+          },
+          "calendar": {
+            "id": {
+              "type": "date",
+              "nullable": false,
+              "default": null
+            },
+            "studentid": {
+              "type": "text",
+              "nullable": false,
+              "default": null
+            },
+            "courseid": {
+              "type": "text",
+              "nullable": false,
+              "default": null
+            },
+            "timeactive": {
+              "type": "bigint",
+              "nullable": true,
+              "default": null
+            },
+            "pageloads": {
+              "type": "bigint",
+              "nullable": true,
+              "default": null
+            }
+          },
+          "learning_records": {
+            "course_id": {
+              "type": "text",
+              "nullable": false,
+              "default": null
+            },
+            "student_id": {
+              "type": "text",
+              "nullable": false,
+              "default": null
+            },
+            "lo_id": {
+              "type": "text",
+              "nullable": true,
+              "default": null
+            },
+            "duration": {
+              "type": "bigint",
+              "nullable": true,
+              "default": null
+            },
+            "count": {
+              "type": "bigint",
+              "nullable": true,
+              "default": null
+            },
+            "date_last_accessed": {
+              "type": "timestamp with time zone",
+              "nullable": true,
+              "default": null
+            },
+            "type": {
+              "type": "text",
+              "nullable": true,
+              "default": null
+            }
+          },
+          "realtime_budget": {
+            "day": {
+              "type": "date",
+              "nullable": false,
+              "default": null
+            },
+            "sent": {
+              "type": "bigint",
+              "nullable": false,
+              "default": "0"
+            }
+          },
+          "realtime_settings": {
+            "id": {
+              "type": "boolean",
+              "nullable": false,
+              "default": "true"
+            },
+            "live_daily_budget": {
+              "type": "bigint",
+              "nullable": false,
+              "default": "120000"
+            },
+            "slow_at": {
+              "type": "numeric",
+              "nullable": false,
+              "default": "0.7"
+            },
+            "pause_at": {
+              "type": "numeric",
+              "nullable": false,
+              "default": "0.9"
+            },
+            "watcher_ttl_seconds": {
+              "type": "integer",
+              "nullable": false,
+              "default": "90"
+            }
+          },
+          "realtime_watchers": {
+            "topic": {
+              "type": "text",
+              "nullable": false,
+              "default": null
+            },
+            "watcher": {
+              "type": "text",
+              "nullable": false,
+              "default": null
+            },
+            "seen_at": {
+              "type": "timestamp with time zone",
+              "nullable": false,
+              "default": "now()"
+            }
+          },
+          "tutors-connect-courses": {
+            "course_id": {
+              "type": "text",
+              "nullable": false,
+              "default": null
+            },
+            "visited_at": {
+              "type": "timestamp with time zone",
+              "nullable": false,
+              "default": "now()"
+            },
+            "visit_count": {
+              "type": "bigint",
+              "nullable": true,
+              "default": null
+            },
+            "course_record": {
+              "type": "json",
+              "nullable": true,
+              "default": null
+            }
+          },
+          "tutors-connect-latest": {
+            "course_id": {
+              "type": "text",
+              "nullable": false,
+              "default": null
+            },
+            "student_id": {
+              "type": "text",
+              "nullable": false,
+              "default": null
+            },
+            "payload": {
+              "type": "jsonb",
+              "nullable": true,
+              "default": null
+            },
+            "received_at": {
+              "type": "timestamp with time zone",
+              "nullable": true,
+              "default": null
+            }
+          },
+          "tutors-connect-users": {
+            "github_id": {
+              "type": "text",
+              "nullable": false,
+              "default": null
+            },
+            "email": {
+              "type": "text",
+              "nullable": true,
+              "default": null
+            },
+            "full_name": {
+              "type": "text",
+              "nullable": true,
+              "default": null
+            },
+            "avatar_url": {
+              "type": "text",
+              "nullable": true,
+              "default": null
+            },
+            "online_status": {
+              "type": "text",
+              "nullable": true,
+              "default": null
+            },
+            "date_last_accessed": {
+              "type": "timestamp with time zone",
+              "nullable": true,
+              "default": null
+            },
+            "sentiment": {
+              "type": "text",
+              "nullable": true,
+              "default": null
+            }
+          },
+          "whiteboard_scenes": {
+            "room_id": {
+              "type": "text",
+              "nullable": false,
+              "default": null
+            },
+            "elements": {
+              "type": "jsonb",
+              "nullable": false,
+              "default": "'[]'::jsonb"
+            },
+            "app_state": {
+              "type": "jsonb",
+              "nullable": false,
+              "default": "'{}'::jsonb"
+            },
+            "files": {
+              "type": "jsonb",
+              "nullable": false,
+              "default": "'{}'::jsonb"
+            },
+            "updated_at": {
+              "type": "timestamp with time zone",
+              "nullable": false,
+              "default": "now()"
+            }
+          }
+        },
+        "indexes": [
+          "app_errors_pkey",
+          "calendar_id_studentid_courseid_key",
+          "idx_app_errors_app_created",
+          "idx_app_errors_course",
+          "idx_app_errors_level",
+          "idx_calendar_course_day",
+          "idx_tutors_connect_latest_course_recent",
+          "learning_records_student_id_course_id_lo_id_key",
+          "realtime_budget_pkey",
+          "realtime_settings_pkey",
+          "realtime_watchers_pkey",
+          "tutors-connect-courses_pkey",
+          "tutors-connect-latest_course_id_student_id_key",
+          "tutors-connect-users_pkey",
+          "whiteboard_scenes_pkey"
+        ],
+        "functions": [
+          "get_error_counts/1",
+          "get_student_count/0",
+          "live_budget_tier/1",
+          "realtime_claim_live_publish/1",
+          "realtime_watch/2",
+          "record_heartbeat/4",
+          "record_page_view/5"
+        ],
+        "policies": [
+          "app_errors:anon_insert_app_errors",
+          "tutors-connect-courses:anon_select",
+          "tutors-connect-latest:anon_select"
         ]
       }
     },
@@ -912,6 +1162,62 @@
             "default": null
           }
         },
+        "realtime_budget": {
+          "day": {
+            "type": "date",
+            "nullable": false,
+            "default": null
+          },
+          "sent": {
+            "type": "bigint",
+            "nullable": false,
+            "default": "0"
+          }
+        },
+        "realtime_settings": {
+          "id": {
+            "type": "boolean",
+            "nullable": false,
+            "default": "true"
+          },
+          "live_daily_budget": {
+            "type": "bigint",
+            "nullable": false,
+            "default": "120000"
+          },
+          "slow_at": {
+            "type": "numeric",
+            "nullable": false,
+            "default": "0.7"
+          },
+          "pause_at": {
+            "type": "numeric",
+            "nullable": false,
+            "default": "0.9"
+          },
+          "watcher_ttl_seconds": {
+            "type": "integer",
+            "nullable": false,
+            "default": "90"
+          }
+        },
+        "realtime_watchers": {
+          "topic": {
+            "type": "text",
+            "nullable": false,
+            "default": null
+          },
+          "watcher": {
+            "type": "text",
+            "nullable": false,
+            "default": null
+          },
+          "seen_at": {
+            "type": "timestamp with time zone",
+            "nullable": false,
+            "default": "now()"
+          }
+        },
         "tutors-connect-courses": {
           "course_id": {
             "type": "text",
@@ -992,6 +1298,33 @@
             "nullable": true,
             "default": null
           }
+        },
+        "whiteboard_scenes": {
+          "room_id": {
+            "type": "text",
+            "nullable": false,
+            "default": null
+          },
+          "elements": {
+            "type": "jsonb",
+            "nullable": false,
+            "default": "'[]'::jsonb"
+          },
+          "app_state": {
+            "type": "jsonb",
+            "nullable": false,
+            "default": "'{}'::jsonb"
+          },
+          "files": {
+            "type": "jsonb",
+            "nullable": false,
+            "default": "'{}'::jsonb"
+          },
+          "updated_at": {
+            "type": "timestamp with time zone",
+            "nullable": false,
+            "default": "now()"
+          }
         }
       },
       "indexes": [
@@ -1000,20 +1333,28 @@
         "idx_app_errors_app_created",
         "idx_app_errors_course",
         "idx_app_errors_level",
+        "idx_calendar_course_day",
         "idx_tutors_connect_latest_course_recent",
         "learning_records_student_id_course_id_lo_id_key",
+        "realtime_budget_pkey",
+        "realtime_settings_pkey",
+        "realtime_watchers_pkey",
         "tutors-connect-courses_pkey",
         "tutors-connect-latest_course_id_student_id_key",
-        "tutors-connect-users_pkey"
+        "tutors-connect-users_pkey",
+        "whiteboard_scenes_pkey"
       ],
       "functions": [
         "get_error_counts/1",
+        "get_student_count/0",
+        "live_budget_tier/1",
+        "realtime_claim_live_publish/1",
+        "realtime_watch/2",
         "record_heartbeat/4",
         "record_page_view/5"
       ],
       "policies": [
         "app_errors:anon_insert_app_errors",
-        "app_errors:anon_select_app_errors",
         "calendar:anon_insert",
         "calendar:anon_select",
         "calendar:anon_update",
@@ -1031,6 +1372,24 @@
         "tutors-connect-users:anon_select",
         "tutors-connect-users:anon_update"
       ]
+    }
+  },
+  "claimHygiene": {
+    "claims": 8,
+    "claimedHunks": 14,
+    "hunksPerClaim": 1.75,
+    "maxHunksPerClaim": 3,
+    "threshold": 10,
+    "flagged": []
+  },
+  "clock": {
+    "a": {
+      "verdict": "no-evidence",
+      "samples": []
+    },
+    "b": {
+      "verdict": "no-evidence",
+      "samples": []
     }
   },
   "levels": {
@@ -1113,6 +1472,12 @@
       "level": "informing"
     },
     "realtime": {
+      "level": "informing"
+    },
+    "secrets-in-response": {
+      "level": "informing"
+    },
+    "headers-policy": {
       "level": "informing"
     }
   },
