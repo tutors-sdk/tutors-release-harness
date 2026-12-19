@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "mode": "release",
+  "ranAt": "2026-12-19T10:07:40.367Z",
+  "verdict": "fail",
+  "score": 40,
+  "grade": "D",
+  "deductions": [
+    {
+      "points": 60,
+      "why": "46 diff(s) no claim covers"
+    }
+  ],
+  "normalness": {
+    "state": "normal",
+    "source": "noise-status",
+    "hunks": 0,
+    "ranAt": "2026-12-19T08:19:34.432Z"
+  },
+  "rules": [
+    {
+      "rule": null,
+      "hunks": 46,
+      "artefacts": [
+        "dom",
+        "screenshot",
+        "network",
+        "axe",
+        "persistence",
+        "sbom"
+      ],
+      "scopes": [
+        "/search/localhost:8080",
+        "/search/localhost:8080?q=reference+material",
+        "/course/harness-rules",
+        "/notebook/harness-rules/unit-1/topic-01/notebook-01",
+        "/",
+        "/course/localhost:8080",
+        "/auth/harness-fixture",
+        "/course/harness-fixture",
+        "/course/reference-course",
+        "/note/reference-course/topic-07-reference/note-1",
+        "/talk/harness-rules/unit-1/topic-01/talk-01",
+        "/whiteboard/harness-rules/unit-1/topic-01/whiteboard-01",
+        "rule-0583-presence/record_page_view",
+        "reader/login",
+        "reader/node",
+        "reader/passwd",
+        "reader/source-map-js",
+        "catalogue/login",
+        "catalogue/node",
+        "catalogue/passwd",
+        "live/login",
+        "live/node",
+        "live/passwd",
+        "time/login",
+        "time/node",
+        "time/passwd"
+      ],
+      "prs": [],
+      "status": "unclaimed"
+    }
+  ],
+  "manual": [
+    {
+      "scope": "/course/harness-rules",
+      "path": "/course/harness-rules",
+      "artefacts": [
+        "dom",
+        "network",
+        "axe"
+      ],
+      "hunks": 10,
+      "why": "moved and no claim covers it"
+    },
+    {
+      "scope": "/course/harness-fixture",
+      "path": "/course/harness-fixture",
+      "artefacts": [
+        "network",
+        "axe"
+      ],
+      "hunks": 7,
+      "why": "moved and no claim covers it"
+    },
+    {
+      "scope": "/",
+      "path": "/",
+      "artefacts": [
+        "network"
+      ],
+      "hunks": 5,
+      "why": "moved and no claim covers it"
+    },
+    {
+      "scope": "/search/localhost:8080",
+      "path": "/search/localhost:8080",
+      "artefacts": [
+        "dom",
+        "network"
+      ],
+      "hunks": 2,
+      "why": "moved and no claim covers it"
+    },
+    {
+      "scope": "/auth/harness-fixture",
+      "path": "/auth/harness-fixture",
+      "artefacts": [
+        "network"
+      ],
+      "hunks": 1,
+      "why": "moved and no claim covers it"
+    }
+  ]
+}

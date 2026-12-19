@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "ranAt": "2026-12-19T10:07:40.367Z",
+  "production": "18.0.0",
+  "candidate": "sha-8190184",
+  "claimsSha256": "b0a6bc9a6a77152742c8b7edcac5f68e646a81e7b5980a3578cd45cbe62a35c7",
+  "added": [
+    {
+      "artefact": "network",
+      "scope": "GET /_app/immutable/chunks/\\{\\{hash\\}\\}.js",
+      "reason": "PR #654 (feat(reader): richer code blocks - line numbers, marked lines, titles, light/dark code style (dom, sbom)) made it, traced by the code: network: GET {{asset}} requested #× on a, #× on b",
+      "key": "network: GET {{asset}} requested #× on a, #× on b",
+      "covers": 20,
+      "prs": [
+        "#654"
+      ],
+      "how": "pinned"
+    },
+    {
+      "artefact": "sbom",
+      "scope": "*/{login,node,passwd,source-map-js}",
+      "reason": "PR #652 (build(deps): bump Node to 26.14.0 and patch cross-spawn, ws and minimatch advisories (sbom, image-manifest)) and PR #681 (chore(repo): group the code by area under src/, the rung 10 layout (image-manifest)) made them, traced by the code: sbom: package bumped",
+      "key": "sbom: package bumped",
+      "covers": 13,
+      "prs": [
+        "#652",
+        "#681"
+      ],
+      "how": "pinned"
+    },
+    {
+      "artefact": "axe",
+      "scope": "reader-auth:{course,rule-0582-course,rule-0583-profile-menu,rule-0588-lecturer-locked,rule-0588-student-locked-card}",
+      "reason": "PR #646 (Make /create the starter wizard: topics, a server-built zip, and a V023 warning for a missing PDF) made it, traced by the code: axe: new axe violation on b",
+      "key": "axe: new axe violation on b",
+      "covers": 7,
+      "prs": [
+        "#646"
+      ],
+      "how": "pinned"
+    },
+    {
+      "artefact": "dom",
+      "scope": "{reader-auth:rule-0585-preferences-after-reload,reader:search,reader:search-results}",
+      "reason": "PR #654 (feat(reader): richer code blocks - line numbers, marked lines, titles, light/dark code style (dom, sbom)) made it, declared in the CHANGELOG line: dom: semantic DOM differs (+# −# lines at line #)",
+      "key": "dom: semantic DOM differs (+# −# lines at line #)",
+      "covers": 3,
+      "prs": [
+        "#654"
+      ],
+      "how": "declared"
+    },
+    {
+      "artefact": "network",
+      "scope": "POST /api/analytics",
+      "reason": "PR #697 (fix(connect): keep presence sharing off until the student's setting has loaded (network, persistence)) made it, declared in the CHANGELOG line: network: POST /api/analytics requested #× on a, #× on b",
+      "key": "network: POST /api/analytics requested #× on a, #× on b",
+      "covers": 1,
+      "prs": [
+        "#697"
+      ],
+      "how": "declared"
+    },
+    {
+      "artefact": "persistence",
+      "scope": "rule-0583-presence/record_page_view",
+      "reason": "PR #697 (fix(connect): keep presence sharing off until the student's setting has loaded (network, persistence)) made it, declared in the CHANGELOG line: persistence: RPC record_page_view — # row(s) on a, # on b",
+      "key": "persistence: RPC record_page_view — # row(s) on a, # on b",
+      "covers": 1,
+      "prs": [
+        "#697"
+      ],
+      "how": "declared"
+    }
+  ],
+  "removed": [],
+  "needsPerson": [
+    {
+      "key": "screenshot: #% of pixels differ in #×# at (#, #) (threshold #%)",
+      "artefact": "screenshot",
+      "covers": 1,
+      "why": "already in the oldest kept forecast (2026-12-13), and more than 8 PRs since the baseline could have made it",
+      "scope": "reader-auth:rule-0584-notebook-cell-2"
+    }
+  ],
+  "changed": true
+}
