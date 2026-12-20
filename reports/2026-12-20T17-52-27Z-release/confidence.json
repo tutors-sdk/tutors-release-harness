@@ -1,0 +1,776 @@
+{
+  "schemaVersion": 1,
+  "gate": "FAIL",
+  "weightsUsed": {
+    "claim-coverage": 21.05,
+    "noise-health": 15.79,
+    "statistical-margin": 10.53,
+    "rehearsals": 10.53,
+    "test-signal": 15.79,
+    "traceability": 10.53,
+    "change-risk": 15.79
+  },
+  "weightsVersion": "5943f7bc2e73",
+  "dimensions": [
+    {
+      "id": "claim-coverage",
+      "name": "Claim coverage",
+      "weight": 20,
+      "status": "measured",
+      "score": 0,
+      "floorBreached": false,
+      "deductions": [
+        {
+          "points": 20,
+          "why": "unclaimed: dom /search/localhost:8080: reader:search: semantic DOM differs (+1 −0 lines at line 39)",
+          "evidence": "report.html#hunk-dom:reader:search:1"
+        },
+        {
+          "points": 20,
+          "why": "unclaimed: dom /search/localhost:8080?q=reference+material: reader:search-results: semantic DOM differs (+1 −0 lines at line 39)",
+          "evidence": "report.html#hunk-dom:reader:search-results:2"
+        },
+        {
+          "points": 20,
+          "why": "unclaimed: dom /course/harness-rules: reader-auth:rule-0585-preferences-after-reload: semantic DOM differs (+1 −7 lines at line 83)",
+          "evidence": "report.html#hunk-dom:reader-auth:rule-0585-preferences-after-reload:3"
+        },
+        {
+          "points": 20,
+          "why": "unclaimed: screenshot /notebook/harness-rules/unit-1/topic-01/notebook-01: reader-auth:rule-0584-notebook-cell-2: 3.92% of pixels differ in 946×150 at (291, 304) (threshold 0.10%)",
+          "evidence": "report.html#hunk-screenshot:reader-auth:rule-0584-notebook-cell-2:4"
+        },
+        {
+          "points": 20,
+          "why": "unclaimed: network /: reader:home: GET /_app/immutable/chunks/{{hash}}.js requested 37× on a, 39× on b (and 41 more like it, not counted again: report.html#differences)",
+          "evidence": "report.html#hunk-network:GET_/_app/immutable/chunks/__hash__.js:5"
+        }
+      ],
+      "evidence": [
+        "report.html#differences"
+      ]
+    },
+    {
+      "id": "noise-health",
+      "name": "Noise health",
+      "weight": 15,
+      "status": "measured",
+      "score": 80,
+      "floorBreached": false,
+      "deductions": [
+        {
+          "points": 5,
+          "why": "mask realtime-rest-fallback-warning fired nothing in this run (a mask that never fires is a mask to delete)",
+          "evidence": "report.html#masks"
+        },
+        {
+          "points": 5,
+          "why": "mask chromium-compute-pressure-policy fired nothing in this run (a mask that never fires is a mask to delete)",
+          "evidence": "report.html#masks"
+        },
+        {
+          "points": 5,
+          "why": "mask course-media-http2-reset fired nothing in this run (a mask that never fires is a mask to delete)",
+          "evidence": "report.html#masks"
+        },
+        {
+          "points": 5,
+          "why": "mask transport-encoding fired nothing in this run (a mask that never fires is a mask to delete) (and 1 more like it, not counted again)",
+          "evidence": "report.html#masks"
+        }
+      ],
+      "evidence": [
+        "report.html#noise",
+        "report.html#masks"
+      ],
+      "gaps": [
+        "masks added this release (needs the diff of normalise/masks.yaml between the two tags: C1)"
+      ]
+    },
+    {
+      "id": "statistical-margin",
+      "name": "Statistical margin",
+      "weight": 10,
+      "status": "measured",
+      "score": 100,
+      "floorBreached": false,
+      "deductions": [],
+      "evidence": [
+        "report.html#differences",
+        "report.html#load"
+      ]
+    },
+    {
+      "id": "rehearsals",
+      "name": "Rehearsals",
+      "weight": 10,
+      "status": "measured",
+      "score": 100,
+      "floorBreached": false,
+      "deductions": [],
+      "evidence": [
+        "migration/report.html#migration",
+        "upgrade/report.html#upgrade"
+      ]
+    },
+    {
+      "id": "test-signal",
+      "name": "Test signal",
+      "weight": 15,
+      "status": "measured",
+      "score": 0,
+      "floorBreached": true,
+      "deductions": [
+        {
+          "points": 30,
+          "why": "mutation score 72.73% on @tutors/i18n, below 80%",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/actions/runs/50606093243"
+        },
+        {
+          "points": 30,
+          "why": "mutation score 46.15% on @tutors/themes, below 80%",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/actions/runs/50606093243",
+          "floor": true
+        },
+        {
+          "points": 30,
+          "why": "mutation score 72.5% on @tutors/tutors-cli, below 80%",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/actions/runs/50606093243"
+        },
+        {
+          "points": 30,
+          "why": "mutation score 57.08% on @tutors/ui-navigators, below 80%",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/actions/runs/50606093243",
+          "floor": true
+        },
+        {
+          "points": 30,
+          "why": "mutation score 27.85% on @tutors/ui-primitives, below 80%",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/actions/runs/50606093243",
+          "floor": true
+        }
+      ],
+      "evidence": [
+        "https://github.com/tutors-sdk/tutors-mono-repo/actions/runs/50606093243"
+      ],
+      "gaps": [
+        "the weekly harness mutants (the weekly mutants self-test of 2026-12-14 could not run (its A/A was not clean))"
+      ]
+    },
+    {
+      "id": "traceability",
+      "name": "Requirements traceability",
+      "weight": 10,
+      "status": "measured",
+      "score": 0,
+      "floorBreached": true,
+      "deductions": [
+        {
+          "points": 0,
+          "why": "26 orphan changes between the tags (a changelog entry with no diff, or a diff with no entry); each costs change risk its points",
+          "evidence": "changes.json",
+          "floor": true
+        },
+        {
+          "points": 20,
+          "why": "changelog entry \"#651 fix(reader): keep notebook pictures when the code style changes (dom)\" has no EARS file",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/651"
+        },
+        {
+          "points": 10,
+          "why": "changelog entry \"#651 fix(reader): keep notebook pictures when the code style changes (dom)\" has no claim",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/651"
+        },
+        {
+          "points": 10,
+          "why": "changelog entry \"#654 feat(reader): richer code blocks - line numbers, marked lines, titles, light/dark code style (dom, sbom)\" has no claim",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/654"
+        },
+        {
+          "points": 20,
+          "why": "changelog entry \"#683 fix(model): the last week of a course calendar can be the current week (dom)\" has no EARS file",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/683"
+        },
+        {
+          "points": 10,
+          "why": "changelog entry \"#683 fix(model): the last week of a course calendar can be the current week (dom)\" has no claim",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/683"
+        },
+        {
+          "points": 10,
+          "why": "changelog entry \"#684 fix(reader): tree nodes keyed by position, cards without properties, only offered modes stored (dom)\" has no claim",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/684"
+        },
+        {
+          "points": 10,
+          "why": "changelog entry \"#686 fix(reader): tree unit names, wall and Resources heading order, one calendar arrow (axe, dom, screenshot)\" has no claim",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/686"
+        },
+        {
+          "points": 10,
+          "why": "changelog entry \"#687 fix(i18n): translate the course tree, wall links, \"On this page\" and the error page; fix the French skip link (dom)\" has no claim",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/687"
+        },
+        {
+          "points": 20,
+          "why": "changelog entry \"#685 fix(gen): strip every carriage return, and keep the OKF schema pattern linear (none)\" has no EARS file",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/685"
+        },
+        {
+          "points": 10,
+          "why": "changelog entry \"#688 feat(db): revoke the anon access to student data and content-lock writes (migration, image-manifest)\" has no claim",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/688"
+        },
+        {
+          "points": 20,
+          "why": "changelog entry \"#691 fix(validator): manage the Netlify publish directory in site settings (none)\" has no EARS file",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/691"
+        },
+        {
+          "points": 20,
+          "why": "changelog entry \"#699 fix(gen): address a first batch of SonarCloud findings (logs)\" has no EARS file",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/699"
+        },
+        {
+          "points": 10,
+          "why": "changelog entry \"#699 fix(gen): address a first batch of SonarCloud findings (logs)\" has no claim",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/699"
+        },
+        {
+          "points": 10,
+          "why": "changelog entry \"#695 fix(reader): accept Live activity only from a signed-in session and narrow the Live budget claim to the server (migration, network, realtime)\" has no claim",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/695"
+        },
+        {
+          "points": 10,
+          "why": "changelog entry \"#696 fix(reader): open shared whiteboards only to those their course admits, in rooms of their own (network, persistence)\" has no claim",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/696"
+        },
+        {
+          "points": 20,
+          "why": "changelog entry \"#718 fix(reader): containers accept whiteboard saves up to the route's 4 MiB limit (image-manifest)\" has no EARS file",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/718"
+        },
+        {
+          "points": 10,
+          "why": "changelog entry \"#718 fix(reader): containers accept whiteboard saves up to the route's 4 MiB limit (image-manifest)\" has no claim",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/718"
+        },
+        {
+          "points": 10,
+          "why": "changelog entry \"#697 fix(connect): keep presence sharing off until the student's setting has loaded (network, persistence)\" has no claim",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/697"
+        },
+        {
+          "points": 20,
+          "why": "changelog entry \"#730 fix(release): read large changelogs and claims directly from disk (none)\" has no EARS file",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/730"
+        },
+        {
+          "points": 20,
+          "why": "changelog entry \"#727 fix: clear SonarCloud's security findings (network, image-manifest)\" has no EARS file",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/727"
+        },
+        {
+          "points": 10,
+          "why": "changelog entry \"#727 fix: clear SonarCloud's security findings (network, image-manifest)\" has no claim",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/727"
+        },
+        {
+          "points": 20,
+          "why": "changelog entry \"#731 fix: clear SonarCloud's reliability findings (none)\" has no EARS file",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/731"
+        },
+        {
+          "points": 10,
+          "why": "changelog entry \"#706 fix(reader): limit Live activity posts per signed-in student (network)\" has no claim",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/706"
+        },
+        {
+          "points": 10,
+          "why": "changelog entry \"#711 fix(reader): save personal whiteboards only for admitted courses, up to 50 per student (network, persistence)\" has no claim",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/711"
+        },
+        {
+          "points": 10,
+          "why": "claim 1 (migration tutors-connect-users:anon_*) names #321, not between 18.0.0 and 1a72ad554511cdbc7f681c9c3a11dc0c7dc6e5ed traces to no changelog entry",
+          "evidence": "changes.json and claims.yaml"
+        },
+        {
+          "points": 10,
+          "why": "claim 2 (migration learning_records:anon_*) names #321, not between 18.0.0 and 1a72ad554511cdbc7f681c9c3a11dc0c7dc6e5ed traces to no changelog entry",
+          "evidence": "changes.json and claims.yaml"
+        },
+        {
+          "points": 10,
+          "why": "claim 3 (migration calendar:anon_*) names #321, not between 18.0.0 and 1a72ad554511cdbc7f681c9c3a11dc0c7dc6e5ed traces to no changelog entry",
+          "evidence": "changes.json and claims.yaml"
+        },
+        {
+          "points": 10,
+          "why": "claim 4 (migration tutors-connect-latest:anon_insert) names #321, not between 18.0.0 and 1a72ad554511cdbc7f681c9c3a11dc0c7dc6e5ed traces to no changelog entry",
+          "evidence": "changes.json and claims.yaml"
+        },
+        {
+          "points": 10,
+          "why": "claim 5 (migration tutors-connect-latest:anon_update) names #321, not between 18.0.0 and 1a72ad554511cdbc7f681c9c3a11dc0c7dc6e5ed traces to no changelog entry",
+          "evidence": "changes.json and claims.yaml"
+        },
+        {
+          "points": 10,
+          "why": "claim 6 (migration tutors-connect-courses:anon_insert) names #321, not between 18.0.0 and 1a72ad554511cdbc7f681c9c3a11dc0c7dc6e5ed traces to no changelog entry",
+          "evidence": "changes.json and claims.yaml"
+        },
+        {
+          "points": 10,
+          "why": "claim 7 (migration tutors-connect-courses:anon_update) names #321, not between 18.0.0 and 1a72ad554511cdbc7f681c9c3a11dc0c7dc6e5ed traces to no changelog entry",
+          "evidence": "changes.json and claims.yaml"
+        },
+        {
+          "points": 10,
+          "why": "claim 8 (migration tutors-connect-courses:anon_delete) names #321, not between 18.0.0 and 1a72ad554511cdbc7f681c9c3a11dc0c7dc6e5ed traces to no changelog entry",
+          "evidence": "changes.json and claims.yaml"
+        }
+      ],
+      "evidence": [
+        "changes.json and claims.yaml"
+      ]
+    },
+    {
+      "id": "change-risk",
+      "name": "Change risk",
+      "weight": 15,
+      "status": "measured",
+      "score": 0,
+      "floorBreached": false,
+      "deductions": [
+        {
+          "points": 10,
+          "why": "PR #671 changed Infrastructure, Reader, Live, Catalogue, Time, Development but no changelog entry under v1a72ad554511cdbc7f681c9c3a11dc0c7dc6e5ed names it",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/671/files#diff-c19c016987c6b7d3f8a014d7e4df17402c3557f0741538318a2b573727ddfff4"
+        },
+        {
+          "points": 10,
+          "why": "PR #632 changed Shared Packages, Development but no changelog entry under v1a72ad554511cdbc7f681c9c3a11dc0c7dc6e5ed names it",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/632/files#diff-e87e62cad4d9620b66c90fa51631f42e0f08f5b109a45ebb5b10bbf8d900cd65"
+        },
+        {
+          "points": 3,
+          "why": "PR #651 touches hotspot packages/svelte/course/src/course/services/course.svelte.ts (4 of the last 6 releases)",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/651/files#diff-591289a6032b0ce77d2f793c555ae4b8928975c79841152b88685d84fdb809c6"
+        },
+        {
+          "points": 10,
+          "why": "PR #651 changed Reader, Development but no changelog entry under v1a72ad554511cdbc7f681c9c3a11dc0c7dc6e5ed names it",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/651/files#diff-591289a6032b0ce77d2f793c555ae4b8928975c79841152b88685d84fdb809c6"
+        },
+        {
+          "points": 3,
+          "why": "PR #654 touches 8 hotspots packages/svelte/utils/i18n/src/messages/fr.ts (5 of the last 6 releases), packages/svelte/utils/i18n/src/messages/es.ts (5 of the last 6 releases), packages/svelte/utils/i18n/src/messages/de.ts (5 of the last 6 releases) and 5 more",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/654/files#diff-6b04260c901911736eca0c9f57d6921cf6ec7c4c4308d209b08bfb4774bc8741"
+        },
+        {
+          "points": 10,
+          "why": "PR #654 changed Reader, Shared Packages, Development but no changelog entry under v1a72ad554511cdbc7f681c9c3a11dc0c7dc6e5ed names it",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/654/files#diff-0bed45cf539797293e19c127f2e5e79381503a0e1365f5bedffd4150035507b1"
+        },
+        {
+          "points": 10,
+          "why": "PR #658 changed Reader, Development but no changelog entry under v1a72ad554511cdbc7f681c9c3a11dc0c7dc6e5ed names it",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/658/files#diff-0e4d66190c620885f02d057e03c9ae358219a8f3b228a1b60ee3ca51e6fdb571"
+        },
+        {
+          "points": 3,
+          "why": "PR #665 touches hotspot packages/jsr/gen/src/utils/file-utils.ts (3 of the last 6 releases)",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/665/files#diff-66f12e85eb5d21ed255d523516d649282b98029d9f7eae2113f3a39a99024878"
+        },
+        {
+          "points": 10,
+          "why": "PR #665 changed Shared Packages, Development but no changelog entry under v1a72ad554511cdbc7f681c9c3a11dc0c7dc6e5ed names it",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/665/files#diff-66f12e85eb5d21ed255d523516d649282b98029d9f7eae2113f3a39a99024878"
+        },
+        {
+          "points": 10,
+          "why": "PR #682 changed Reader but no changelog entry under v1a72ad554511cdbc7f681c9c3a11dc0c7dc6e5ed names it",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/682/files#diff-b95d0dd8a116dc2d59c3f7ea2a20342d216e5c2f820452535f486ba9fe5265ef"
+        },
+        {
+          "points": 3,
+          "why": "PR #683 touches hotspot packages/jsr/model/src/utils/course-utils.ts (3 of the last 6 releases)",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/683/files#diff-074e5ec05f0d38334752f94933e706cdb5b7c1053d1667fc3d6a48f1dfb32fc0"
+        },
+        {
+          "points": 10,
+          "why": "PR #683 changed Shared Packages, Development but no changelog entry under v1a72ad554511cdbc7f681c9c3a11dc0c7dc6e5ed names it",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/683/files#diff-074e5ec05f0d38334752f94933e706cdb5b7c1053d1667fc3d6a48f1dfb32fc0"
+        },
+        {
+          "points": 3,
+          "why": "PR #684 touches hotspot packages/svelte/ui-primitives/src/components/LoContextTreeView.svelte (3 of the last 6 releases)",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/684/files#diff-3805a328d2572205ef2f52b7b2b8eb8164c3c1dc10b3c867d195122994548757"
+        },
+        {
+          "points": 10,
+          "why": "PR #684 changed Reader, Development but no changelog entry under v1a72ad554511cdbc7f681c9c3a11dc0c7dc6e5ed names it",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/684/files#diff-60035c4a1f9e56b3e26fb0801e9c077ed2540d6415bd2f3fdf9d83d4cb7af029"
+        },
+        {
+          "points": 3,
+          "why": "PR #686 touches hotspot packages/svelte/ui-primitives/src/components/LoContextTreeView.svelte (3 of the last 6 releases)",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/686/files#diff-3805a328d2572205ef2f52b7b2b8eb8164c3c1dc10b3c867d195122994548757"
+        },
+        {
+          "points": 10,
+          "why": "PR #686 changed Reader, Development but no changelog entry under v1a72ad554511cdbc7f681c9c3a11dc0c7dc6e5ed names it",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/686/files#diff-b40b17c22411e18933bba1b4e8179db964c687df979595ec583f832eab50c029"
+        },
+        {
+          "points": 3,
+          "why": "PR #687 touches 7 hotspots packages/svelte/utils/i18n/src/messages/fr.ts (5 of the last 6 releases), packages/svelte/utils/i18n/src/messages/es.ts (5 of the last 6 releases), packages/svelte/utils/i18n/src/messages/de.ts (5 of the last 6 releases) and 4 more",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/687/files#diff-6b04260c901911736eca0c9f57d6921cf6ec7c4c4308d209b08bfb4774bc8741"
+        },
+        {
+          "points": 10,
+          "why": "PR #687 changed 164 production lines in packages/svelte/utils with 24 test lines (0.15): below 0.2",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/687/files#diff-6b04260c901911736eca0c9f57d6921cf6ec7c4c4308d209b08bfb4774bc8741"
+        },
+        {
+          "points": 10,
+          "why": "PR #687 changed Reader, Development but no changelog entry under v1a72ad554511cdbc7f681c9c3a11dc0c7dc6e5ed names it",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/687/files#diff-b40b17c22411e18933bba1b4e8179db964c687df979595ec583f832eab50c029"
+        },
+        {
+          "points": 3,
+          "why": "PR #685 touches hotspot packages/jsr/gen/src/utils/file-utils.ts (3 of the last 6 releases)",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/685/files#diff-66f12e85eb5d21ed255d523516d649282b98029d9f7eae2113f3a39a99024878"
+        },
+        {
+          "points": 10,
+          "why": "PR #685 changed Shared Packages, Development but no changelog entry under v1a72ad554511cdbc7f681c9c3a11dc0c7dc6e5ed names it",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/685/files#diff-66f12e85eb5d21ed255d523516d649282b98029d9f7eae2113f3a39a99024878"
+        },
+        {
+          "points": 3,
+          "why": "PR #681 touches 6 hotspots src/services/community/src/utils/supabase-client.ts (3 of the last 6 releases), src/services/community/src/services/presence.svelte.ts (3 of the last 6 releases), src/apps/reader/playwright.config.ts (3 of the last 6 releases) and 3 more",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/681/files#diff-f000a6ebf34eea8ae9732bfcbc0829270c441be796fe4c13663d0ce842530d78"
+        },
+        {
+          "points": 5,
+          "why": "catalogue churn 107 lines, above 2× its median of 52.5 over the last 6 releases; PR #681 is the largest part (30 lines)",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/681/files#diff-524164666483ac8ef98b512a7986ef12ff4690fc38ee4af7dd4c4f02ad9aea59"
+        },
+        {
+          "points": 10,
+          "why": "PR #681 changed Reader, Live, Catalogue, Time, Shared Packages, Infrastructure, Development but no changelog entry under v1a72ad554511cdbc7f681c9c3a11dc0c7dc6e5ed names it",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/681/files#diff-28802fbf11c83a2eee09623fb192785e7ca92a3f40602a517c011b947a1822d3"
+        },
+        {
+          "points": 10,
+          "why": "PR #707 changed Infrastructure, Development but no changelog entry under v1a72ad554511cdbc7f681c9c3a11dc0c7dc6e5ed names it",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/707/files#diff-a36c2b23480830b1d23bfca9ee3e98f172b1bee39d034c06780f9790dcd8c3f4"
+        },
+        {
+          "points": 3,
+          "why": "PR #699 touches 3 hotspots src/services/identity/connect/src/services/connect.svelte.ts (3 of the last 6 releases), src/services/community/src/utils/error-transport.ts (3 of the last 6 releases), src/course/generator/src/tutors.ts (3 of the last 6 releases)",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/699/files#diff-f40f078b3f7d1a96e68075870b26c9525fc80cf0cc7e92335362d5ff3280ff4c"
+        },
+        {
+          "points": 10,
+          "why": "PR #699 changed Reader, Shared Packages, Infrastructure, Development but no changelog entry under v1a72ad554511cdbc7f681c9c3a11dc0c7dc6e5ed names it",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/699/files#diff-0e9d4ffb1cda91e52cab8135358e27ce2fdfe9bcfa36c73233e11199b09249bf"
+        },
+        {
+          "points": 10,
+          "why": "PR #695 changed Reader, Infrastructure, Development but no changelog entry under v1a72ad554511cdbc7f681c9c3a11dc0c7dc6e5ed names it",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/695/files#diff-9a35b27b8886d5e9798c93544088b392ee7a5e0da29b623307485719976fbd7e"
+        },
+        {
+          "points": 10,
+          "why": "PR #718 changed Infrastructure, Development but no changelog entry under v1a72ad554511cdbc7f681c9c3a11dc0c7dc6e5ed names it",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/718/files#diff-dd2c0eb6ea5cfc6c4bd4eac30934e2d5746747af48fef6da689e85b752f39557"
+        },
+        {
+          "points": 10,
+          "why": "PR #713 changed Infrastructure, Development but no changelog entry under v1a72ad554511cdbc7f681c9c3a11dc0c7dc6e5ed names it",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/713/files#diff-a36c2b23480830b1d23bfca9ee3e98f172b1bee39d034c06780f9790dcd8c3f4"
+        },
+        {
+          "points": 10,
+          "why": "PR #717 changed Reader, Development but no changelog entry under v1a72ad554511cdbc7f681c9c3a11dc0c7dc6e5ed names it",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/717/files#diff-a8df8ac9c33e29ee42f9a29c2711ecf58c9e710ad72875267d0632b0a8de6fcf"
+        },
+        {
+          "points": 10,
+          "why": "PR #714 changed Reader, Shared Packages, Development but no changelog entry under v1a72ad554511cdbc7f681c9c3a11dc0c7dc6e5ed names it",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/714/files#diff-6327772b85250c5af0b69bbfe124d3c09e1637414f6d2ffb54cfa4a6dca66a1a"
+        },
+        {
+          "points": 10,
+          "why": "PR #720 changed Infrastructure but no changelog entry under v1a72ad554511cdbc7f681c9c3a11dc0c7dc6e5ed names it",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/720/files#diff-0856e8be49a0281d787186b6b9d503c6ade90565cc5ba6e9ec5bbad8585b728d"
+        },
+        {
+          "points": 10,
+          "why": "PR #690 changed Infrastructure but no changelog entry under v1a72ad554511cdbc7f681c9c3a11dc0c7dc6e5ed names it",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/690/files#diff-dd2c0eb6ea5cfc6c4bd4eac30934e2d5746747af48fef6da689e85b752f39557"
+        },
+        {
+          "points": 10,
+          "why": "PR #678 changed Reader but no changelog entry under v1a72ad554511cdbc7f681c9c3a11dc0c7dc6e5ed names it",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/678/files#diff-34b8eaedc2ed2c1b129671a78b9e2c2b89766e798e360e37e299647e1ce1591d"
+        },
+        {
+          "points": 5,
+          "why": "reader churn 1417 lines, above 2× its median of 213.5 over the last 6 releases; PR #646 is the largest part (895 lines)",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/646/files#diff-f7aa0c4f66580f45709fcbf2d7b5a65efa6513dd956fbb55549900734157f4f0"
+        },
+        {
+          "points": 10,
+          "why": "PR #646 changed Reader, Shared Packages, Development but no changelog entry under v1a72ad554511cdbc7f681c9c3a11dc0c7dc6e5ed names it",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/646/files#diff-a4aa1315bc03c8d50c40e659b443013e1dfd523b3ed1f6d2a3c422d32c76a8f6"
+        },
+        {
+          "points": 3,
+          "why": "PR #697 touches hotspot src/services/identity/connect/src/services/connect.svelte.ts (3 of the last 6 releases)",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/697/files#diff-f40f078b3f7d1a96e68075870b26c9525fc80cf0cc7e92335362d5ff3280ff4c"
+        },
+        {
+          "points": 5,
+          "why": "src/services/identity/connect/src/services/connect.svelte.ts had 3 authors this release (PR #699, PR #678, PR #646, PR #697, PR #732): no one holds the whole picture",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/697/files#diff-f40f078b3f7d1a96e68075870b26c9525fc80cf0cc7e92335362d5ff3280ff4c"
+        },
+        {
+          "points": 10,
+          "why": "PR #697 changed Reader, Development but no changelog entry under v1a72ad554511cdbc7f681c9c3a11dc0c7dc6e5ed names it",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/697/files#diff-f40f078b3f7d1a96e68075870b26c9525fc80cf0cc7e92335362d5ff3280ff4c"
+        },
+        {
+          "points": 10,
+          "why": "PR #722 changed Shared Packages, Development but no changelog entry under v1a72ad554511cdbc7f681c9c3a11dc0c7dc6e5ed names it",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/722/files#diff-18f417b263eb9bccf7bfd9000f9b2daf232354c182f5c86412c2c1a989fed13c"
+        },
+        {
+          "points": 3,
+          "why": "PR #732 touches 3 hotspots src/services/community/src/utils/supabase-client.ts (3 of the last 6 releases), src/services/identity/connect/src/services/connect.svelte.ts (3 of the last 6 releases), src/course/creation/src/cli.ts (3 of the last 6 releases)",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/732/files#diff-f000a6ebf34eea8ae9732bfcbc0829270c441be796fe4c13663d0ce842530d78"
+        }
+      ],
+      "evidence": [
+        "changes.json"
+      ],
+      "gaps": [
+        "orphan entries (a changelog entry with no diff): CHANGELOG.md at 1a72ad554511cdbc7f681c9c3a11dc0c7dc6e5ed has no \"### v1a72ad554511cdbc7f681c9c3a11dc0c7dc6e5ed\" entries under a product section"
+      ]
+    },
+    {
+      "id": "post-deploy",
+      "name": "Post-deploy history",
+      "weight": 5,
+      "status": "not measured",
+      "score": null,
+      "floorBreached": false,
+      "reason": "needs the last release's post-deploy record: pass --post-deploy <its run dir or report.json>",
+      "deductions": [],
+      "evidence": []
+    }
+  ],
+  "glance": [
+    {
+      "rank": 1,
+      "kind": "fixed-on-b",
+      "key": "axe reader-auth:course",
+      "finding": "reader-auth:course: 1 axe violation fixed on b, undecided; but 1 new axe violation on the same page: fixed, or only changed?",
+      "links": {
+        "hunk": "report.html#hunk-axe:reader-auth:course:27"
+      },
+      "detail": "label-content-name-mismatch (serious)",
+      "novelty": 1,
+      "exposure": 0.06,
+      "score": 0.06,
+      "basis": {
+        "novelty": "seen in 0 of the last 3 releases that recorded it",
+        "exposure": "1 of 17 journeys: student-signs-in"
+      },
+      "mark": null
+    },
+    {
+      "rank": 2,
+      "kind": "fixed-on-b",
+      "key": "axe reader-auth:rule-0582-course",
+      "finding": "reader-auth:rule-0582-course: 1 axe violation fixed on b, undecided; but 1 new axe violation on the same page: fixed, or only changed?",
+      "links": {
+        "hunk": "report.html#hunk-axe:reader-auth:rule-0582-course:37"
+      },
+      "detail": "label-content-name-mismatch (serious)",
+      "novelty": 1,
+      "exposure": 0.06,
+      "score": 0.06,
+      "basis": {
+        "novelty": "seen in 0 of the last 3 releases that recorded it",
+        "exposure": "1 of 17 journeys: rule-0582-signed-in-lab"
+      },
+      "mark": null
+    },
+    {
+      "rank": 3,
+      "kind": "fixed-on-b",
+      "key": "axe reader-auth:rule-0583-profile-menu",
+      "finding": "reader-auth:rule-0583-profile-menu: 1 axe violation fixed on b, undecided; but 1 new axe violation on the same page: fixed, or only changed?",
+      "links": {
+        "hunk": "report.html#hunk-axe:reader-auth:rule-0583-profile-menu:39"
+      },
+      "detail": "label-content-name-mismatch (serious)",
+      "novelty": 1,
+      "exposure": 0.06,
+      "score": 0.06,
+      "basis": {
+        "novelty": "seen in 0 of the last 3 releases that recorded it",
+        "exposure": "1 of 17 journeys: rule-0583-presence"
+      },
+      "mark": null
+    },
+    {
+      "rank": 4,
+      "kind": "fixed-on-b",
+      "key": "axe reader-auth:rule-0588-lecturer-locked",
+      "finding": "reader-auth:rule-0588-lecturer-locked: 2 axe violations fixed on b, undecided; but 2 new axe violations on the same page: fixed, or only changed?",
+      "links": {
+        "hunk": "report.html#hunk-axe:reader-auth:rule-0588-lecturer-locked:30"
+      },
+      "hunks": [
+        "report.html#hunk-axe:reader-auth:rule-0588-lecturer-locked:30",
+        "report.html#hunk-axe:reader-auth:rule-0588-lecturer-locked:31"
+      ],
+      "detail": "color-contrast (serious) | color-contrast (serious)",
+      "novelty": 1,
+      "exposure": 0.06,
+      "score": 0.06,
+      "basis": {
+        "novelty": "seen in 0 of the last 3 releases that recorded it",
+        "exposure": "1 of 17 journeys: rule-0588-content-lock"
+      },
+      "mark": null
+    },
+    {
+      "rank": 5,
+      "kind": "fixed-on-b",
+      "key": "axe reader-auth:rule-0588-student-locked-card",
+      "finding": "reader-auth:rule-0588-student-locked-card: 2 axe violations fixed on b, undecided; but 2 new axe violations on the same page: fixed, or only changed?",
+      "links": {
+        "hunk": "report.html#hunk-axe:reader-auth:rule-0588-student-locked-card:34"
+      },
+      "hunks": [
+        "report.html#hunk-axe:reader-auth:rule-0588-student-locked-card:34",
+        "report.html#hunk-axe:reader-auth:rule-0588-student-locked-card:35"
+      ],
+      "detail": "color-contrast (serious) | color-contrast (serious)",
+      "novelty": 1,
+      "exposure": 0.06,
+      "score": 0.06,
+      "basis": {
+        "novelty": "seen in 0 of the last 3 releases that recorded it",
+        "exposure": "1 of 17 journeys: rule-0588-content-lock"
+      },
+      "mark": null
+    }
+  ],
+  "run": {
+    "candidate": "sha-1a72ad5",
+    "baseline": "18.0.0",
+    "ranAt": "2026-12-20T17:52:27.283Z",
+    "reports": {
+      "release": "report.json",
+      "migration": "migration/report.json",
+      "upgrade": "upgrade/report.json"
+    },
+    "inputs": {
+      "testSignal": "quality.json",
+      "traceability": "changes.json",
+      "changeRisk": "changes.json"
+    },
+    "harness": {
+      "version": "1.68.2",
+      "contractVersion": "1.68.2"
+    }
+  },
+  "rcs": null,
+  "band": null,
+  "mean": null,
+  "note": "No RCS: Gate FAIL. The Gate wins: no number talks a FAIL back on. The dimensions are shown for the 5 Whys, not for a decision.",
+  "glanceBasis": {
+    "rule": "novelty × exposure, highest first, at most 7; ties in the plan's order (broad-claim, mask-added, near-miss, first-time-hotspot, new-persistence, fixed-on-b, major-bump, duration-moved). Novelty is (n − seen + 1) ÷ (n + 1) over the last 6 releases on the scoreboard that recorded the kind (1 with no history); exposure is the share of the journey set the finding touches (1 when it cannot be placed).",
+    "history": {
+      "releases": [
+        "17.0.0-rc.1",
+        "17.1.0-rc.1",
+        "18.0.0"
+      ],
+      "source": "/home/runner/work/tutors-release-harness/tutors-release-harness/scoreboard.jsonl"
+    },
+    "journeys": {
+      "total": 17,
+      "names": [
+        "anonymous-student-reads-course",
+        "anonymous-student-searches",
+        "catalogue-loads",
+        "live-loads",
+        "reference-course-reads",
+        "rule-0582-signed-in-lab",
+        "rule-0583-presence",
+        "rule-0584-quiz-notebook-talk",
+        "rule-0585-preferences",
+        "rule-0586-private-course",
+        "rule-0587-calendar-llm",
+        "rule-0588-content-lock",
+        "rule-0589-live",
+        "rule-0590-time-calendar",
+        "rule-0591-time-labs",
+        "rule-0592-whiteboard",
+        "student-signs-in"
+      ],
+      "source": "the journeys in the release run's a/ and b/ capture.json"
+    },
+    "checked": [
+      {
+        "kind": "broad-claim",
+        "candidates": 0
+      },
+      {
+        "kind": "mask-added",
+        "candidates": 0
+      },
+      {
+        "kind": "near-miss",
+        "candidates": 0
+      },
+      {
+        "kind": "first-time-hotspot",
+        "candidates": 0
+      },
+      {
+        "kind": "new-persistence",
+        "candidates": 0
+      },
+      {
+        "kind": "fixed-on-b",
+        "candidates": 5
+      },
+      {
+        "kind": "major-bump",
+        "candidates": 0
+      },
+      {
+        "kind": "duration-moved",
+        "candidates": 0
+      }
+    ],
+    "notChecked": [],
+    "seen": [
+      "fixed-on-b:axe reader-auth:course",
+      "fixed-on-b:axe reader-auth:rule-0588-lecturer-locked",
+      "fixed-on-b:axe reader-auth:rule-0588-student-locked-card",
+      "fixed-on-b:axe reader-auth:rule-0582-course",
+      "fixed-on-b:axe reader-auth:rule-0583-profile-menu"
+    ]
+  }
+}
