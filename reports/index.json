@@ -2,6 +2,65 @@
   "schemaVersion": 1,
   "runs": [
     {
+      "id": "2026-12-21T12-42-38Z-release",
+      "mode": "release",
+      "ranAt": "2026-12-21T12:42:38.943Z",
+      "verdict": "pass",
+      "reasons": [
+        "every difference is claimed"
+      ],
+      "sides": {
+        "a": {
+          "reader": "quay.io/tutors-sdk/tutors-reader:18.0.0@sha256:8da4f2fa4a464c71a1577a80dd2f253f02f89f73eabaff8a81f1ff41dca6c5c3",
+          "catalogue": "quay.io/tutors-sdk/tutors-catalogue:18.0.0@sha256:53c906238539cea748c8d5030643cc30af8e6dc88904d1a8f093d37963e7b229",
+          "live": "quay.io/tutors-sdk/tutors-live:18.0.0@sha256:819daf9a5fd6f5774d961709b9c23096b100fc658f91d4443c7dd7ec1febf207",
+          "time": "quay.io/tutors-sdk/tutors-time:18.0.0@sha256:2822cfcb89c346cbf92464c0ec336f3aa72bf62da376f8651e46b4af709a81b9"
+        },
+        "b": {
+          "reader": "quay.io/tutors-sdk/tutors-reader:18.1.0-rc.2@sha256:dc1a87f887f56ab77ecfb447f9c76d815d71277603123b1dd44d9588e7aa5dd8",
+          "catalogue": "quay.io/tutors-sdk/tutors-catalogue:18.1.0-rc.2@sha256:56d1a1f56e702537bf60a56c97da24e5ea9ef189f4a9193b31ef3dfed7bd6670",
+          "live": "quay.io/tutors-sdk/tutors-live:18.1.0-rc.2@sha256:f6413c95268256a849c7623187b12ad12c99129aa8ebfddf1d11f7b15234ac72",
+          "time": "quay.io/tutors-sdk/tutors-time:18.1.0-rc.2@sha256:3090d51571fdb05c2c37fae800514a6fbd57c3ed7f07f095e3efeacdd161e8c5"
+        }
+      },
+      "harnessVersion": "1.68.2",
+      "runUrl": "https://github.com/tutors-sdk/tutors-release-harness/actions/runs/50798636953",
+      "score": {
+        "score": 91,
+        "grade": "A",
+        "normalness": "normal",
+        "manual": 5
+      },
+      "delta": {
+        "baseline": "18.0.0",
+        "against": {
+          "id": "2026-12-20T19-47-55Z-release",
+          "ranAt": "2026-12-20T19:47:55.632Z",
+          "candidate": "18.1.0-rc.1",
+          "harnessVersion": "1.68.2"
+        },
+        "new": 0,
+        "gone": 26,
+        "byArtefact": {
+          "sbom": {
+            "new": 0,
+            "gone": 4
+          },
+          "screenshot": {
+            "new": 0,
+            "gone": 22
+          }
+        }
+      },
+      "files": [
+        "2026-12-21T12-42-38Z-release/report.json",
+        "2026-12-21T12-42-38Z-release/report.md",
+        "2026-12-21T12-42-38Z-release/report.html",
+        "2026-12-21T12-42-38Z-release/scorecard.json",
+        "2026-12-21T12-42-38Z-release/scorecard.md"
+      ]
+    },
+    {
       "id": "2026-12-20T19-47-55Z-release",
       "mode": "release",
       "ranAt": "2026-12-20T19:47:55.632Z",
