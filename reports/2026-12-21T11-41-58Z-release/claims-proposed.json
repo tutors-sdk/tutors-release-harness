@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "ranAt": "2026-12-21T11:41:58.732Z",
+  "production": "18.0.0",
+  "candidate": "sha-3599bee",
+  "claimsSha256": "5c957e7e9444bb263e1e2066ba1637ea25f1b9634e1c81a438c0a169c2039d90",
+  "added": [],
+  "removed": [],
+  "needsPerson": [],
+  "changed": false
+}

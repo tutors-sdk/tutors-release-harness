@@ -2,6 +2,115 @@
   "schemaVersion": 1,
   "runs": [
     {
+      "id": "2026-12-21T11-41-58Z-release",
+      "mode": "release",
+      "ranAt": "2026-12-21T11:41:58.732Z",
+      "verdict": "pass",
+      "reasons": [
+        "every difference is claimed",
+        "4 claim(s) matched nothing and should be removed from the changelog"
+      ],
+      "sides": {
+        "a": {
+          "reader": "quay.io/tutors-sdk/tutors-reader:18.0.0",
+          "catalogue": "quay.io/tutors-sdk/tutors-catalogue:18.0.0",
+          "live": "quay.io/tutors-sdk/tutors-live:18.0.0",
+          "time": "quay.io/tutors-sdk/tutors-time:18.0.0"
+        },
+        "b": {
+          "reader": "quay.io/tutors-sdk/tutors-reader:sha-3599bee",
+          "catalogue": "quay.io/tutors-sdk/tutors-catalogue:sha-3599bee",
+          "live": "quay.io/tutors-sdk/tutors-live:sha-3599bee",
+          "time": "quay.io/tutors-sdk/tutors-time:sha-3599bee"
+        }
+      },
+      "harnessVersion": "1.68.2",
+      "runUrl": "https://github.com/tutors-sdk/tutors-release-harness/actions/runs/50788343042",
+      "score": {
+        "score": 79,
+        "grade": "B",
+        "normalness": "normal",
+        "manual": 5
+      },
+      "confidence": {
+        "gate": "PASS",
+        "rcs": 40,
+        "band": "Red",
+        "meaning": "hold, open a 5 Whys, do not re-run hoping for a better number",
+        "glance": 5,
+        "scoredBy": "1.68.2"
+      },
+      "changes": {
+        "score": 0,
+        "prs": 58,
+        "risky": 27,
+        "floorBreached": false,
+        "range": "v18.0.0..3599bee1bd55db244d79a278ecff239b874afb89"
+      },
+      "delta": {
+        "baseline": "18.0.0",
+        "against": {
+          "id": "2026-12-20T17-52-27Z-release",
+          "ranAt": "2026-12-20T17:52:27.283Z",
+          "candidate": "sha-1a72ad5",
+          "harnessVersion": "1.68.2"
+        },
+        "new": 0,
+        "gone": 46,
+        "byArtefact": {
+          "axe": {
+            "new": 0,
+            "gone": 7
+          },
+          "dom": {
+            "new": 0,
+            "gone": 3
+          },
+          "network": {
+            "new": 0,
+            "gone": 21
+          },
+          "persistence": {
+            "new": 0,
+            "gone": 1
+          },
+          "sbom": {
+            "new": 0,
+            "gone": 13
+          },
+          "screenshot": {
+            "new": 0,
+            "gone": 1
+          }
+        }
+      },
+      "proposal": {
+        "added": 0,
+        "removed": 0,
+        "needsPerson": 0,
+        "changed": false
+      },
+      "files": [
+        "2026-12-21T11-41-58Z-release/migration/report.json",
+        "2026-12-21T11-41-58Z-release/migration/report.md",
+        "2026-12-21T11-41-58Z-release/migration/report.html",
+        "2026-12-21T11-41-58Z-release/upgrade/report.json",
+        "2026-12-21T11-41-58Z-release/upgrade/report.md",
+        "2026-12-21T11-41-58Z-release/upgrade/report.html",
+        "2026-12-21T11-41-58Z-release/report.json",
+        "2026-12-21T11-41-58Z-release/report.md",
+        "2026-12-21T11-41-58Z-release/report.html",
+        "2026-12-21T11-41-58Z-release/confidence.json",
+        "2026-12-21T11-41-58Z-release/changes.json",
+        "2026-12-21T11-41-58Z-release/quality.json",
+        "2026-12-21T11-41-58Z-release/claims-proposed.yaml",
+        "2026-12-21T11-41-58Z-release/claims-proposed.json",
+        "2026-12-21T11-41-58Z-release/claims-proposed.md",
+        "2026-12-21T11-41-58Z-release/scorecard.json",
+        "2026-12-21T11-41-58Z-release/scorecard.md"
+      ]
+    },
+    {
       "id": "2026-12-20T17-52-27Z-release",
       "mode": "release",
       "ranAt": "2026-12-20T17:52:27.283Z",
@@ -4833,93 +4942,6 @@
         "2026-10-18T07-39-15Z-release/quality.json",
         "2026-10-18T07-39-15Z-release/scorecard.json",
         "2026-10-18T07-39-15Z-release/scorecard.md"
-      ]
-    },
-    {
-      "id": "2026-10-18T02-06-17Z-release",
-      "mode": "release",
-      "ranAt": "2026-10-18T02:06:17.110Z",
-      "verdict": "fail",
-      "reasons": [
-        "35 unclaimed diff(s)"
-      ],
-      "sides": {
-        "a": {
-          "reader": "quay.io/tutors-sdk/tutors-reader:17.0.0",
-          "catalogue": "quay.io/tutors-sdk/tutors-catalogue:17.0.0",
-          "live": "quay.io/tutors-sdk/tutors-live:17.0.0",
-          "time": "quay.io/tutors-sdk/tutors-time:17.0.0"
-        },
-        "b": {
-          "reader": "quay.io/tutors-sdk/tutors-reader:sha-83d4ccf",
-          "catalogue": "quay.io/tutors-sdk/tutors-catalogue:sha-83d4ccf",
-          "live": "quay.io/tutors-sdk/tutors-live:sha-83d4ccf",
-          "time": "quay.io/tutors-sdk/tutors-time:sha-83d4ccf"
-        }
-      },
-      "harnessVersion": "1.44.0",
-      "runUrl": "https://github.com/tutors-sdk/tutors-release-harness/actions/runs/39087657674",
-      "score": {
-        "score": 40,
-        "grade": "D",
-        "normalness": "normal",
-        "manual": 5
-      },
-      "confidence": {
-        "gate": "FAIL",
-        "rcs": null,
-        "band": null,
-        "note": "No RCS: Gate FAIL. The Gate wins: no number talks a FAIL back on. The dimensions are shown for the 5 Whys, not for a decision.",
-        "glance": 1,
-        "scoredBy": "1.44.0"
-      },
-      "changes": {
-        "score": 0,
-        "prs": 11,
-        "risky": 9,
-        "floorBreached": false,
-        "range": "v17.0.0..83d4ccf7f5ca2440bbc94224e40c5bfef3e410d9"
-      },
-      "delta": {
-        "baseline": "17.0.0",
-        "against": {
-          "id": "2026-10-17T10-09-15Z-release",
-          "ranAt": "2026-10-17T10:09:15.863Z",
-          "candidate": "sha-83d4ccf",
-          "harnessVersion": "1.42.0"
-        },
-        "new": 17,
-        "gone": 0,
-        "byArtefact": {
-          "dom": {
-            "new": 13,
-            "gone": 0
-          },
-          "focus": {
-            "new": 2,
-            "gone": 0
-          },
-          "persistence": {
-            "new": 2,
-            "gone": 0
-          }
-        }
-      },
-      "files": [
-        "2026-10-18T02-06-17Z-release/migration/report.json",
-        "2026-10-18T02-06-17Z-release/migration/report.md",
-        "2026-10-18T02-06-17Z-release/migration/report.html",
-        "2026-10-18T02-06-17Z-release/upgrade/report.json",
-        "2026-10-18T02-06-17Z-release/upgrade/report.md",
-        "2026-10-18T02-06-17Z-release/upgrade/report.html",
-        "2026-10-18T02-06-17Z-release/report.json",
-        "2026-10-18T02-06-17Z-release/report.md",
-        "2026-10-18T02-06-17Z-release/report.html",
-        "2026-10-18T02-06-17Z-release/confidence.json",
-        "2026-10-18T02-06-17Z-release/changes.json",
-        "2026-10-18T02-06-17Z-release/quality.json",
-        "2026-10-18T02-06-17Z-release/scorecard.json",
-        "2026-10-18T02-06-17Z-release/scorecard.md"
       ]
     }
   ]
