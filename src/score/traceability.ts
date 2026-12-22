@@ -11,12 +11,17 @@ import type { Traceability } from "./confidence.ts";
  *
  *   entries          one per PR whose title is a feature (`feat`) or a fix (`fix`), by its conventional prefix. Chores,
  *                    docs, CI, tests, refactors and dependency bumps are not changelog entries a Rule is owed for
+ *                    (since 1.69.0 a fix owes none either: CONTRIBUTING.md there, "Bug fixes, refactors and docs need none";
+ *                    its `ears` is still written when it has one)
  *     ears           the first EARS file the PR changed (`tests/bdd/features/**.feature`, where the monorepo keeps its
  *                    Rule blocks), else the Rule ids its title cites (`Rule 0573`), else null
  *     claimed        only for a PR that declared an observable change (its CHANGELOG hint, `(axe, dom)`): whether a claim
  *                    names it, by `#<number>` in its reason, or by a Rule id its title cites. A PR that declared nothing
  *                    owes no claim, so it is left unset
- *   untracedClaims   claims whose reason names a PR (`#<number>`) that is not between the two tags
+ *     declares       since 1.69.0, the artefacts it declared: the score asks for its claim only when the run left a
+ *                    difference in one of them unclaimed, since a claim for a difference nobody saw is a stale claim
+ *   untracedClaims   claims whose reason names a PR (`#<number>`) that is not between the two tags. Since 1.69.0 an issue
+ *                    the CHANGELOG files beside a PR between the tags, `(#321, PR #688)`, stands for that PR
  */
 
 const EARS_FILE = /^tests\/bdd\/features\/.+\.feature$/;
@@ -43,10 +48,12 @@ export function claimTexts(yamlText: string): ClaimText[] {
   });
 }
 
-export function buildTraceability(changes: Pick<Changes, "a" | "b" | "prs">, claims: ClaimText[], evidence = "changes.json and claims.yaml"): Traceability {
+export function buildTraceability(changes: Pick<Changes, "a" | "b" | "prs">, claims: ClaimText[], evidence = "changes.json and claims.yaml", issues: Map<number, Set<number>> = new Map()): Traceability {
   const prs = changes.prs.filter((p) => !p.release);
   const numbers = new Set(prs.flatMap((p) => (p.pr === null ? [] : [p.pr])));
   const claimPrs = claims.map((c) => new Set([...`${c.reason}`.matchAll(PR_REF)].map((m) => Number(m[1]))));
+  // An issue number stands for the PRs the CHANGELOG files it with; the number itself is kept for the message.
+  const traced = claimPrs.map((refs) => new Set([...refs].flatMap((n) => [n, ...(issues.get(n) ?? [])])));
   const claimRules = claims.map((c) => new Set([...(c.rule ? [c.rule] : []), ...[...c.reason.matchAll(RULE_REF)].map((m) => m[1]!)]));
   const entries: Traceability["entries"] = [];
   for (const p of prs) {
@@ -54,13 +61,13 @@ export function buildTraceability(changes: Pick<Changes, "a" | "b" | "prs">, cla
     if (kind !== "feat" && kind !== "fix") continue;
     const titleRules = new Set([...p.title.matchAll(RULE_REF)].map((m) => m[1]!));
     const ears = p.files.find((f) => EARS_FILE.test(f)) ?? (titleRules.size ? `Rule ${[...titleRules].join(", Rule ")} (cited in the title)` : null);
-    const named = claims.some((_, i) => (p.pr !== null && claimPrs[i]!.has(p.pr)) || [...titleRules].some((r) => claimRules[i]!.has(r)));
+    const named = claims.some((_, i) => (p.pr !== null && traced[i]!.has(p.pr)) || [...titleRules].some((r) => claimRules[i]!.has(r)));
     const label = p.pr !== null ? `#${p.pr} ${p.title}` : `${p.sha.slice(0, 12)} ${p.title}`;
-    entries.push({ entry: label.slice(0, 160), kind: kind === "feat" ? "feature" : "fix", ears, ...(p.declares ? { claimed: named } : {}), ...(p.url ? { evidence: p.url } : {}) });
+    entries.push({ entry: label.slice(0, 160), kind: kind === "feat" ? "feature" : "fix", ears, ...(p.declares ? { claimed: named, declares: p.declares.artefacts } : {}), ...(p.url ? { evidence: p.url } : {}) });
   }
   const untracedClaims = claims.flatMap((c, i) => {
     const refs = [...claimPrs[i]!];
-    return refs.length && refs.every((n) => !numbers.has(n)) ? [`${c.label} names ${refs.map((n) => `#${n}`).join(", ")}, not between ${changes.a} and ${changes.b}`] : [];
+    return refs.length && [...traced[i]!].every((n) => !numbers.has(n)) ? [`${c.label} names ${refs.map((n) => `#${n}`).join(", ")}, not between ${changes.a} and ${changes.b}`] : [];
   });
   return { entries, ...(untracedClaims.length ? { untracedClaims } : {}), evidence };
 }

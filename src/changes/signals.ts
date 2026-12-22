@@ -26,7 +26,7 @@ import { toOld } from "../monorepo-layout.ts";
 import { RULES } from "../score/weights.ts";
 import type { Traceability } from "../score/confidence.ts";
 import { declarationOf, type Declaration } from "./declares.ts";
-import { PRODUCT_SECTIONS, parseChangelog, sectionOf, type ChangelogEntry, type ToolingChangelog } from "./changelog.ts";
+import { PRODUCT_SECTIONS, owesNoEntry, parseChangelog, sectionOf, type ChangelogEntry, type ToolingChangelog } from "./changelog.ts";
 import type { ChangeFacts, FileChange, Person, Unit } from "./facts.ts";
 import type { Reviews } from "./github.ts";
 import type { DepChange } from "./lock.ts";
@@ -231,6 +231,8 @@ export interface ComputeOptions {
   bodies?: Map<number, string>;
   /** Since 1.49.2: the PRs' titles as GitHub has them now, for the hint; absent, the merge commits' titles. */
   titles?: Map<number, string>;
+  /** Since 1.69.0: the PRs' head branches in the monorepo itself, for the ones that owe no changelog line. */
+  heads?: Map<number, string>;
 }
 
 export function computeChanges(f: ChangeFacts, o: ComputeOptions): Changes {
@@ -341,12 +343,19 @@ export function computeChanges(f: ChangeFacts, o: ComputeOptions): Changes {
   const changelogAt = repo ? `https://github.com/${repo}/blob/${f.refs.b}/CHANGELOG.md` : `CHANGELOG.md at ${f.refs.b}`;
   const clWhy = f.changelog === undefined ? `${f.refs.b} has no CHANGELOG.md` : `CHANGELOG.md at ${f.refs.b} has no "### v${f.version}" entries under a product section`;
   let diffs: Signals["orphans"]["diffs"];
-  const productSections = (u: Unit) => [...new Set(u.files.map((x) => sectionOf(x.path)).filter((s) => s !== undefined))];
+  // Since 1.69.0 a test or a Markdown page under an app's path ships nothing, so it is no change of that section.
+  const ships = (path: string) => !isTest(path) && !path.endsWith(".md");
+  const productSections = (u: Unit) => [...new Set(u.files.filter((x) => ships(x.path)).map((x) => sectionOf(x.path)).filter((s) => s !== undefined))];
+  const exempt = (pr: number | null) => pr !== null && owesNoEntry(o.heads?.get(pr));
+  const unitOf = (e: { pr: number | null; sha: string }) => f.units.find((x) => (e.pr !== null ? x.pr === e.pr : x.sha.startsWith(e.sha)));
   if (o.tooling) {
-    const items = o.tooling.entries.filter((e) => !e.curated && e.sections.some((s) => (PRODUCT_SECTIONS as readonly string[]).includes(s))).map((e) => ({ pr: e.pr, sha: e.sha, title: e.title, sections: e.sections }));
+    const items = o.tooling.entries
+      .filter((e) => !e.curated && e.sections.some((s) => (PRODUCT_SECTIONS as readonly string[]).includes(s)))
+      .filter((e) => !exempt(e.pr) && (!unitOf(e) || productSections(unitOf(e)!).length > 0))
+      .map((e) => ({ pr: e.pr, sha: e.sha, title: e.title, sections: e.sections }));
     diffs = { status: "measured", source: "pnpm release:changelog --json", items };
   } else if (clUsable) {
-    const items = changing.filter((u) => productSections(u).length && (u.pr === null || !cl!.named.has(u.pr))).map((u) => ({ pr: u.pr, sha: u.sha.slice(0, 7), title: u.title, sections: productSections(u) }));
+    const items = changing.filter((u) => !exempt(u.pr) && productSections(u).length && (u.pr === null || !cl!.named.has(u.pr))).map((u) => ({ pr: u.pr, sha: u.sha.slice(0, 7), title: u.title, sections: productSections(u) }));
     diffs = { status: "measured", source: `CHANGELOG.md at ${f.refs.b}`, items };
   } else {
     diffs = { status: "not measured", reason: `${clWhy}, and no --changelog (pnpm release:changelog --json) was given` };
@@ -354,8 +363,8 @@ export function computeChanges(f: ChangeFacts, o: ComputeOptions): Changes {
   }
   if (diffs.status === "measured")
     for (const item of diffs.items) {
-      const u = f.units.find((x) => (item.pr !== null ? x.pr === item.pr : x.sha.startsWith(item.sha)));
-      const file = u?.files.find((x) => sectionOf(x.path))?.path;
+      const u = unitOf(item);
+      const file = u?.files.find((x) => ships(x.path) && sectionOf(x.path))?.path;
       land(u, {
         points: R.orphan,
         rule: "orphan",

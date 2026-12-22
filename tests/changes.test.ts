@@ -266,6 +266,12 @@ describe("the orphan check's sources", () => {
     expect(x.signals.orphans.entries).toEqual({ status: "measured", items: [] });
   });
 
+  it("since 1.69.0: tests and Markdown under an app's path owe no entry, nor does a branch the mono-repo exempts; a title or a fork's branch does not exempt", () => {
+    const units = [unit(20, { files: [f("apps/reader/tests/e2e/a.spec.ts", 5), f("packages/jsr/model/README.md", 2)] }), unit(21, { files: [f("deploy/k8s/x.yaml", 1)] }), unit(22, { files: [f("deploy/k8s/x.yaml", 1)], title: "build(deps): bump x" })];
+    const x = computeChanges(facts(units, { changelog: "## Reader\n\n### v1.1.0\n\n- Other\n" }), { reviews: allReviewed([20, 21, 22]), heads: new Map([[21, "dependabot/docker/x"]]) });
+    expect(x.signals.orphans.diffs).toMatchObject({ items: [{ pr: 22 }] });
+  });
+
   it("--changelog, the output of pnpm release:changelog --json: a PR it marks not curated is an orphan diff", async () => {
     const file = join(tmp("tooling"), "changelog.json");
     writeFileSync(file, JSON.stringify({ version: 1, from: "v1.0.4", to: "v1.1.0", entries: [{ pr: 12, sha: "abc1234", title: "The model grows", sections: ["Shared Packages"], curated: false }, { pr: 10, sha: "def5678", title: "x", sections: ["Reader"], curated: true }, { pr: 14, sha: "0000000", title: "tests", sections: ["Development"], curated: false }] }));

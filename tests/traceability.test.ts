@@ -9,7 +9,9 @@ import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import { runChanges } from "../src/changes/command.ts";
 import type { Changes, PrRisk } from "../src/changes/signals.ts";
-import { confidence } from "../src/score/confidence.ts";
+import { confidence, traceability } from "../src/score/confidence.ts";
+import type { RunReport } from "../src/types.ts";
+import { issuePrs } from "../src/changes/changelog.ts";
 import { scoreInputs } from "../src/score/read.ts";
 import { buildTraceability, claimTexts } from "../src/score/traceability.ts";
 import { changesRepo } from "./support/changes-repo.ts";
@@ -64,6 +66,23 @@ describe("buildTraceability: one entry per feat or fix PR", () => {
     expect(t.untracedClaims).toEqual(["1 (dom reader/x) names #99, #100, not between 17.0.0 and 17.1.0"]);
   });
 
+  it("a claim naming an issue the CHANGELOG files beside a PR of the range traces to that PR", () => {
+    const issues = issuePrs("## Reader\n\n- Revoked (migration) (#321, PR #1)\n- Other (dom) (PR #2)\nprose (#400, PR #1)\n");
+    expect([...issues]).toEqual([[321, new Set([1])]]);
+    const claims = claimTexts('- artefact: migration\n  scope: anon\n  reason: "Issue #321"\n- artefact: dom\n  scope: x\n  reason: "Issue #400"\n');
+    const t = buildTraceability(range([pr(1, "feat(db): revoke (migration)", [], { declares: { artefacts: ["migration"], entry: "x", source: "title" } })]), claims, undefined, issues);
+    expect(t.entries[0]).toMatchObject({ claimed: true, declares: ["migration"] });
+    expect(t.untracedClaims).toEqual(["2 (dom x) names #400, not between 17.0.0 and 17.1.0"]);
+  });
+
+  it("an unclaimed declaration costs points only when the run left a difference in that artefact unclaimed", () => {
+    const t = { data: { entries: [{ entry: "#1 feat: a (dom)", kind: "feature" as const, ears: "a.feature", claimed: false, declares: ["dom"] }] }, where: "changes.json" };
+    const run = (artefact?: string) => ({ data: { compare: { unclaimed: artefact ? [{ artefact, severity: "fail" }] : [] } } as unknown as RunReport, where: "" });
+    expect(traceability(t, undefined, run("dom")).deductions).toHaveLength(1);
+    expect(traceability(t, undefined, run("axe"))).toMatchObject({ score: 100, gaps: [expect.stringContaining("#1 feat: a (dom)")] });
+    expect(traceability(t).score).toBe(90);
+  });
+
   it("a commit straight to main is labelled by its sha", () => {
     expect(buildTraceability(range([pr(null, "fix: hotfix")]), []).entries[0]!.entry).toBe("0000aaaaaaaa fix: hotfix");
   });
@@ -75,12 +94,12 @@ describe("the score reads it from changes.json", () => {
   it("--change-risk changes.json with a traceability block and no --traceability: traceability is measured from it", () => {
     const dir = tmp();
     const file = join(dir, "changes.json");
-    writeFileSync(file, JSON.stringify(changes(buildTraceability(range([pr(1, "feat: a", ["tests/bdd/features/a.feature"]), pr(2, "fix: b")]), []))));
+    writeFileSync(file, JSON.stringify(changes(buildTraceability(range([pr(1, "feat: a", ["tests/bdd/features/a.feature"]), pr(2, "feat: b"), pr(3, "fix: c")]), []))));
     const inputs = scoreInputs({ outDir: dir, changeRisk: file });
     expect(inputs.traceability?.where).toBe("changes.json");
     const dim = confidence(inputs).dimensions.find((d) => d.id === "traceability")!;
     expect(dim.status).toBe("measured");
-    expect(dim.deductions.map((d) => d.why)).toEqual(['changelog entry "#2 fix: b" has no EARS file']);
+    expect(dim.deductions.map((d) => d.why)).toEqual(['changelog entry "#2 feat: b" has no EARS file']);
   });
 
   it("an older changes.json without the block leaves traceability not measured, as before", () => {

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { attribute } from "../src/changes/attribute.ts";
 import { changelogLineOf, declarationOf, hintOf } from "../src/changes/declares.ts";
 import { explainGap, hintMismatches, ledgerSentence, mismatchWords, type LedgerRun } from "../src/changes/explain.ts";
-import { githubBodies, readBodies, readTitles } from "../src/changes/github.ts";
+import { githubBodies, readBodies, readHeads, readTitles } from "../src/changes/github.ts";
 import type { Changes, PrRisk } from "../src/changes/signals.ts";
 import { gateWhy } from "../src/a3/model.ts";
 import { draftClaims, draftsYaml } from "../src/claims/draft.ts";
@@ -57,6 +57,7 @@ describe("what a PR declares", () => {
     expect(await source.body(518)).toBe("no line");
     expect([...titles]).toEqual([[518, "fix(reader): locks on the server (persistence, sbom, logs)"]]);
     expect(asked.filter((u) => u.endsWith("/518"))).toHaveLength(1);
+    expect(await readHeads({ body: async () => "", head: async (n) => (n === 1 ? "dependabot/x" : n === 2 ? undefined : Promise.reject(new Error("404"))) }, [1, 2, 3])).toEqual(new Map([[1, "dependabot/x"]]));
     expect(await readTitles({ body: async () => "" }, [518])).toEqual(new Map());
     // The live title's hint wins over the merge commit's.
     expect(declarationOf(titles.get(518) ?? "fix(reader): locks on the server (persistence)", "no line")).toMatchObject({ artefacts: ["persistence", "sbom", "logs"], source: "title" });

@@ -249,14 +249,39 @@ export const headers: Engine = (a, b) => {
 
 // ---- axe ---------------------------------------------------------------------------------------
 
+/**
+ * A target without the names a build or a render invents: Svelte's scoped class (`.svelte-lv66pt`) and the counter in a
+ * generated id (`#dialog\:c11\:trigger`, Zag's; `#bits-12`). They change when nothing the student meets does.
+ */
+export const stableTarget = (target: string) =>
+  target.replace(/\.svelte-[a-z0-9]+/g, "").replace(/(\\?:)c?\d+(?=\\?:|["'\]\s>]|$)/g, "$1N").replace(/#bits-\d+/g, "#bits-N");
+
+/**
+ * What is left of each side once every violation is paired with one of the same rule on the other side: first on the
+ * same target, then, since 1.69.0, on the same target but for its generated names. One for one, so a page with one
+ * more violation than before still shows it.
+ */
+function unpaired<T extends { rule: string; target: string }>(a: T[], b: T[]): { onlyA: T[]; onlyB: T[] } {
+  const exact = (f: T) => `${f.rule} @ ${f.target}`;
+  const setA = new Set(a.map(exact));
+  const setB = new Set(b.map(exact));
+  const onlyA = a.filter((f) => !setB.has(exact(f)));
+  const onlyB = b.filter((f) => {
+    if (setA.has(exact(f))) return false;
+    const i = onlyA.findIndex((g) => g.rule === f.rule && stableTarget(g.target) === stableTarget(f.target));
+    if (i < 0) return true;
+    onlyA.splice(i, 1);
+    return false;
+  });
+  return { onlyA, onlyB };
+}
+
 export const axe: Engine = (a, b) => {
   const hunks: Hunk[] = [];
   for (const pair of pagePairs(a, b)) {
-    const key = (f: { rule: string; target: string }) => `${f.rule} @ ${f.target}`;
-    const setA = new Set(pair.a.axe.map(key));
-    const setB = new Set(pair.b.axe.map(key));
-    for (const f of pair.b.axe) if (!setA.has(key(f))) hunks.push({ id: hunkId("axe", pair.pageKey), artefact: "axe", scope: pair.pageKey, path: pair.path, severity: "fail", summary: `${pair.pageKey}: new axe violation on b: ${f.rule} (${f.impact})`, detail: f.target });
-    for (const f of pair.a.axe) if (!setB.has(key(f))) hunks.push({ id: hunkId("axe", pair.pageKey), artefact: "axe", scope: pair.pageKey, path: pair.path, severity: "info", summary: `${pair.pageKey}: axe violation fixed on b: ${f.rule} (${f.impact})`, detail: f.target });
+    const { onlyA, onlyB } = unpaired(pair.a.axe, pair.b.axe);
+    for (const f of onlyB) hunks.push({ id: hunkId("axe", pair.pageKey), artefact: "axe", scope: pair.pageKey, path: pair.path, severity: "fail", summary: `${pair.pageKey}: new axe violation on b: ${f.rule} (${f.impact})`, detail: f.target });
+    for (const f of onlyA) hunks.push({ id: hunkId("axe", pair.pageKey), artefact: "axe", scope: pair.pageKey, path: pair.path, severity: "info", summary: `${pair.pageKey}: axe violation fixed on b: ${f.rule} (${f.impact})`, detail: f.target });
   }
   return hunks;
 };

@@ -109,7 +109,7 @@ export interface TestSignal {
 
 /** `--traceability <json>`: the changelog against the EARS files and the claims. */
 export interface Traceability {
-  entries: { entry: string; kind?: "feature" | "fix" | "other"; ears?: string | null; claimed?: boolean; evidence?: string }[];
+  entries: { entry: string; kind?: "feature" | "fix" | "other"; ears?: string | null; claimed?: boolean; declares?: string[]; evidence?: string }[];
   /** Claims that trace to no changelog entry, one line each. */
   untracedClaims?: string[];
   evidence?: string;
@@ -324,21 +324,29 @@ export function testSignal(t: Located<TestSignal> | undefined): DimensionScore {
 /**
  * Requirements traceability: changelog entries against EARS files and claims (`--traceability`). The orphan changes
  * change risk found (C1) are a floor signal here too: an orphan is a change the claims matcher could not match.
+ *
+ * Since 1.69.0, as the monorepo's CONTRIBUTING.md has it: a fix owes no EARS file, only a feature does. And an entry
+ * that declared artefacts (`declares`) owes a claim only when the run left a difference in one of them unclaimed; when
+ * it left none, a claim would match nothing and cost claim coverage as stale, so it is listed as a gap.
  */
-export function traceability(t: Located<Traceability> | undefined, change?: Located<ChangeRisk>): DimensionScore {
+export function traceability(t: Located<Traceability> | undefined, change?: Located<ChangeRisk>, release?: Located<RunReport>): DimensionScore {
   const orphans = change?.data.orphans ?? 0;
   const orphanWhy = `${plural(orphans, "orphan change")} between the tags (a changelog entry with no diff, or a diff with no entry)`;
   if (!t) return notMeasured("traceability", `needs the changelog, the EARS files and the claims side by side: pass --traceability <json>${orphans ? `; ${change!.data.evidence ?? change!.where} already reports ${orphanWhy}, a floor breach once it is measured` : ""}`);
   const R = RULES.traceability;
   const d: Deduction[] = [];
   const src = t.data.evidence ?? t.where;
+  const unclaimed = release?.data.compare ? new Set((release.data.compare.unclaimed ?? []).filter(failing).map((h) => h.artefact as string)) : undefined;
+  const unseen: string[] = [];
   if (orphans) d.push({ points: 0, why: `${orphanWhy}; each costs change risk its points`, evidence: change!.data.evidence ?? change!.where, floor: true });
   for (const e of t.data.entries) {
-    if (!e.ears) d.push({ points: R.noEars, why: `changelog entry "${e.entry}" has no EARS file`, evidence: e.evidence ?? src, ...(e.kind === "feature" ? { floor: true as const } : {}) });
-    if (e.claimed === false) d.push({ points: R.noClaim, why: `changelog entry "${e.entry}" has no claim`, evidence: e.evidence ?? src });
+    if (!e.ears && !(R.noEarsExempt as readonly string[]).includes(e.kind ?? "")) d.push({ points: R.noEars, why: `changelog entry "${e.entry}" has no EARS file`, evidence: e.evidence ?? src, ...(e.kind === "feature" ? { floor: true as const } : {}) });
+    if (e.claimed !== false) continue;
+    if (unclaimed && e.declares && !e.declares.some((x) => unclaimed.has(x))) unseen.push(e.entry);
+    else d.push({ points: R.noClaim, why: `changelog entry "${e.entry}" has no claim`, evidence: e.evidence ?? src });
   }
   for (const c of t.data.untracedClaims ?? []) d.push({ points: R.untracedClaim, why: `claim ${c} traces to no changelog entry`, evidence: src });
-  return measured("traceability", d, [src]);
+  return measured("traceability", d, [src], unseen.length ? [`${plural(unseen.length, "entry", "entries")} declared a difference no unclaimed hunk shows, so no claim is owed: ${unseen.join("; ")}`] : []);
 }
 
 /**
@@ -399,7 +407,7 @@ export function weightedMean(dims: DimensionScore[]): { mean: number | null; wei
 }
 
 export function confidence(i: ScoreInputs): Confidence {
-  const dimensions = [claimCoverage(i.release), noiseHealth(i.release), statisticalMargin(i.release), rehearsals(i.migration, i.upgrade), testSignal(i.testSignal), traceability(i.traceability, i.changeRisk), changeRisk(i.changeRisk), postDeploy(i.postDeploy)];
+  const dimensions = [claimCoverage(i.release), noiseHealth(i.release), statisticalMargin(i.release), rehearsals(i.migration, i.upgrade), testSignal(i.testSignal), traceability(i.traceability, i.changeRisk, i.release), changeRisk(i.changeRisk), postDeploy(i.postDeploy)];
   const { mean, weightsUsed } = weightedMean(dimensions);
   const base = { schemaVersion: CONFIDENCE_SCHEMA_VERSION, gate: i.gate, weightsUsed, weightsVersion: WEIGHTS_VERSION, dimensions, glance: [] as GlanceItem[], run: i.run };
   if (i.gate !== "PASS" && i.gate !== "WARN") {

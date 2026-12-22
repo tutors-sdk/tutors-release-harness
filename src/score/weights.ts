@@ -29,7 +29,7 @@ export const DIMENSIONS: readonly DimensionSpec[] = [
   { id: "statistical-margin", name: "Statistical margin", weight: 10, full: "every timing p-value above 0.20; k6 failure rate 0", floor: "any p-value in 0.05-0.10, or a k6 failure rate above 0" },
   { id: "rehearsals", name: "Rehearsals", weight: 10, full: "migration and upgrade both pass with zero failed requests", floor: "either rehearsal skipped" },
   { id: "test-signal", name: "Test signal", weight: 15, full: "mutation score at least 80% on every changed package; every harness mutant caught", floor: "a mutation score below 60%, or any harness mutant missed" },
-  { id: "traceability", name: "Requirements traceability", weight: 10, full: "every changelog entry has an EARS file and a claim; every claim traces to a changelog entry", floor: "any new-feature entry without an EARS file" },
+  { id: "traceability", name: "Requirements traceability", weight: 10, full: "every new feature has an EARS file; every declared difference the run saw has a claim; every claim traces to a changelog entry", floor: "any new-feature entry without an EARS file" },
   { id: "change-risk", name: "Change risk", weight: 15, full: "low churn; no hotspot touched by a first-time contributor; every PR reviewed", floor: "any PR merged without review (or a commit straight to main)" },
   { id: "post-deploy", name: "Post-deploy history", weight: 5, full: "no rollback after the last release", floor: "the last release's post-deploy check FAILED (a rollback issue)" }
 ];
@@ -60,7 +60,9 @@ export const RULES = {
   stats: { nearMissLow: 0.05, nearMissHigh: 0.1, thinHigh: 0.2, nearMiss: 20, thin: 10, unjudged: 10, unjudgedMax: 30, noLoad: 20, loadFailures: 30 },
   rehearsals: { skipped: 50, failed: 50, warned: 20, failedRequests: 50 },
   testSignal: { target: 80, floorBelow: 60, belowTarget: 30, mutantMissed: 25 },
-  traceability: { noEars: 20, noClaim: 10, untracedClaim: 10 },
+  // Since 1.69.0 it asks for what the monorepo's CONTRIBUTING.md asks for: no EARS file for a bug fix, and a claim only for
+  // a declared difference the run saw. Written here so that WEIGHTS_VERSION shows the change on the scoreboard.
+  traceability: { noEars: 20, noEarsExempt: ["fix"], noClaim: 10, claimOwed: "a declared artefact has an unclaimed difference", untracedClaim: 10 },
   // The plan's table, "Code-level change signals"; src/changes/signals.ts applies them per PR (docs/releases/1.10.0.md).
   changeRisk: {
     /** An app whose churn is above this many times its median over the history releases. */
@@ -75,6 +77,8 @@ export const RULES = {
     dispersion: 5,
     dispersionMax: 15,
     orphan: 10,
+    /** Since 1.69.0, what is no orphan: the monorepo's own exemptions (Rule 0923), and files that ship nothing. */
+    orphanExempt: ["release, Dependabot and deploy pin branches", "tests and Markdown"],
     /** Test lines ÷ production lines below this, on a package with production churn. */
     testRatio: 0.2,
     lowTests: 10,

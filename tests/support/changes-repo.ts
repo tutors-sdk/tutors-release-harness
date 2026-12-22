@@ -6,7 +6,7 @@
  *   #11  merge, Newbie (first)     hot.ts +3, shared.ts +1, no tests         -> hotspot −10 (first), tests −10, unreviewed (floor)
  *   #12  squash, Bob (known)       model.ts +300, shared.ts +1, lock: foo 1 -> 2, bar new
  *                                                                            -> ownership −5 (the third author on shared.ts), tests −10, major bump −5
- *   direct commit, Ada             apps/live/README.md                       -> straight to main (floor), orphan diff −10 (Live, no entry)
+ *   direct commit, Ada             apps/live/static/robots.txt                  -> straight to main (floor), orphan diff −10 (Live, no entry)
  *   #13  merge of release/1.1.0    CHANGELOG.md, package.json                -> bookkeeping: nothing
  *   and CHANGELOG.md v1.1.0 names PR #99, which is not between the tags     -> orphan entry −10, on no PR
  *
@@ -112,7 +112,7 @@ export function changesRepo(): string {
   commit("feat(model): the model grows (#12)", BOB);
 
   // straight to main
-  put("apps/live/README.md", "Live.\n");
+  put("apps/live/static/robots.txt", "Live.\n");
   commit("chore: tweak live");
 
   // #13: the release branch coming back
