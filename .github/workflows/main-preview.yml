@@ -506,11 +506,11 @@ jobs:
           for commit in $(git -C mono rev-list --first-parent --max-count=60 "$SHA" 2>/dev/null || echo "$SHA"); do
             if grep -qx "${commit}.json" <<< "$kept"; then
               if [ ! -f "$(dirname "$report")/quality.json" ]; then
-                curl -fsSL --retry 2 "https://raw.githubusercontent.com/tutors-sdk/tutors-mono-repo/quality/quality/${commit}.json" -o "$(dirname "$report")/quality.json"
+                curl -fsSL --proto '=https' --retry 2 "https://raw.githubusercontent.com/tutors-sdk/tutors-mono-repo/quality/quality/${commit}.json" -o "$(dirname "$report")/quality.json"
                 echo "quality record for ${commit}$([ "$commit" = "$SHA" ] && echo ", the commit judged" || echo ", the newest before ${SHA}")"
                 cp "$(dirname "$report")/quality.json" candidate-record.json
               else
-                curl -fsSL --retry 2 "https://raw.githubusercontent.com/tutors-sdk/tutors-mono-repo/quality/quality/${commit}.json" -o candidate-record.json
+                curl -fsSL --proto '=https' --retry 2 "https://raw.githubusercontent.com/tutors-sdk/tutors-mono-repo/quality/quality/${commit}.json" -o candidate-record.json
               fi
               if jq -e '.packages | length > 0' candidate-record.json > /dev/null; then
                 mv candidate-record.json test-signal.json

@@ -514,7 +514,7 @@ jobs:
           if [ -z "$kept" ]; then echo "the monorepo has no quality branch yet: Test signal stays not measured"; exit 0; fi
           for commit in $(git -C mono rev-list --first-parent --max-count=60 "$sha"); do
             if grep -qx "${commit}.json" <<< "$kept"; then
-              curl -fsSL --retry 2 "https://raw.githubusercontent.com/tutors-sdk/tutors-mono-repo/quality/quality/${commit}.json" -o candidate-record.json
+              curl -fsSL --proto '=https' --retry 2 "https://raw.githubusercontent.com/tutors-sdk/tutors-mono-repo/quality/quality/${commit}.json" -o candidate-record.json
               if [ ! -f quality.json ]; then
                 cp candidate-record.json quality.json
                 echo "quality record for ${commit}$([ "$commit" = "$sha" ] && echo ", the candidate's commit" || echo ", the newest before v${CANDIDATE}")"
