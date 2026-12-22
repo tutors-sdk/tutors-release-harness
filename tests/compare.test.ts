@@ -133,6 +133,19 @@ describe("engines catch one planted change each", () => {
     ]);
   });
 
+  it("axe: a violation on an element that only got a new generated name is neither new nor fixed; one more of it is new", () => {
+    const v = (target: string) => ({ rule: "color-contrast", impact: "serious", target });
+    const a = capture("a");
+    const b = capture("b");
+    a.journeys[0]!.pages[0]!.axe = [v(".locked > .resource-body.svelte-lv66pt > h3"), v("#dialog\\:c11\\:trigger")];
+    b.journeys[0]!.pages[0]!.axe = [v(".locked > .resource-body.svelte-1pj271i > h3"), v("#dialog\\:c12\\:trigger")];
+    expect(diff(a, b)).toEqual([]);
+    b.journeys[0]!.pages[0]!.axe.push(v("#dialog\\:c13\\:trigger"));
+    expect(diff(a, b).map((h) => [h.severity, h.detail])).toEqual([["fail", "#dialog\\:c13\\:trigger"]]);
+    b.journeys[0]!.pages[0]!.axe = [v(".locked > .resource-body.svelte-1pj271i > h3"), v("#dialog\\:c12\\:content")];
+    expect(diff(a, b).map((h) => h.severity)).toEqual(["fail", "info"]);
+  });
+
   it("metrics: a missing series and a delta out of band are hunks", () => {
     const b = capture("b");
     delete b.metrics.after.reader!.series.tutors_course_loads_total;

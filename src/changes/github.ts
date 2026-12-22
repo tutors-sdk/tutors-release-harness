@@ -37,12 +37,20 @@ export interface BodySource {
    * never read. Optional: a source without it leaves the merge commit's title.
    */
   title?: (pr: number) => Promise<string>;
+  /** Since 1.69.0: the PR's head branch when it is a branch of the monorepo itself; undefined for a fork's. */
+  head?: (pr: number) => Promise<string | undefined>;
+}
+
+interface Pull {
+  body?: unknown;
+  title?: unknown;
+  head?: { ref?: unknown; repo?: { full_name?: unknown } | null };
 }
 
 /** The REST source: GET /repos/{repo}/pulls/{n}, its `body` and its `title`, one request per PR. */
 export function githubBodies(o: { token: string; repo: string; fetch: FetchLike; api?: string }): BodySource {
   const api = o.api ?? "https://api.github.com";
-  const pulls = new Map<number, Promise<{ body?: unknown; title?: unknown }>>();
+  const pulls = new Map<number, Promise<Pull>>();
   const pull = (pr: number) => {
     if (!pulls.has(pr)) {
       pulls.set(
@@ -53,7 +61,7 @@ export function githubBodies(o: { token: string; repo: string; fetch: FetchLike;
           })
           .then(async (r) => {
             if (!r.ok) throw new Error(`GitHub answered ${r.status} for PR #${pr}`);
-            return (await r.json()) as { body?: unknown; title?: unknown };
+            return (await r.json()) as Pull;
           })
       );
     }
@@ -68,8 +76,27 @@ export function githubBodies(o: { token: string; repo: string; fetch: FetchLike;
       const title = (await pull(pr)).title;
       if (typeof title !== "string" || !title.trim()) throw new Error(`GitHub gave no title for PR #${pr}`);
       return title;
+    },
+    head: async (pr) => {
+      const head = (await pull(pr)).head;
+      return typeof head?.ref === "string" && head.repo?.full_name === o.repo ? head.ref : undefined;
     }
   };
+}
+
+/** Since 1.69.0: every PR's head branch in the monorepo itself; one GitHub could not give, or a fork's, is left out. */
+export async function readHeads(source: BodySource | undefined, prs: number[]): Promise<Map<number, string>> {
+  const out = new Map<number, string>();
+  if (!source?.head) return out;
+  for (const pr of prs) {
+    try {
+      const ref = await source.head(pr);
+      if (ref) out.set(pr, ref);
+    } catch {
+      // Unknown is not exempt: the PR owes its changelog line like any other.
+    }
+  }
+  return out;
 }
 
 /** Since 1.49.2: every PR's title as GitHub has it now; one it could not give keeps its merge commit's title. */

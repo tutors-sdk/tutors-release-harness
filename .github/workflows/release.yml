@@ -501,6 +501,8 @@ jobs:
       # Since 1.56.0 (E1): Test signal from the monorepo's quality record (its Nightly's mutation scores, pushed to its
       # `quality` branch as quality/<sha>.json; public, read-only) for the candidate's commit or the newest before it, as
       # main-preview.yml reads it. None: Test signal stays not measured, saying so.
+      # Since 1.69.0 a record without mutation scores (its Nightly's mutation run was cut off) is not the end of the search:
+      # the newest record that has them is kept as test-signal.json, and Test signal reads that one and names its commit.
       - name: The monorepo's quality record
         continue-on-error: true
         env:
@@ -512,9 +514,17 @@ jobs:
           if [ -z "$kept" ]; then echo "the monorepo has no quality branch yet: Test signal stays not measured"; exit 0; fi
           for commit in $(git -C mono rev-list --first-parent --max-count=60 "$sha"); do
             if grep -qx "${commit}.json" <<< "$kept"; then
-              curl -fsSL --retry 2 "https://raw.githubusercontent.com/tutors-sdk/tutors-mono-repo/quality/quality/${commit}.json" -o quality.json
-              echo "quality record for ${commit}$([ "$commit" = "$sha" ] && echo ", the candidate's commit" || echo ", the newest before v${CANDIDATE}")"
-              exit 0
+              curl -fsSL --proto '=https' --retry 2 "https://raw.githubusercontent.com/tutors-sdk/tutors-mono-repo/quality/quality/${commit}.json" -o candidate-record.json
+              if [ ! -f quality.json ]; then
+                cp candidate-record.json quality.json
+                echo "quality record for ${commit}$([ "$commit" = "$sha" ] && echo ", the candidate's commit" || echo ", the newest before v${CANDIDATE}")"
+              fi
+              if jq -e '.packages | length > 0' candidate-record.json > /dev/null; then
+                mv candidate-record.json test-signal.json
+                echo "mutation scores from ${commit}"
+                exit 0
+              fi
+              echo "${commit} has no mutation scores: looking further back"
             fi
           done
           echo "no quality record for ${sha} or the 60 commits before it: Test signal stays not measured"
@@ -544,7 +554,7 @@ jobs:
           if [ -n "$migration" ]; then score+=(--migration "$PWD/$(dirname "$migration")"); fi
           if [ -n "$upgrade" ]; then score+=(--upgrade "$PWD/$(dirname "$upgrade")"); fi
           if [ -f changes.json ]; then score+=(--change-risk "$PWD/changes.json"); fi
-          if [ -f quality.json ]; then score+=(--test-signal "$PWD/quality.json"); fi
+          if [ -f test-signal.json ]; then score+=(--test-signal "$PWD/test-signal.json"); elif [ -f quality.json ]; then score+=(--test-signal "$PWD/quality.json"); fi
           post_deploy="$(find reports/post-deploy -path '*-post-deploy/report.json' 2>/dev/null | sort | tail -1)"
           if [ -n "$post_deploy" ]; then score+=(--post-deploy "$PWD/$(dirname "$post_deploy")"); fi
           remote="https://github.com/${GITHUB_REPOSITORY}.git"

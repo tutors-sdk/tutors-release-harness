@@ -34,6 +34,31 @@ export function sectionOf(path: string): ProductSection | undefined {
   return SECTION_BY_PATH.find(([re]) => re.test(old))?.[1];
 }
 
+/**
+ * Whether a PR from this branch owes no CHANGELOG.md line (since 1.69.0): the monorepo's own list
+ * (.github/workflows/changelog-entry.yml, Rule 0923), by head branch of the monorepo and never by title.
+ */
+export const owesNoEntry = (head: string | undefined) =>
+  head !== undefined && (head === "release-please--branches--main--components--tutors" || ["release/", "dependabot/", "deploy/pin-"].some((p) => head.startsWith(p)));
+
+/**
+ * The PRs an issue's entries name beside it, `(#321, PR #688)`: issue number to PR numbers (since 1.69.0), so a claim
+ * that names the issue traces to the PR that closed it.
+ */
+export function issuePrs(text: string): Map<number, Set<number>> {
+  const out = new Map<number, Set<number>>();
+  for (const line of text.split("\n")) {
+    const refs = /\(((?:(?:PR )?#\d+(?:,\s*)?)+)\)\s*$/.exec(line)?.[1];
+    if (!line.startsWith("- ") || !refs) continue;
+    const prs = [...refs.matchAll(/PR #(\d+)/g)].map((m) => Number(m[1]));
+    for (const m of refs.replace(/PR #\d+/g, "").matchAll(/#(\d+)/g)) {
+      const issue = Number(m[1]);
+      out.set(issue, new Set([...(out.get(issue) ?? []), ...prs]));
+    }
+  }
+  return out;
+}
+
 export interface ChangelogEntry {
   section: ProductSection;
   text: string;

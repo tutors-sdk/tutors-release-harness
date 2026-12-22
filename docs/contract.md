@@ -1,6 +1,6 @@
 # The integration contract
 
-Contract version: `1.68.2`
+Contract version: `1.69.0`
 
 This is what `tutors-sdk/tutors-mono-repo` (or anything else) may build
 against. Everything here is derived from the code, and
@@ -1124,7 +1124,7 @@ number).
 | Statistical margin (`statistical-margin`) | 10 | the timing and load hunks' p-values: 0.05-0.10 (−20), 0.10-0.20 (−10), moved but could not be judged (−10, at most 30); no k6 (−20); k6 failures or 5xx on the candidate (−30) | a p-value in 0.05-0.10, or a k6 failure rate above 0 |
 | Rehearsals (`rehearsals`) | 10 | the migration and upgrade reports: skipped (−50 each), FAIL (−50), WARN (−20), failed requests during the rollout (−50) | either rehearsal skipped |
 | Test signal (`test-signal`) | 15 | `--test-signal` (since 1.56.0 `harness release` and `release.yml` find the monorepo's quality record for the candidate when none is given): a changed package below 80% mutation score (−30 each), each harness mutant missed (−25) | a mutation score below 60%, or a harness mutant missed |
-| Requirements traceability (`traceability`) | 10 | `--traceability` (since 1.56.0 also the `traceability` block of the changes.json given as `--change-risk`, [below](#changesjson-the-change-signals)): an entry with no EARS file (−20), with no claim (−10), a claim tracing to no entry (−10) | a `feature` entry with no EARS file |
+| Requirements traceability (`traceability`) | 10 | `--traceability` (since 1.56.0 also the `traceability` block of the changes.json given as `--change-risk`, [below](#changesjson-the-change-signals)): an entry with no EARS file (−20; since 1.69.0 a `fix` owes none), with no claim (−10; since 1.69.0 only when the run left a difference in an artefact it `declares` unclaimed, else it is a gap), a claim tracing to no entry (−10) | a `feature` entry with no EARS file |
 | Change risk (`change-risk`) | 15 | `--change-risk` (a `changes.json`, or the changes stage of `harness release`): the deductions `harness changes` made, summed, as [`changes.json`](#changesjson-the-change-signals) lists them (since 1.10.0; the plan's table: −5 per app above 2× its churn median, −10 a hotspot touched by a first contribution and −3 by anyone else, −5 per file with 3+ authors at most −15, −10 per orphan change, −10 per PR below 0.2 test lines per production line, −5 per major bump) | a PR with no approving review, or a commit straight to main (no points of its own) |
 | Post-deploy history (`post-deploy`) | 5 | `--post-deploy` (since 1.56.0 `harness release` takes the newest post-deploy run under its output root, `release.yml` the newest kept `post-deploy-report` artifact, when none is given): the last release's post-deploy run FAILED (−100), WARNED (−20) | it FAILED (a rollback issue) |
 
@@ -1267,7 +1267,7 @@ not a release).
 | churn | lines added + deleted under `apps/<reader, catalogue, live, time>/` between the tags, against that app's median over the history | −5 per app above 2× its median, on the PR with most of that churn | no release tag before `A` |
 | hotspots | production files changed in 3+ of the history releases, heaviest first | −10 when a first contribution touches one, −3 otherwise (once per PR) | fewer than 3 releases of history |
 | ownership | production files with 3+ distinct authors (by name or email) this release | −5 per file, at most −15, on the PR that brought the third author | never |
-| orphans | a PR (or direct commit) that changed a product section's paths with no entry under `### v<version>` naming it; an entry whose PRs did not merge between the tags or changed nothing under its section (CHANGELOG.md has no Development section, so Infrastructure also covers CI, tests and guides) | −10 each; an entry no PR between the tags carries is a line of its own (`pr: null`) | CHANGELOG.md at `B` has no `### v<version>` entries and no `--changelog` (the output of `pnpm release:changelog --json`, whose `curated: false` then answers the diff half) was given |
+| orphans | a PR (or direct commit) that changed a product section's paths with no entry under `### v<version>` naming it; an entry whose PRs did not merge between the tags or changed nothing under its section (CHANGELOG.md has no Development section, so Infrastructure also covers CI, tests and guides). Since 1.69.0 a test or a Markdown file under a section's path is no change of it, and a PR from a branch the mono-repo exempts (`dependabot/`, `deploy/pin-`, `release/`, release-please's) owes no entry, by head branch, read from GitHub | −10 each; an entry no PR between the tags carries is a line of its own (`pr: null`) | CHANGELOG.md at `B` has no `### v<version>` entries and no `--changelog` (the output of `pnpm release:changelog --json`, whose `curated: false` then answers the diff half) was given |
 | tests | test lines ÷ production lines per package (`apps/<x>`, `packages/jsr/<x>`, `packages/svelte/<x>`); tests outside a package (the root `tests/`) count for the packages the same PR changed | −10 per PR below 0.2 on any package it changed | never |
 | reviews | at least one `APPROVED` review, from `GET /repos/{repo}/pulls/{n}/reviews` with `GITHUB_TOKEN` (else `GH_TOKEN`) | floor, no points, per PR without one and per commit straight to main (known without a token) | no token, or an origin that is not GitHub; a PR GitHub cannot answer for is `reviewed: null` and named |
 | dependencies | the direct dependencies of each importer in `pnpm-lock.yaml`, `A` against `B` | −5 per major bump (for 0.x, a minor), on the PR that moved it; new ones listed | a side has no `pnpm-lock.yaml` |
@@ -1287,7 +1287,10 @@ release's claims (`src/score/traceability.ts`):
   (`Rule 0573 (cited in the title)`), else `null`. `claimed` is set only for a PR that declared an
   observable change (its CHANGELOG hint): whether a claim names it, by `#<number>` in its reason or by
   a Rule id the claim carries (`rule`) or its reason cites that the PR's title also cites.
+  `declares` (since 1.69.0) is the artefacts it declared, which the score holds against the run's
+  unclaimed differences.
 - `untracedClaims`: claims whose reason names PRs (`#<number>`) none of which is between the tags.
+  Since 1.69.0 an issue number the CHANGELOG files beside a PR, `(#321, PR #688)`, stands for that PR.
 - `evidence`: `changes.json and claims.yaml`, or `changes.json (no claims)`.
 
 `harness confidence` reads it as `--traceability` when it is given this changes.json as
@@ -2242,6 +2245,15 @@ tag found. A reader that names a commit none of these match is drift too, and th
 runs it in a `production` job before the A/A, and Main to RC through `harness preview resolve`.
 
 ## Changes
+
+### 1.69.0 (minor; the score asks for what the mono-repo asks for)
+
+The release note is [releases/1.69.0.md](releases/1.69.0.md). A minor: `changes.json`'s traceability entries gain the
+optional `declares`. The `axe` engine pairs a violation whose element only has a new generated name (a Svelte class, a
+dialog id) with itself, so it is neither new nor fixed: a claim written for such a pair is now stale. Traceability and
+the orphan check follow the mono-repo's CONTRIBUTING.md, Test signal reads the newest quality record that has mutation
+scores (`release.yml`, `main-preview.yml`), and `main-preview.yml` measures post-deploy history. The score's rules
+changed, so `weightsVersion` did; weights, floors, bands and points are the same. The Gate's rules and exit codes are unchanged.
 
 ### 1.68.2 (patch; dependency updates)
 

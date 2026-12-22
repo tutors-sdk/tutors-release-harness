@@ -184,7 +184,7 @@ describe("main-preview.yml: the forecast is scored as a candidate is (since 1.13
   it("scores in the publish job, after every verdict: changes over the monorepo's history, then the score with both rehearsals and the scoreboard's history", () => {
     const p = wf.jobs.publish!;
     expect(p.needs).toEqual(["resolve", "preview", "migration", "upgrade"]);
-    expect(p.permissions).toEqual({ contents: "write" });
+    expect(p.permissions).toEqual({ contents: "write", actions: "read" });
     const names = p.steps.map((s) => s.name ?? s.uses ?? "");
     const at = (n: string) => names.findIndex((x) => x.startsWith(n));
     for (const n of ["actions/download-artifact", "What changed between production and main", "Score the forecast", "Push the report to the main-preview branch"]) expect(at(n), n).toBeGreaterThanOrEqual(0);
@@ -232,6 +232,15 @@ describe("main-preview.yml: the forecast is scored as a candidate is (since 1.13
     expect(push).toContain("confidence.json");
   });
 
+  it("reads the newest post-deploy report as release.yml does, so both measure the same dimensions (since 1.69.0)", () => {
+    const names = wf.jobs.publish!.steps.map((s) => s.name ?? "");
+    const step = run("publish", "The newest post-deploy report");
+    expect(names.indexOf("The newest post-deploy report")).toBeLessThan(names.indexOf("Score the forecast"));
+    expect(step["continue-on-error"]).toBe(true);
+    expect(step.run).toContain("--name post-deploy-report --dir post-deploy");
+    expect(run("publish", "Score the forecast").run!).toContain("score+=(--post-deploy");
+  });
+
   it("reads the monorepo's quality record for the commit judged, or the newest before it, into Test signal (since 1.18.0)", () => {
     const p = wf.jobs.publish!;
     const names = p.steps.map((s) => s.name ?? s.uses ?? "");
@@ -248,7 +257,10 @@ describe("main-preview.yml: the forecast is scored as a candidate is (since 1.13
     expect(q.run).toMatch(/no quality branch yet: Test signal stays not measured"; exit 0/);
     // the score reads it only when it is there, joined by the harness's own weekly mutants from the scoreboard branch
     const score = run("publish", "Score the forecast").run!;
-    expect(score).toContain('if [ -f "$run_dir/quality.json" ]; then score+=(--test-signal "$run_dir/quality.json"); fi');
+    expect(score).toContain('elif [ -f "$run_dir/quality.json" ]; then score+=(--test-signal "$run_dir/quality.json"); fi');
+    // since 1.69.0: a record without mutation scores does not end the search; the newest that has them is the test signal
+    expect(q.run).toContain("jq -e '.packages | length > 0' candidate-record.json");
+    expect(score).toContain('if [ -f test-signal.json ]; then score+=(--test-signal "$PWD/test-signal.json")');
     expect(score).toContain("contents/scoreboard/mutants.jsonl?ref=scoreboard");
     expect(score).toContain('if [ -s mutants.jsonl ]; then score+=(--mutants "$PWD/mutants.jsonl"); fi');
     // nothing of it reaches the preview job, which decides the verdict

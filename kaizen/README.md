@@ -54,6 +54,7 @@ run `harness why register --write`. This header is written by people and is left
 | [16.2.2, post-deploy red on every run](2026-09-29-16.2.2-rollback.md) | rollback | 16.2.2 | SOP change: release/SOP.md's deploy step records the build production serves (the pinned digest, or w… | Leigh Griffin | 2026-10-13 | closed in 17.0.0 |
 | [sha-185e87f, claimed fixes read as unclaimed and their claims as stale](2026-09-29-sha-185e87f-fixed-on-b.md) | finding | sha-185e87f | glance rule: a claim that names an info hunk is recorded as matching it, without gating it, so the gla… | Leigh Griffin | 2026-10-06 | in place, waiting on a release to show it works |
 | [sha-185e87f, Gate FAIL on the Main to RC forecast](2026-09-29-sha-185e87f-gate.md) | Gate FAIL | sha-185e87f | claim guidance: claims/README.md gains "A tool removed from an image": one narrow `sbom` claim per remove… | Leigh Griffin | 2026-10-06 | in place, waiting on a release to show it works |
+| [18.1.0, Red at 61 with a PASS and nothing unclaimed](2026-12-22-18.1.0-band.md) | Red band | 18.1.0 | claim guidance: the score asks for an EARS file, a claim and a changelog line exactly where the mono-repo… | Leigh Griffin | 2027-01-15 | in place, waiting on a release to show it works |
 
-3 5 Whys: 2 open, 1 closed.
+4 5 Whys: 3 open, 1 closed.
 <!-- register:end -->

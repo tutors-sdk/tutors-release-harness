@@ -405,6 +405,8 @@ jobs:
     permissions:
       # Pushes this repository's `main-preview` branch and nothing else.
       contents: write
+      # Reads the newest post-deploy run's report artifact (since 1.69.0, the post-deploy dimension).
+      actions: read
     concurrency:
       group: main-preview-branch
       cancel-in-progress: false
@@ -488,6 +490,8 @@ jobs:
       # the Nightly starts at 03:00 UTC and this run can finish first. Kept beside the run as quality.json, where the quality
       # strip says which commit it is for and how old, and passed to the score as --test-signal. No record (no branch yet,
       # or none in the last 60 commits) leaves Test signal and the strip's monorepo half "not measured", never an error.
+      # Since 1.69.0 a record without mutation scores (its Nightly's mutation run was cut off) is not the end of the search:
+      # the newest record that has them is kept as test-signal.json, and Test signal reads that one and names its commit.
       - name: The monorepo's quality record
         if: needs.resolve.outputs.sha != ''
         continue-on-error: true
@@ -501,12 +505,34 @@ jobs:
           if [ -z "$kept" ]; then echo "the monorepo has no quality branch yet: Test signal stays not measured"; exit 0; fi
           for commit in $(git -C mono rev-list --first-parent --max-count=60 "$SHA" 2>/dev/null || echo "$SHA"); do
             if grep -qx "${commit}.json" <<< "$kept"; then
-              curl -fsSL --retry 2 "https://raw.githubusercontent.com/tutors-sdk/tutors-mono-repo/quality/quality/${commit}.json" -o "$(dirname "$report")/quality.json"
-              echo "quality record for ${commit}$([ "$commit" = "$SHA" ] && echo ", the commit judged" || echo ", the newest before ${SHA}")"
-              exit 0
+              if [ ! -f "$(dirname "$report")/quality.json" ]; then
+                curl -fsSL --proto '=https' --retry 2 "https://raw.githubusercontent.com/tutors-sdk/tutors-mono-repo/quality/quality/${commit}.json" -o "$(dirname "$report")/quality.json"
+                echo "quality record for ${commit}$([ "$commit" = "$SHA" ] && echo ", the commit judged" || echo ", the newest before ${SHA}")"
+                cp "$(dirname "$report")/quality.json" candidate-record.json
+              else
+                curl -fsSL --proto '=https' --retry 2 "https://raw.githubusercontent.com/tutors-sdk/tutors-mono-repo/quality/quality/${commit}.json" -o candidate-record.json
+              fi
+              if jq -e '.packages | length > 0' candidate-record.json > /dev/null; then
+                mv candidate-record.json test-signal.json
+                echo "mutation scores from ${commit}"
+                exit 0
+              fi
+              echo "${commit} has no mutation scores: looking further back"
             fi
           done
-          echo "no quality record for ${SHA} or the 60 commits before it: Test signal stays not measured"
+          echo "no quality record with mutation scores for ${SHA} or the 60 commits before it: Test signal stays not measured"
+      # Since 1.69.0: post-deploy history, as release.yml's scoreboard job reads it, so a forecast and a release run of the
+      # same pair measure the same dimensions. None: post-deploy stays not measured, saying so.
+      - name: The newest post-deploy report
+        if: needs.resolve.outputs.sha != ''
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for id in $(gh run list --repo "$GITHUB_REPOSITORY" --workflow post-deploy.yml --status completed --limit 5 --json databaseId --jq '.[].databaseId'); do
+            if gh run download "$id" --repo "$GITHUB_REPOSITORY" --name post-deploy-report --dir post-deploy 2>/dev/null; then echo "post-deploy report from run ${id}"; exit 0; fi
+          done
+          echo "no post-deploy run in the last five kept a report: post-deploy stays not measured"
       # The score, its band and the reviewer's glance, beside the release run (confidence.json), from the release run, the
       # rehearsals and changes.json. The glance's novelty reads the release scoreboard (the `scoreboard` branch, read only).
       # Since 1.18.0 Test signal reads the quality record (--test-signal), joined by the harness's own newest weekly mutants
@@ -527,7 +553,9 @@ jobs:
           if [ -f "$run_dir/changes.json" ]; then score+=(--change-risk "$run_dir/changes.json"); fi
           gh api -H "Accept: application/vnd.github.raw" "repos/${GITHUB_REPOSITORY}/contents/scoreboard/releases.jsonl?ref=scoreboard" > scoreboard.jsonl 2>/dev/null || rm -f scoreboard.jsonl
           if [ -s scoreboard.jsonl ]; then score+=(--scoreboard "$PWD/scoreboard.jsonl"); fi
-          if [ -f "$run_dir/quality.json" ]; then score+=(--test-signal "$run_dir/quality.json"); fi
+          if [ -f test-signal.json ]; then score+=(--test-signal "$PWD/test-signal.json"); elif [ -f "$run_dir/quality.json" ]; then score+=(--test-signal "$run_dir/quality.json"); fi
+          post_deploy="$(find post-deploy -path '*-post-deploy/report.json' 2>/dev/null | sort | tail -1)"
+          if [ -n "$post_deploy" ]; then score+=(--post-deploy "$PWD/$(dirname "$post_deploy")"); fi
           gh api -H "Accept: application/vnd.github.raw" "repos/${GITHUB_REPOSITORY}/contents/scoreboard/mutants.jsonl?ref=scoreboard" > mutants.jsonl 2>/dev/null || rm -f mutants.jsonl
           if [ -s mutants.jsonl ]; then score+=(--mutants "$PWD/mutants.jsonl"); fi
           (cd harness && pnpm harness confidence "${score[@]}")

@@ -193,7 +193,7 @@ describe("the A3", () => {
     // The branch-only commit of 1 August is not a merge to main: the lead time starts at PR #1's merge.
     expect(v.leadMs).toBe(NOW.getTime() - Date.parse("2026-09-19T02:00:00Z"));
     expect(v.flowEfficiency).toBeGreaterThan(0);
-    expect(v.inventory.map((i) => i.count)).toEqual([2, 14, 2]);
+    expect(v.inventory.map((i) => i.count)).toEqual([2, 14, 3]);
   });
 
   it("says what it could not measure without GitHub, and makes nothing up", () => {
@@ -216,9 +216,9 @@ describe("the A3", () => {
     expect(a.rca.find((r) => r.id === "stale-claims")).toBeUndefined();
     expect(q("change-risk").depth.kind).toBe("evidence stops");
     expect(q("aa").answer).toContain("older than 1.4.4");
-    expect(a.fiveWhys.map((w) => w.file)).toEqual(["2026-09-29-sha-185e87f-gate.md", "2026-09-29-16.2.2-rollback.md", "2026-09-29-sha-185e87f-fixed-on-b.md"]);
+    expect(a.fiveWhys.map((w) => w.file)).toEqual(["2026-09-29-sha-185e87f-gate.md", "2026-09-29-16.2.2-rollback.md", "2026-09-29-sha-185e87f-fixed-on-b.md", "2026-12-22-18.1.0-band.md"]);
     for (const w of a.fiveWhys) expect(w.whys.length).toBe(w.chainEndsAt);
-    expect(a.countermeasures.map((c) => c.kind).sort()).toEqual(["SOP change", "claim guidance", "glance rule"]);
+    expect(a.countermeasures.map((c) => c.kind).sort()).toEqual(["SOP change", "claim guidance", "claim guidance", "glance rule"]);
   });
 
   it("reads fixes on b as decisions: orange on the board, a row each with the claim that says why, by artefact", () => {
