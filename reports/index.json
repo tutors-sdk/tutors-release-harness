@@ -2,6 +2,82 @@
   "schemaVersion": 1,
   "runs": [
     {
+      "id": "2026-12-22T09-50-01Z-release",
+      "mode": "release",
+      "ranAt": "2026-12-22T09:50:01.237Z",
+      "verdict": "pass",
+      "reasons": [
+        "every difference is claimed",
+        "6 claim(s) matched nothing and should be removed from the changelog"
+      ],
+      "sides": {
+        "a": {
+          "reader": "quay.io/tutors-sdk/tutors-reader:18.1.0",
+          "catalogue": "quay.io/tutors-sdk/tutors-catalogue:18.1.0",
+          "live": "quay.io/tutors-sdk/tutors-live:18.1.0",
+          "time": "quay.io/tutors-sdk/tutors-time:18.1.0"
+        },
+        "b": {
+          "reader": "quay.io/tutors-sdk/tutors-reader:sha-3599bee",
+          "catalogue": "quay.io/tutors-sdk/tutors-catalogue:sha-3599bee",
+          "live": "quay.io/tutors-sdk/tutors-live:sha-3599bee",
+          "time": "quay.io/tutors-sdk/tutors-time:sha-3599bee"
+        }
+      },
+      "harnessVersion": "1.68.2",
+      "runUrl": "https://github.com/tutors-sdk/tutors-release-harness/actions/runs/51021058995",
+      "score": {
+        "score": 82,
+        "grade": "B",
+        "normalness": "normal",
+        "manual": 5
+      },
+      "confidence": {
+        "gate": "PASS",
+        "rcs": 60,
+        "band": "Red",
+        "meaning": "hold, open a 5 Whys, do not re-run hoping for a better number",
+        "glance": 0,
+        "scoredBy": "1.68.2"
+      },
+      "changes": {
+        "score": 100,
+        "prs": 0,
+        "risky": 0,
+        "floorBreached": false,
+        "range": "v18.1.0..3599bee1bd55db244d79a278ecff239b874afb89"
+      },
+      "delta": {
+        "baseline": "18.1.0",
+        "against": null
+      },
+      "proposal": {
+        "added": 0,
+        "removed": 6,
+        "needsPerson": 0,
+        "changed": true
+      },
+      "files": [
+        "2026-12-22T09-50-01Z-release/migration/report.json",
+        "2026-12-22T09-50-01Z-release/migration/report.md",
+        "2026-12-22T09-50-01Z-release/migration/report.html",
+        "2026-12-22T09-50-01Z-release/upgrade/report.json",
+        "2026-12-22T09-50-01Z-release/upgrade/report.md",
+        "2026-12-22T09-50-01Z-release/upgrade/report.html",
+        "2026-12-22T09-50-01Z-release/report.json",
+        "2026-12-22T09-50-01Z-release/report.md",
+        "2026-12-22T09-50-01Z-release/report.html",
+        "2026-12-22T09-50-01Z-release/confidence.json",
+        "2026-12-22T09-50-01Z-release/changes.json",
+        "2026-12-22T09-50-01Z-release/quality.json",
+        "2026-12-22T09-50-01Z-release/claims-proposed.yaml",
+        "2026-12-22T09-50-01Z-release/claims-proposed.json",
+        "2026-12-22T09-50-01Z-release/claims-proposed.md",
+        "2026-12-22T09-50-01Z-release/scorecard.json",
+        "2026-12-22T09-50-01Z-release/scorecard.md"
+      ]
+    },
+    {
       "id": "2026-12-21T11-41-58Z-release",
       "mode": "release",
       "ranAt": "2026-12-21T11:41:58.732Z",
@@ -4855,93 +4931,6 @@
         "2026-10-18T12-16-24Z-release/quality.json",
         "2026-10-18T12-16-24Z-release/scorecard.json",
         "2026-10-18T12-16-24Z-release/scorecard.md"
-      ]
-    },
-    {
-      "id": "2026-10-18T07-39-15Z-release",
-      "mode": "release",
-      "ranAt": "2026-10-18T07:39:15.422Z",
-      "verdict": "fail",
-      "reasons": [
-        "55 unclaimed diff(s)"
-      ],
-      "sides": {
-        "a": {
-          "reader": "quay.io/tutors-sdk/tutors-reader:17.0.0",
-          "catalogue": "quay.io/tutors-sdk/tutors-catalogue:17.0.0",
-          "live": "quay.io/tutors-sdk/tutors-live:17.0.0",
-          "time": "quay.io/tutors-sdk/tutors-time:17.0.0"
-        },
-        "b": {
-          "reader": "quay.io/tutors-sdk/tutors-reader:sha-83d4ccf",
-          "catalogue": "quay.io/tutors-sdk/tutors-catalogue:sha-83d4ccf",
-          "live": "quay.io/tutors-sdk/tutors-live:sha-83d4ccf",
-          "time": "quay.io/tutors-sdk/tutors-time:sha-83d4ccf"
-        }
-      },
-      "harnessVersion": "1.47.0",
-      "runUrl": "https://github.com/tutors-sdk/tutors-release-harness/actions/runs/39106758231",
-      "score": {
-        "score": 40,
-        "grade": "D",
-        "normalness": "normal",
-        "manual": 5
-      },
-      "confidence": {
-        "gate": "FAIL",
-        "rcs": null,
-        "band": null,
-        "note": "No RCS: Gate FAIL. The Gate wins: no number talks a FAIL back on. The dimensions are shown for the 5 Whys, not for a decision.",
-        "glance": 2,
-        "scoredBy": "1.47.0"
-      },
-      "changes": {
-        "score": 0,
-        "prs": 11,
-        "risky": 9,
-        "floorBreached": false,
-        "range": "v17.0.0..83d4ccf7f5ca2440bbc94224e40c5bfef3e410d9"
-      },
-      "delta": {
-        "baseline": "17.0.0",
-        "against": {
-          "id": "2026-10-18T02-06-17Z-release",
-          "ranAt": "2026-10-18T02:06:17.110Z",
-          "candidate": "sha-83d4ccf",
-          "harnessVersion": "1.44.0"
-        },
-        "new": 20,
-        "gone": 0,
-        "byArtefact": {
-          "dom": {
-            "new": 12,
-            "gone": 0
-          },
-          "focus": {
-            "new": 6,
-            "gone": 0
-          },
-          "persistence": {
-            "new": 2,
-            "gone": 0
-          }
-        }
-      },
-      "files": [
-        "2026-10-18T07-39-15Z-release/migration/report.json",
-        "2026-10-18T07-39-15Z-release/migration/report.md",
-        "2026-10-18T07-39-15Z-release/migration/report.html",
-        "2026-10-18T07-39-15Z-release/upgrade/report.json",
-        "2026-10-18T07-39-15Z-release/upgrade/report.md",
-        "2026-10-18T07-39-15Z-release/upgrade/report.html",
-        "2026-10-18T07-39-15Z-release/report.json",
-        "2026-10-18T07-39-15Z-release/report.md",
-        "2026-10-18T07-39-15Z-release/report.html",
-        "2026-10-18T07-39-15Z-release/confidence.json",
-        "2026-10-18T07-39-15Z-release/changes.json",
-        "2026-10-18T07-39-15Z-release/quality.json",
-        "2026-10-18T07-39-15Z-release/scorecard.json",
-        "2026-10-18T07-39-15Z-release/scorecard.md"
       ]
     }
   ]
