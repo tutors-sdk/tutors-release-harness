@@ -2,6 +2,98 @@
   "schemaVersion": 1,
   "runs": [
     {
+      "id": "2026-12-23T11-25-09Z-release",
+      "mode": "release",
+      "ranAt": "2026-12-23T11:25:09.535Z",
+      "verdict": "fail",
+      "reasons": [
+        "9 unclaimed diff(s)"
+      ],
+      "sides": {
+        "a": {
+          "reader": "quay.io/tutors-sdk/tutors-reader:18.1.0",
+          "catalogue": "quay.io/tutors-sdk/tutors-catalogue:18.1.0",
+          "live": "quay.io/tutors-sdk/tutors-live:18.1.0",
+          "time": "quay.io/tutors-sdk/tutors-time:18.1.0"
+        },
+        "b": {
+          "reader": "quay.io/tutors-sdk/tutors-reader:sha-aef5b94",
+          "catalogue": "quay.io/tutors-sdk/tutors-catalogue:sha-aef5b94",
+          "live": "quay.io/tutors-sdk/tutors-live:sha-aef5b94",
+          "time": "quay.io/tutors-sdk/tutors-time:sha-aef5b94"
+        }
+      },
+      "harnessVersion": "1.69.0",
+      "runUrl": "https://github.com/tutors-sdk/tutors-release-harness/actions/runs/51315220313",
+      "score": {
+        "score": 40,
+        "grade": "D",
+        "normalness": "normal",
+        "manual": 5
+      },
+      "confidence": {
+        "gate": "PASS",
+        "rcs": null,
+        "band": null,
+        "note": "PASS, explained: all 9 differences no claim covers yet are pinned on the PR that made them, declared in its CHANGELOG line (#757: 8) or traced by its code (#757: 1). Nothing is owed on main; the release author pastes the claims when the release is cut. Warning: 1 PR's hint leaves out what its code moved (#757 says (sbom); its code also moved dom (1)); fix the title so the release's changelog says so.",
+        "glance": 0,
+        "scoredBy": "1.69.0"
+      },
+      "changes": {
+        "score": 90,
+        "prs": 5,
+        "risky": 1,
+        "floorBreached": false,
+        "range": "v18.1.0..aef5b94448f1d9de6d84375171ae5a6b8e4ae5ea"
+      },
+      "delta": {
+        "baseline": "18.1.0",
+        "against": {
+          "id": "2026-12-23T09-38-15Z-release",
+          "ranAt": "2026-12-23T09:38:15.787Z",
+          "candidate": "sha-3599bee",
+          "harnessVersion": "1.69.0"
+        },
+        "new": 9,
+        "gone": 0,
+        "byArtefact": {
+          "dom": {
+            "new": 1,
+            "gone": 0
+          },
+          "sbom": {
+            "new": 8,
+            "gone": 0
+          }
+        }
+      },
+      "proposal": {
+        "added": 2,
+        "removed": 0,
+        "needsPerson": 0,
+        "changed": true
+      },
+      "files": [
+        "2026-12-23T11-25-09Z-release/migration/report.json",
+        "2026-12-23T11-25-09Z-release/migration/report.md",
+        "2026-12-23T11-25-09Z-release/migration/report.html",
+        "2026-12-23T11-25-09Z-release/upgrade/report.json",
+        "2026-12-23T11-25-09Z-release/upgrade/report.md",
+        "2026-12-23T11-25-09Z-release/upgrade/report.html",
+        "2026-12-23T11-25-09Z-release/report.json",
+        "2026-12-23T11-25-09Z-release/report.md",
+        "2026-12-23T11-25-09Z-release/report.html",
+        "2026-12-23T11-25-09Z-release/confidence.json",
+        "2026-12-23T11-25-09Z-release/changes.json",
+        "2026-12-23T11-25-09Z-release/quality.json",
+        "2026-12-23T11-25-09Z-release/claims-proposed.yaml",
+        "2026-12-23T11-25-09Z-release/claims-proposed.json",
+        "2026-12-23T11-25-09Z-release/claims-proposed.md",
+        "2026-12-23T11-25-09Z-release/scorecard.json",
+        "2026-12-23T11-25-09Z-release/scorecard.md"
+      ]
+    },
+    {
       "id": "2026-12-23T09-38-15Z-release",
       "mode": "release",
       "ranAt": "2026-12-23T09:38:15.787Z",
@@ -4838,90 +4930,6 @@
         "2026-10-19T10-14-10Z-release/quality.json",
         "2026-10-19T10-14-10Z-release/scorecard.json",
         "2026-10-19T10-14-10Z-release/scorecard.md"
-      ]
-    },
-    {
-      "id": "2026-10-19T08-41-29Z-release",
-      "mode": "release",
-      "ranAt": "2026-10-19T08:41:29.517Z",
-      "verdict": "warn",
-      "reasons": [
-        "advisory only: the last A/A run (2026-10-19T08:10:00.716Z) had 1 diff(s)",
-        "92 unclaimed diff(s)"
-      ],
-      "sides": {
-        "a": {
-          "reader": "quay.io/tutors-sdk/tutors-reader:17.0.0",
-          "catalogue": "quay.io/tutors-sdk/tutors-catalogue:17.0.0",
-          "live": "quay.io/tutors-sdk/tutors-live:17.0.0",
-          "time": "quay.io/tutors-sdk/tutors-time:17.0.0"
-        },
-        "b": {
-          "reader": "quay.io/tutors-sdk/tutors-reader:sha-8534430",
-          "catalogue": "quay.io/tutors-sdk/tutors-catalogue:sha-8534430",
-          "live": "quay.io/tutors-sdk/tutors-live:sha-8534430",
-          "time": "quay.io/tutors-sdk/tutors-time:sha-8534430"
-        }
-      },
-      "harnessVersion": "1.48.5",
-      "runUrl": "https://github.com/tutors-sdk/tutors-release-harness/actions/runs/39220913206",
-      "score": {
-        "score": 30,
-        "grade": "D",
-        "normalness": "noisy",
-        "manual": 5
-      },
-      "confidence": {
-        "gate": "WARN",
-        "rcs": 37,
-        "band": "Red",
-        "meaning": "hold, open a 5 Whys, do not re-run hoping for a better number",
-        "glance": 1,
-        "scoredBy": "1.48.5"
-      },
-      "changes": {
-        "score": 0,
-        "prs": 14,
-        "risky": 12,
-        "floorBreached": false,
-        "range": "v17.0.0..8534430cb0681d2f21383b56e7227bfbf35bfd2c"
-      },
-      "delta": {
-        "baseline": "17.0.0",
-        "against": {
-          "id": "2026-10-19T02-24-07Z-release",
-          "ranAt": "2026-10-19T02:24:07.366Z",
-          "candidate": "sha-83d4ccf",
-          "harnessVersion": "1.48.5"
-        },
-        "new": 6,
-        "gone": 0,
-        "byArtefact": {
-          "metrics": {
-            "new": 2,
-            "gone": 0
-          },
-          "startup": {
-            "new": 4,
-            "gone": 0
-          }
-        }
-      },
-      "files": [
-        "2026-10-19T08-41-29Z-release/migration/report.json",
-        "2026-10-19T08-41-29Z-release/migration/report.md",
-        "2026-10-19T08-41-29Z-release/migration/report.html",
-        "2026-10-19T08-41-29Z-release/upgrade/report.json",
-        "2026-10-19T08-41-29Z-release/upgrade/report.md",
-        "2026-10-19T08-41-29Z-release/upgrade/report.html",
-        "2026-10-19T08-41-29Z-release/report.json",
-        "2026-10-19T08-41-29Z-release/report.md",
-        "2026-10-19T08-41-29Z-release/report.html",
-        "2026-10-19T08-41-29Z-release/confidence.json",
-        "2026-10-19T08-41-29Z-release/changes.json",
-        "2026-10-19T08-41-29Z-release/quality.json",
-        "2026-10-19T08-41-29Z-release/scorecard.json",
-        "2026-10-19T08-41-29Z-release/scorecard.md"
       ]
     }
   ]

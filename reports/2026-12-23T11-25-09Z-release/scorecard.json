@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "mode": "release",
+  "ranAt": "2026-12-23T11:25:09.535Z",
+  "verdict": "fail",
+  "score": 40,
+  "grade": "D",
+  "deductions": [
+    {
+      "points": 60,
+      "why": "9 diff(s) no claim covers"
+    }
+  ],
+  "normalness": {
+    "state": "normal",
+    "source": "noise-status",
+    "hunks": 0,
+    "ranAt": "2026-12-23T09:10:37.546Z"
+  },
+  "rules": [
+    {
+      "rule": null,
+      "hunks": 9,
+      "artefacts": [
+        "dom",
+        "sbom"
+      ],
+      "scopes": [
+        "/course/harness-rules",
+        "reader/entities",
+        "reader/parse5",
+        "catalogue/entities",
+        "catalogue/parse5",
+        "live/entities",
+        "live/parse5",
+        "time/entities",
+        "time/parse5"
+      ],
+      "prs": [],
+      "status": "unclaimed"
+    }
+  ],
+  "manual": [
+    {
+      "scope": "/course/harness-rules",
+      "path": "/course/harness-rules",
+      "artefacts": [
+        "dom"
+      ],
+      "hunks": 1,
+      "why": "moved and no claim covers it"
+    },
+    {
+      "scope": "catalogue/entities",
+      "artefacts": [
+        "sbom"
+      ],
+      "hunks": 1,
+      "why": "moved and no claim covers it"
+    },
+    {
+      "scope": "catalogue/parse5",
+      "artefacts": [
+        "sbom"
+      ],
+      "hunks": 1,
+      "why": "moved and no claim covers it"
+    },
+    {
+      "scope": "live/entities",
+      "artefacts": [
+        "sbom"
+      ],
+      "hunks": 1,
+      "why": "moved and no claim covers it"
+    },
+    {
+      "scope": "live/parse5",
+      "artefacts": [
+        "sbom"
+      ],
+      "hunks": 1,
+      "why": "moved and no claim covers it"
+    }
+  ]
+}

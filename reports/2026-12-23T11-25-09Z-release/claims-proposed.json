@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "ranAt": "2026-12-23T11:25:09.535Z",
+  "production": "18.1.0",
+  "candidate": "sha-aef5b94",
+  "claimsSha256": "481d0efe0c657e1822917d5e14fcadabe4295d359d5d273f8a3f5a764fe6b4ec",
+  "added": [
+    {
+      "artefact": "sbom",
+      "scope": "*/{entities,parse5}",
+      "reason": "CHANGELOG: build(deps): SvelteKit 3.1.1 to 3.5.3 (none) (#757)",
+      "key": "sbom: package bumped",
+      "covers": 8,
+      "prs": [
+        "#757"
+      ],
+      "how": "declared"
+    },
+    {
+      "artefact": "dom",
+      "scope": "reader-auth:rule-0585-preferences-after-reload",
+      "reason": "PR #757 (build(deps): SvelteKit 3.1.1 to 3.5.3 (none) (sbom)) made it, traced by the code: dom: semantic DOM differs (+# −# lines at line #)",
+      "key": "dom: semantic DOM differs (+# −# lines at line #)",
+      "covers": 1,
+      "prs": [
+        "#757"
+      ],
+      "how": "pinned"
+    }
+  ],
+  "removed": [],
+  "needsPerson": [],
+  "changed": true
+}
