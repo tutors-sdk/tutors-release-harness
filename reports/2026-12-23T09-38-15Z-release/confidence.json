@@ -1,0 +1,407 @@
+{
+  "schemaVersion": 1,
+  "gate": "PASS",
+  "weightsUsed": {
+    "claim-coverage": 20,
+    "noise-health": 15,
+    "statistical-margin": 10,
+    "rehearsals": 10,
+    "test-signal": 15,
+    "traceability": 10,
+    "change-risk": 15,
+    "post-deploy": 5
+  },
+  "weightsVersion": "93cbba788ef9",
+  "dimensions": [
+    {
+      "id": "claim-coverage",
+      "name": "Claim coverage",
+      "weight": 20,
+      "status": "measured",
+      "score": 5,
+      "floorBreached": true,
+      "deductions": [
+        {
+          "points": 15,
+          "why": "stale claim network GET /_app/immutable/chunks/\\{\\{hash\\}\\}.js: matched nothing (PR #654 (feat(reader): richer code blocks - line numbers, marked lines, titles, light/dark code style (dom, sbom)) made it, traced by the code: network: GET {{asset}} requested #× on a, #× on b)",
+          "evidence": "report.html#stale-claims",
+          "floor": true
+        },
+        {
+          "points": 15,
+          "why": "stale claim sbom */{login,node,passwd,source-map-js}: matched nothing (PR #652 (build(deps): bump Node to 26.14.0 and patch cross-spawn, ws and minimatch advisories (sbom, image-manifest)) and PR #681 (chore(repo): group the code by area under src/, the rung 10 layout (image-manifest)) made them, traced by the code: sbom: package bumped)",
+          "evidence": "report.html#stale-claims",
+          "floor": true
+        },
+        {
+          "points": 15,
+          "why": "stale claim axe reader-auth:{course,rule-0582-course,rule-0583-profile-menu,rule-0588-lecturer-locked,rule-0588-student-locked-card}: matched nothing (PR #646 (Make /create the starter wizard: topics, a server-built zip, and a V023 warning for a missing PDF) made it, traced by the code: axe: new axe violation on b)",
+          "evidence": "report.html#stale-claims",
+          "floor": true
+        },
+        {
+          "points": 15,
+          "why": "stale claim dom {reader-auth:rule-0585-preferences-after-reload,reader:search,reader:search-results}: matched nothing (PR #654 (feat(reader): richer code blocks - line numbers, marked lines, titles, light/dark code style (dom, sbom)) made it, declared in the CHANGELOG line: dom: semantic DOM differs (+# −# lines at line #))",
+          "evidence": "report.html#stale-claims",
+          "floor": true
+        },
+        {
+          "points": 15,
+          "why": "stale claim network POST /api/analytics: matched nothing (PR #697 (fix(connect): keep presence sharing off until the student's setting has loaded (network, persistence)) made it, declared in the CHANGELOG line: network: POST /api/analytics requested #× on a, #× on b)",
+          "evidence": "report.html#stale-claims",
+          "floor": true
+        },
+        {
+          "points": 15,
+          "why": "stale claim persistence rule-0583-presence/record_page_view: matched nothing (PR #697 (fix(connect): keep presence sharing off until the student's setting has loaded (network, persistence)) made it, declared in the CHANGELOG line: persistence: RPC record_page_view — # row(s) on a, # on b)",
+          "evidence": "report.html#stale-claims",
+          "floor": true
+        },
+        {
+          "points": 5,
+          "why": "claim screenshot {catalogue:home,live:home,reader-auth:course,reader-auth:rule-0582-course,reader-auth:rule-0582-lab-step,reader-auth:rule-0582-lab-step-2,reader-auth:rule-0582-lab-step-back,reader-auth:rule-0583-online-list,reader-auth:rule-0583-profile-menu,reader-auth:rule-0585-course-dark,reader-auth:rule-0588-lecturer-locked,reader-auth:rule-0588-student-hidden,reader-auth:rule-0588-student-locked-card,reader-auth:topic,reader:course,reader:lab-step,reader:lab-step-2,reader:topic,reference:lab} covers 19 hunks at once (not narrow)",
+          "evidence": "report.html#claim-hygiene"
+        }
+      ],
+      "evidence": [
+        "report.html#differences"
+      ]
+    },
+    {
+      "id": "noise-health",
+      "name": "Noise health",
+      "weight": 15,
+      "status": "measured",
+      "score": 80,
+      "floorBreached": false,
+      "deductions": [
+        {
+          "points": 5,
+          "why": "mask realtime-rest-fallback-warning fired nothing in this run (a mask that never fires is a mask to delete)",
+          "evidence": "report.html#masks"
+        },
+        {
+          "points": 5,
+          "why": "mask chromium-compute-pressure-policy fired nothing in this run (a mask that never fires is a mask to delete)",
+          "evidence": "report.html#masks"
+        },
+        {
+          "points": 5,
+          "why": "mask course-media-http2-reset fired nothing in this run (a mask that never fires is a mask to delete)",
+          "evidence": "report.html#masks"
+        },
+        {
+          "points": 5,
+          "why": "mask transport-encoding fired nothing in this run (a mask that never fires is a mask to delete) (and 1 more like it, not counted again)",
+          "evidence": "report.html#masks"
+        }
+      ],
+      "evidence": [
+        "report.html#noise",
+        "report.html#masks"
+      ],
+      "gaps": [
+        "masks added this release (needs the diff of normalise/masks.yaml between the two tags: C1)"
+      ]
+    },
+    {
+      "id": "statistical-margin",
+      "name": "Statistical margin",
+      "weight": 10,
+      "status": "measured",
+      "score": 100,
+      "floorBreached": false,
+      "deductions": [],
+      "evidence": [
+        "report.html#differences",
+        "report.html#load"
+      ]
+    },
+    {
+      "id": "rehearsals",
+      "name": "Rehearsals",
+      "weight": 10,
+      "status": "measured",
+      "score": 100,
+      "floorBreached": false,
+      "deductions": [],
+      "evidence": [
+        "migration/report.html#migration",
+        "upgrade/report.html#upgrade"
+      ]
+    },
+    {
+      "id": "test-signal",
+      "name": "Test signal",
+      "weight": 15,
+      "status": "measured",
+      "score": 0,
+      "floorBreached": true,
+      "deductions": [
+        {
+          "points": 30,
+          "why": "mutation score 72.73% on @tutors/i18n, below 80%",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/actions/runs/50606093243"
+        },
+        {
+          "points": 30,
+          "why": "mutation score 46.15% on @tutors/themes, below 80%",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/actions/runs/50606093243",
+          "floor": true
+        },
+        {
+          "points": 30,
+          "why": "mutation score 72.5% on @tutors/tutors-cli, below 80%",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/actions/runs/50606093243"
+        },
+        {
+          "points": 30,
+          "why": "mutation score 57.08% on @tutors/ui-navigators, below 80%",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/actions/runs/50606093243",
+          "floor": true
+        },
+        {
+          "points": 30,
+          "why": "mutation score 27.85% on @tutors/ui-primitives, below 80%",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/actions/runs/50606093243",
+          "floor": true
+        }
+      ],
+      "evidence": [
+        "https://github.com/tutors-sdk/tutors-mono-repo/actions/runs/50606093243"
+      ]
+    },
+    {
+      "id": "traceability",
+      "name": "Requirements traceability",
+      "weight": 10,
+      "status": "measured",
+      "score": 0,
+      "floorBreached": false,
+      "deductions": [
+        {
+          "points": 10,
+          "why": "claim 1 (migration tutors-connect-users:anon_*) names #321, not between 18.1.0 and 3599bee1bd55db244d79a278ecff239b874afb89 traces to no changelog entry",
+          "evidence": "changes.json and claims.yaml"
+        },
+        {
+          "points": 10,
+          "why": "claim 2 (migration learning_records:anon_*) names #321, not between 18.1.0 and 3599bee1bd55db244d79a278ecff239b874afb89 traces to no changelog entry",
+          "evidence": "changes.json and claims.yaml"
+        },
+        {
+          "points": 10,
+          "why": "claim 3 (migration calendar:anon_*) names #321, not between 18.1.0 and 3599bee1bd55db244d79a278ecff239b874afb89 traces to no changelog entry",
+          "evidence": "changes.json and claims.yaml"
+        },
+        {
+          "points": 10,
+          "why": "claim 4 (migration tutors-connect-latest:anon_insert) names #321, not between 18.1.0 and 3599bee1bd55db244d79a278ecff239b874afb89 traces to no changelog entry",
+          "evidence": "changes.json and claims.yaml"
+        },
+        {
+          "points": 10,
+          "why": "claim 5 (migration tutors-connect-latest:anon_update) names #321, not between 18.1.0 and 3599bee1bd55db244d79a278ecff239b874afb89 traces to no changelog entry",
+          "evidence": "changes.json and claims.yaml"
+        },
+        {
+          "points": 10,
+          "why": "claim 6 (migration tutors-connect-courses:anon_insert) names #321, not between 18.1.0 and 3599bee1bd55db244d79a278ecff239b874afb89 traces to no changelog entry",
+          "evidence": "changes.json and claims.yaml"
+        },
+        {
+          "points": 10,
+          "why": "claim 7 (migration tutors-connect-courses:anon_update) names #321, not between 18.1.0 and 3599bee1bd55db244d79a278ecff239b874afb89 traces to no changelog entry",
+          "evidence": "changes.json and claims.yaml"
+        },
+        {
+          "points": 10,
+          "why": "claim 8 (migration tutors-connect-courses:anon_delete) names #321, not between 18.1.0 and 3599bee1bd55db244d79a278ecff239b874afb89 traces to no changelog entry",
+          "evidence": "changes.json and claims.yaml"
+        },
+        {
+          "points": 10,
+          "why": "claim 9 (network GET /_app/immutable/chunks/\\{\\{hash\\}\\}.js) names #654, not between 18.1.0 and 3599bee1bd55db244d79a278ecff239b874afb89 traces to no changelog entry",
+          "evidence": "changes.json and claims.yaml"
+        },
+        {
+          "points": 10,
+          "why": "claim 10 (sbom */{login,node,passwd,source-map-js}) names #652, #681, not between 18.1.0 and 3599bee1bd55db244d79a278ecff239b874afb89 traces to no changelog entry",
+          "evidence": "changes.json and claims.yaml"
+        },
+        {
+          "points": 10,
+          "why": "claim 11 (axe reader-auth:{course,rule-0582-course,rule-0583-profile-menu,rule-0588-lecturer-locked,rule-0588-student-locked-card}) names #646, not between 18.1.0 and 3599bee1bd55db244d79a278ecff239b874afb89 traces to no changelog entry",
+          "evidence": "changes.json and claims.yaml"
+        },
+        {
+          "points": 10,
+          "why": "claim 12 (dom {reader-auth:rule-0585-preferences-after-reload,reader:search,reader:search-results}) names #654, not between 18.1.0 and 3599bee1bd55db244d79a278ecff239b874afb89 traces to no changelog entry",
+          "evidence": "changes.json and claims.yaml"
+        },
+        {
+          "points": 10,
+          "why": "claim 13 (network POST /api/analytics) names #697, not between 18.1.0 and 3599bee1bd55db244d79a278ecff239b874afb89 traces to no changelog entry",
+          "evidence": "changes.json and claims.yaml"
+        },
+        {
+          "points": 10,
+          "why": "claim 14 (persistence rule-0583-presence/record_page_view) names #697, not between 18.1.0 and 3599bee1bd55db244d79a278ecff239b874afb89 traces to no changelog entry",
+          "evidence": "changes.json and claims.yaml"
+        }
+      ],
+      "evidence": [
+        "changes.json and claims.yaml"
+      ]
+    },
+    {
+      "id": "change-risk",
+      "name": "Change risk",
+      "weight": 15,
+      "status": "measured",
+      "score": 100,
+      "floorBreached": false,
+      "deductions": [],
+      "evidence": [
+        "changes.json"
+      ],
+      "gaps": [
+        "orphan entries (a changelog entry with no diff): CHANGELOG.md at 3599bee1bd55db244d79a278ecff239b874afb89 has no \"### v3599bee1bd55db244d79a278ecff239b874afb89\" entries under a product section"
+      ]
+    },
+    {
+      "id": "post-deploy",
+      "name": "Post-deploy history",
+      "weight": 5,
+      "status": "measured",
+      "score": 100,
+      "floorBreached": false,
+      "deductions": [],
+      "evidence": [
+        "../../post-deploy/2026-12-23T07-15-03-post-deploy/report.html"
+      ],
+      "gaps": [
+        "a rollback issue opened after this check ran, within the first 24 h"
+      ]
+    }
+  ],
+  "glance": [
+    {
+      "rank": 1,
+      "kind": "fixed-on-b",
+      "key": "console reader:home",
+      "finding": "reader:home: 1 console error fixed on b, undecided; a fix is a decision: claim it to say why, and this item switches off",
+      "links": {
+        "hunk": "report.html#hunk-console:reader:home:23"
+      },
+      "detail": "error: Failed to load resource: net::ERR_NETWORK_CHANGED: https://www.setu.ie/img/logos/s…",
+      "novelty": 1,
+      "exposure": 0.06,
+      "score": 0.06,
+      "basis": {
+        "novelty": "seen in 0 of the last 6 releases that recorded it",
+        "exposure": "1 of 17 journeys: anonymous-student-reads-course"
+      },
+      "mark": null
+    }
+  ],
+  "run": {
+    "candidate": "sha-3599bee",
+    "baseline": "18.1.0",
+    "ranAt": "2026-12-23T09:38:15.787Z",
+    "reports": {
+      "release": "report.json",
+      "migration": "migration/report.json",
+      "upgrade": "upgrade/report.json",
+      "postDeploy": "../../post-deploy/2026-12-23T07-15-03-post-deploy/report.json"
+    },
+    "inputs": {
+      "testSignal": "../../test-signal.json",
+      "traceability": "changes.json",
+      "changeRisk": "changes.json"
+    },
+    "harness": {
+      "version": "1.69.0",
+      "contractVersion": "1.69.0"
+    }
+  },
+  "rcs": 53,
+  "band": "Red",
+  "meaning": "hold, open a 5 Whys, do not re-run hoping for a better number",
+  "mean": 53,
+  "glanceBasis": {
+    "rule": "novelty × exposure, highest first, at most 7; ties in the plan's order (broad-claim, mask-added, near-miss, first-time-hotspot, new-persistence, fixed-on-b, major-bump, duration-moved). Novelty is (n − seen + 1) ÷ (n + 1) over the last 6 releases on the scoreboard that recorded the kind (1 with no history); exposure is the share of the journey set the finding touches (1 when it cannot be placed).",
+    "history": {
+      "releases": [
+        "17.0.0-rc.1",
+        "17.1.0-rc.1",
+        "18.0.0",
+        "18.1.0-rc.1",
+        "18.1.0-rc.2",
+        "18.1.0"
+      ],
+      "source": "/home/runner/work/tutors-release-harness/tutors-release-harness/scoreboard.jsonl"
+    },
+    "journeys": {
+      "total": 17,
+      "names": [
+        "anonymous-student-reads-course",
+        "anonymous-student-searches",
+        "catalogue-loads",
+        "live-loads",
+        "reference-course-reads",
+        "rule-0582-signed-in-lab",
+        "rule-0583-presence",
+        "rule-0584-quiz-notebook-talk",
+        "rule-0585-preferences",
+        "rule-0586-private-course",
+        "rule-0587-calendar-llm",
+        "rule-0588-content-lock",
+        "rule-0589-live",
+        "rule-0590-time-calendar",
+        "rule-0591-time-labs",
+        "rule-0592-whiteboard",
+        "student-signs-in"
+      ],
+      "source": "the journeys in the release run's a/ and b/ capture.json"
+    },
+    "checked": [
+      {
+        "kind": "broad-claim",
+        "candidates": 0
+      },
+      {
+        "kind": "mask-added",
+        "candidates": 0
+      },
+      {
+        "kind": "near-miss",
+        "candidates": 0
+      },
+      {
+        "kind": "first-time-hotspot",
+        "candidates": 0
+      },
+      {
+        "kind": "new-persistence",
+        "candidates": 0
+      },
+      {
+        "kind": "fixed-on-b",
+        "candidates": 1
+      },
+      {
+        "kind": "major-bump",
+        "candidates": 0
+      },
+      {
+        "kind": "duration-moved",
+        "candidates": 0
+      }
+    ],
+    "notChecked": [],
+    "seen": [
+      "fixed-on-b:console reader:home"
+    ]
+  }
+}

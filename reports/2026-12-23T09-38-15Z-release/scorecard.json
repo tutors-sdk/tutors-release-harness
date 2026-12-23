@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "mode": "release",
+  "ranAt": "2026-12-23T09:38:15.787Z",
+  "verdict": "pass",
+  "score": 82,
+  "grade": "B",
+  "deductions": [
+    {
+      "points": 15,
+      "why": "6 claim(s) that matched nothing: the changelog promises what the release does not show"
+    },
+    {
+      "points": 3,
+      "why": "1 claim(s) covering many diffs at once"
+    }
+  ],
+  "normalness": {
+    "state": "normal",
+    "source": "noise-status",
+    "hunks": 0,
+    "ranAt": "2026-12-23T09:10:37.546Z"
+  },
+  "rules": [
+    {
+      "rule": "0830",
+      "title": "While a student has not chosen a code style, the reader shall use the code style Match light/dark.",
+      "hunks": 2,
+      "artefacts": [
+        "screenshot"
+      ],
+      "scopes": [
+        "/notebook/harness-rules/unit-1/topic-01/notebook-01",
+        "/course/harness-rules"
+      ],
+      "prs": [],
+      "status": "covered"
+    },
+    {
+      "rule": "0863",
+      "title": "The reader shall draw the course calendar's Show filter with one arrow.",
+      "hunks": 1,
+      "artefacts": [
+        "screenshot"
+      ],
+      "scopes": [
+        "/course/harness-rules"
+      ],
+      "prs": [],
+      "status": "covered"
+    },
+    {
+      "rule": null,
+      "title": "CHANGELOG v18.1.0 release cut: the five apps move from 18.0.0 to 18.1.0; the footer's version strip at (392, 747) on these pages",
+      "hunks": 19,
+      "artefacts": [
+        "screenshot"
+      ],
+      "scopes": [
+        "/course/localhost:8080",
+        "/topic/localhost:8080/unit-1/topic-01",
+        "/lab/localhost:8080/unit-1/topic-01/book-lab-01",
+        "/lab/localhost:8080/unit-1/topic-01/book-lab-01/Step-01",
+        "/",
+        "/course/harness-fixture",
+        "/topic/harness-fixture/unit-1/topic-01",
+        "/lab/reference-course/topic-07-reference/book-a",
+        "/course/harness-rules",
+        "/lab/harness-fixture/unit-1/topic-01/book-lab-01",
+        "/lab/harness-fixture/unit-1/topic-01/book-lab-01/Step-01",
+        "/lab/harness-fixture/unit-1/topic-01/book-lab-01/Setup"
+      ],
+      "prs": [],
+      "status": "changelog"
+    },
+    {
+      "rule": null,
+      "title": "CHANGELOG v18.1.0 release cut: the five apps move from 18.0.0 to 18.1.0, so each image's own package is bumped",
+      "hunks": 4,
+      "artefacts": [
+        "sbom"
+      ],
+      "scopes": [
+        "reader/tutors-reader",
+        "catalogue/tutors-catalogue",
+        "live/tutors-live",
+        "time/tutors-time"
+      ],
+      "prs": [],
+      "status": "changelog"
+    },
+    {
+      "rule": null,
+      "title": "PR #654 (feat(reader): richer code blocks - line numbers, marked lines, titles, light/dark code style (dom, sbom)) made it, traced by the code: network: GET {{asset}} requested #× on a, #× on b",
+      "hunks": 0,
+      "artefacts": [
+        "network"
+      ],
+      "scopes": [
+        "GET /_app/immutable/chunks/\\{\\{hash\\}\\}.js"
+      ],
+      "prs": [
+        654
+      ],
+      "status": "stale"
+    },
+    {
+      "rule": null,
+      "title": "PR #652 (build(deps): bump Node to 26.14.0 and patch cross-spawn, ws and minimatch advisories (sbom, image-manifest)) and PR #681 (chore(repo): group the code by area under src/, the rung 10 layout (image-manifest)) made them, traced by the code: sbom: package bumped",
+      "hunks": 0,
+      "artefacts": [
+        "sbom"
+      ],
+      "scopes": [
+        "*/{login,node,passwd,source-map-js}"
+      ],
+      "prs": [
+        652,
+        681
+      ],
+      "status": "stale"
+    },
+    {
+      "rule": null,
+      "title": "PR #646 (Make /create the starter wizard: topics, a server-built zip, and a V023 warning for a missing PDF) made it, traced by the code: axe: new axe violation on b",
+      "hunks": 0,
+      "artefacts": [
+        "axe"
+      ],
+      "scopes": [
+        "reader-auth:{course,rule-0582-course,rule-0583-profile-menu,rule-0588-lecturer-locked,rule-0588-student-locked-card}"
+      ],
+      "prs": [
+        646
+      ],
+      "status": "stale"
+    },
+    {
+      "rule": null,
+      "title": "PR #654 (feat(reader): richer code blocks - line numbers, marked lines, titles, light/dark code style (dom, sbom)) made it, declared in the CHANGELOG line: dom: semantic DOM differs (+# −# lines at line #)",
+      "hunks": 0,
+      "artefacts": [
+        "dom"
+      ],
+      "scopes": [
+        "{reader-auth:rule-0585-preferences-after-reload,reader:search,reader:search-results}"
+      ],
+      "prs": [
+        654
+      ],
+      "status": "stale"
+    },
+    {
+      "rule": null,
+      "title": "PR #697 (fix(connect): keep presence sharing off until the student's setting has loaded (network, persistence)) made it, declared in the CHANGELOG line: network: POST /api/analytics requested #× on a, #× on b",
+      "hunks": 0,
+      "artefacts": [
+        "network"
+      ],
+      "scopes": [
+        "POST /api/analytics"
+      ],
+      "prs": [
+        697
+      ],
+      "status": "stale"
+    },
+    {
+      "rule": null,
+      "title": "PR #697 (fix(connect): keep presence sharing off until the student's setting has loaded (network, persistence)) made it, declared in the CHANGELOG line: persistence: RPC record_page_view — # row(s) on a, # on b",
+      "hunks": 0,
+      "artefacts": [
+        "persistence"
+      ],
+      "scopes": [
+        "rule-0583-presence/record_page_view"
+      ],
+      "prs": [
+        697
+      ],
+      "status": "stale"
+    }
+  ],
+  "manual": [
+    {
+      "scope": "/course/harness-rules",
+      "path": "/course/harness-rules",
+      "artefacts": [
+        "screenshot"
+      ],
+      "hunks": 6,
+      "rule": "0830",
+      "why": "intended change a person must see (screenshot)"
+    },
+    {
+      "scope": "/course/harness-fixture",
+      "path": "/course/harness-fixture",
+      "artefacts": [
+        "screenshot"
+      ],
+      "hunks": 4,
+      "why": "intended change a person must see (screenshot)"
+    },
+    {
+      "scope": "/",
+      "path": "/",
+      "artefacts": [
+        "screenshot"
+      ],
+      "hunks": 2,
+      "why": "intended change a person must see (screenshot)"
+    },
+    {
+      "scope": "/course/localhost:8080",
+      "path": "/course/localhost:8080",
+      "artefacts": [
+        "screenshot"
+      ],
+      "hunks": 1,
+      "why": "intended change a person must see (screenshot)"
+    },
+    {
+      "scope": "/lab/harness-fixture/unit-1/topic-01/book-lab-01",
+      "path": "/lab/harness-fixture/unit-1/topic-01/book-lab-01",
+      "artefacts": [
+        "screenshot"
+      ],
+      "hunks": 1,
+      "why": "intended change a person must see (screenshot)"
+    }
+  ]
+}
