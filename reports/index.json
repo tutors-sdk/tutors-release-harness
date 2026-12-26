@@ -1,0 +1,537 @@
+{
+  "schemaVersion": 1,
+  "runs": [
+    {
+      "id": "2026-12-26T09-05-51Z-noise",
+      "mode": "noise",
+      "ranAt": "2026-12-26T09:05:51.257Z",
+      "verdict": "pass",
+      "reasons": [
+        "A/A is clean: the harness may gate releases"
+      ],
+      "sides": {
+        "a": {
+          "reader": "quay.io/tutors-sdk/tutors-reader:18.1.0",
+          "catalogue": "quay.io/tutors-sdk/tutors-catalogue:18.1.0",
+          "live": "quay.io/tutors-sdk/tutors-live:18.1.0",
+          "time": "quay.io/tutors-sdk/tutors-time:18.1.0"
+        },
+        "b": {
+          "reader": "quay.io/tutors-sdk/tutors-reader:18.1.0",
+          "catalogue": "quay.io/tutors-sdk/tutors-catalogue:18.1.0",
+          "live": "quay.io/tutors-sdk/tutors-live:18.1.0",
+          "time": "quay.io/tutors-sdk/tutors-time:18.1.0"
+        }
+      },
+      "harnessVersion": "1.69.0",
+      "runUrl": "https://github.com/tutors-sdk/tutors-release-harness/actions/runs/51922662400",
+      "score": {
+        "score": 100,
+        "grade": "A",
+        "normalness": "normal",
+        "manual": 0
+      },
+      "files": [
+        "2026-12-26T09-05-51Z-noise/report.json",
+        "2026-12-26T09-05-51Z-noise/report.md",
+        "2026-12-26T09-05-51Z-noise/report.html",
+        "2026-12-26T09-05-51Z-noise/scorecard.json",
+        "2026-12-26T09-05-51Z-noise/scorecard.md"
+      ]
+    },
+    {
+      "id": "2026-12-25T09-25-05Z-noise",
+      "mode": "noise",
+      "ranAt": "2026-12-25T09:25:05.175Z",
+      "verdict": "pass",
+      "reasons": [
+        "A/A is clean: the harness may gate releases"
+      ],
+      "sides": {
+        "a": {
+          "reader": "quay.io/tutors-sdk/tutors-reader:18.1.0",
+          "catalogue": "quay.io/tutors-sdk/tutors-catalogue:18.1.0",
+          "live": "quay.io/tutors-sdk/tutors-live:18.1.0",
+          "time": "quay.io/tutors-sdk/tutors-time:18.1.0"
+        },
+        "b": {
+          "reader": "quay.io/tutors-sdk/tutors-reader:18.1.0",
+          "catalogue": "quay.io/tutors-sdk/tutors-catalogue:18.1.0",
+          "live": "quay.io/tutors-sdk/tutors-live:18.1.0",
+          "time": "quay.io/tutors-sdk/tutors-time:18.1.0"
+        }
+      },
+      "harnessVersion": "1.69.0",
+      "runUrl": "https://github.com/tutors-sdk/tutors-release-harness/actions/runs/51758946396",
+      "score": {
+        "score": 100,
+        "grade": "A",
+        "normalness": "normal",
+        "manual": 0
+      },
+      "files": [
+        "2026-12-25T09-25-05Z-noise/report.json",
+        "2026-12-25T09-25-05Z-noise/report.md",
+        "2026-12-25T09-25-05Z-noise/report.html",
+        "2026-12-25T09-25-05Z-noise/scorecard.json",
+        "2026-12-25T09-25-05Z-noise/scorecard.md"
+      ]
+    },
+    {
+      "id": "2026-12-24T11-22-21Z-noise",
+      "mode": "noise",
+      "ranAt": "2026-12-24T11:22:21.951Z",
+      "verdict": "pass",
+      "reasons": [
+        "A/A is clean: the harness may gate releases"
+      ],
+      "sides": {
+        "a": {
+          "reader": "quay.io/tutors-sdk/tutors-reader:18.1.0",
+          "catalogue": "quay.io/tutors-sdk/tutors-catalogue:18.1.0",
+          "live": "quay.io/tutors-sdk/tutors-live:18.1.0",
+          "time": "quay.io/tutors-sdk/tutors-time:18.1.0"
+        },
+        "b": {
+          "reader": "quay.io/tutors-sdk/tutors-reader:18.1.0",
+          "catalogue": "quay.io/tutors-sdk/tutors-catalogue:18.1.0",
+          "live": "quay.io/tutors-sdk/tutors-live:18.1.0",
+          "time": "quay.io/tutors-sdk/tutors-time:18.1.0"
+        }
+      },
+      "harnessVersion": "1.69.0",
+      "runUrl": "https://github.com/tutors-sdk/tutors-release-harness/actions/runs/51570424787",
+      "score": {
+        "score": 100,
+        "grade": "A",
+        "normalness": "normal",
+        "manual": 0
+      },
+      "files": [
+        "2026-12-24T11-22-21Z-noise/report.json",
+        "2026-12-24T11-22-21Z-noise/report.md",
+        "2026-12-24T11-22-21Z-noise/report.html",
+        "2026-12-24T11-22-21Z-noise/scorecard.json",
+        "2026-12-24T11-22-21Z-noise/scorecard.md"
+      ]
+    },
+    {
+      "id": "2026-12-24T09-14-15Z-noise",
+      "mode": "noise",
+      "ranAt": "2026-12-24T09:14:15.723Z",
+      "verdict": "warn",
+      "reasons": [
+        "A/A produced 1 diff(s): the normaliser needs a mask for each, or the stack is not deterministic; the harness is advisory until this is 0"
+      ],
+      "sides": {
+        "a": {
+          "reader": "quay.io/tutors-sdk/tutors-reader:18.1.0",
+          "catalogue": "quay.io/tutors-sdk/tutors-catalogue:18.1.0",
+          "live": "quay.io/tutors-sdk/tutors-live:18.1.0",
+          "time": "quay.io/tutors-sdk/tutors-time:18.1.0"
+        },
+        "b": {
+          "reader": "quay.io/tutors-sdk/tutors-reader:18.1.0",
+          "catalogue": "quay.io/tutors-sdk/tutors-catalogue:18.1.0",
+          "live": "quay.io/tutors-sdk/tutors-live:18.1.0",
+          "time": "quay.io/tutors-sdk/tutors-time:18.1.0"
+        }
+      },
+      "harnessVersion": "1.69.0",
+      "runUrl": "https://github.com/tutors-sdk/tutors-release-harness/actions/runs/51548670563",
+      "score": {
+        "score": 95,
+        "grade": "A",
+        "normalness": "noisy",
+        "manual": 1
+      },
+      "files": [
+        "2026-12-24T09-14-15Z-noise/report.json",
+        "2026-12-24T09-14-15Z-noise/report.md",
+        "2026-12-24T09-14-15Z-noise/report.html",
+        "2026-12-24T09-14-15Z-noise/scorecard.json",
+        "2026-12-24T09-14-15Z-noise/scorecard.md"
+      ]
+    },
+    {
+      "id": "2026-12-23T09-10-37Z-noise",
+      "mode": "noise",
+      "ranAt": "2026-12-23T09:10:37.546Z",
+      "verdict": "pass",
+      "reasons": [
+        "A/A is clean: the harness may gate releases"
+      ],
+      "sides": {
+        "a": {
+          "reader": "quay.io/tutors-sdk/tutors-reader:18.1.0",
+          "catalogue": "quay.io/tutors-sdk/tutors-catalogue:18.1.0",
+          "live": "quay.io/tutors-sdk/tutors-live:18.1.0",
+          "time": "quay.io/tutors-sdk/tutors-time:18.1.0"
+        },
+        "b": {
+          "reader": "quay.io/tutors-sdk/tutors-reader:18.1.0",
+          "catalogue": "quay.io/tutors-sdk/tutors-catalogue:18.1.0",
+          "live": "quay.io/tutors-sdk/tutors-live:18.1.0",
+          "time": "quay.io/tutors-sdk/tutors-time:18.1.0"
+        }
+      },
+      "harnessVersion": "1.69.0",
+      "runUrl": "https://github.com/tutors-sdk/tutors-release-harness/actions/runs/51289552311",
+      "score": {
+        "score": 100,
+        "grade": "A",
+        "normalness": "normal",
+        "manual": 0
+      },
+      "files": [
+        "2026-12-23T09-10-37Z-noise/report.json",
+        "2026-12-23T09-10-37Z-noise/report.md",
+        "2026-12-23T09-10-37Z-noise/report.html",
+        "2026-12-23T09-10-37Z-noise/scorecard.json",
+        "2026-12-23T09-10-37Z-noise/scorecard.md"
+      ]
+    },
+    {
+      "id": "2026-12-22T09-20-58Z-noise",
+      "mode": "noise",
+      "ranAt": "2026-12-22T09:20:58.364Z",
+      "verdict": "pass",
+      "reasons": [
+        "A/A is clean: the harness may gate releases"
+      ],
+      "sides": {
+        "a": {
+          "reader": "quay.io/tutors-sdk/tutors-reader:18.0.0",
+          "catalogue": "quay.io/tutors-sdk/tutors-catalogue:18.0.0",
+          "live": "quay.io/tutors-sdk/tutors-live:18.0.0",
+          "time": "quay.io/tutors-sdk/tutors-time:18.0.0"
+        },
+        "b": {
+          "reader": "quay.io/tutors-sdk/tutors-reader:18.0.0",
+          "catalogue": "quay.io/tutors-sdk/tutors-catalogue:18.0.0",
+          "live": "quay.io/tutors-sdk/tutors-live:18.0.0",
+          "time": "quay.io/tutors-sdk/tutors-time:18.0.0"
+        }
+      },
+      "harnessVersion": "1.68.2",
+      "runUrl": "https://github.com/tutors-sdk/tutors-release-harness/actions/runs/51014750503",
+      "score": {
+        "score": 100,
+        "grade": "A",
+        "normalness": "normal",
+        "manual": 0
+      },
+      "files": [
+        "2026-12-22T09-20-58Z-noise/report.json",
+        "2026-12-22T09-20-58Z-noise/report.md",
+        "2026-12-22T09-20-58Z-noise/report.html",
+        "2026-12-22T09-20-58Z-noise/scorecard.json",
+        "2026-12-22T09-20-58Z-noise/scorecard.md"
+      ]
+    },
+    {
+      "id": "2026-12-21T09-18-01Z-noise",
+      "mode": "noise",
+      "ranAt": "2026-12-21T09:18:01.564Z",
+      "verdict": "pass",
+      "reasons": [
+        "A/A is clean: the harness may gate releases"
+      ],
+      "sides": {
+        "a": {
+          "reader": "quay.io/tutors-sdk/tutors-reader:18.0.0",
+          "catalogue": "quay.io/tutors-sdk/tutors-catalogue:18.0.0",
+          "live": "quay.io/tutors-sdk/tutors-live:18.0.0",
+          "time": "quay.io/tutors-sdk/tutors-time:18.0.0"
+        },
+        "b": {
+          "reader": "quay.io/tutors-sdk/tutors-reader:18.0.0",
+          "catalogue": "quay.io/tutors-sdk/tutors-catalogue:18.0.0",
+          "live": "quay.io/tutors-sdk/tutors-live:18.0.0",
+          "time": "quay.io/tutors-sdk/tutors-time:18.0.0"
+        }
+      },
+      "harnessVersion": "1.68.2",
+      "runUrl": "https://github.com/tutors-sdk/tutors-release-harness/actions/runs/50763534780",
+      "score": {
+        "score": 100,
+        "grade": "A",
+        "normalness": "normal",
+        "manual": 0
+      },
+      "files": [
+        "2026-12-21T09-18-01Z-noise/report.json",
+        "2026-12-21T09-18-01Z-noise/report.md",
+        "2026-12-21T09-18-01Z-noise/report.html",
+        "2026-12-21T09-18-01Z-noise/scorecard.json",
+        "2026-12-21T09-18-01Z-noise/scorecard.md"
+      ]
+    },
+    {
+      "id": "2026-12-20T08-31-56Z-noise",
+      "mode": "noise",
+      "ranAt": "2026-12-20T08:31:56.562Z",
+      "verdict": "pass",
+      "reasons": [
+        "A/A is clean: the harness may gate releases"
+      ],
+      "sides": {
+        "a": {
+          "reader": "quay.io/tutors-sdk/tutors-reader:18.0.0",
+          "catalogue": "quay.io/tutors-sdk/tutors-catalogue:18.0.0",
+          "live": "quay.io/tutors-sdk/tutors-live:18.0.0",
+          "time": "quay.io/tutors-sdk/tutors-time:18.0.0"
+        },
+        "b": {
+          "reader": "quay.io/tutors-sdk/tutors-reader:18.0.0",
+          "catalogue": "quay.io/tutors-sdk/tutors-catalogue:18.0.0",
+          "live": "quay.io/tutors-sdk/tutors-live:18.0.0",
+          "time": "quay.io/tutors-sdk/tutors-time:18.0.0"
+        }
+      },
+      "harnessVersion": "1.68.2",
+      "runUrl": "https://github.com/tutors-sdk/tutors-release-harness/actions/runs/50599411979",
+      "score": {
+        "score": 100,
+        "grade": "A",
+        "normalness": "normal",
+        "manual": 0
+      },
+      "files": [
+        "2026-12-20T08-31-56Z-noise/report.json",
+        "2026-12-20T08-31-56Z-noise/report.md",
+        "2026-12-20T08-31-56Z-noise/report.html",
+        "2026-12-20T08-31-56Z-noise/scorecard.json",
+        "2026-12-20T08-31-56Z-noise/scorecard.md"
+      ]
+    },
+    {
+      "id": "2026-12-19T08-19-34Z-noise",
+      "mode": "noise",
+      "ranAt": "2026-12-19T08:19:34.432Z",
+      "verdict": "pass",
+      "reasons": [
+        "A/A is clean: the harness may gate releases"
+      ],
+      "sides": {
+        "a": {
+          "reader": "quay.io/tutors-sdk/tutors-reader:18.0.0",
+          "catalogue": "quay.io/tutors-sdk/tutors-catalogue:18.0.0",
+          "live": "quay.io/tutors-sdk/tutors-live:18.0.0",
+          "time": "quay.io/tutors-sdk/tutors-time:18.0.0"
+        },
+        "b": {
+          "reader": "quay.io/tutors-sdk/tutors-reader:18.0.0",
+          "catalogue": "quay.io/tutors-sdk/tutors-catalogue:18.0.0",
+          "live": "quay.io/tutors-sdk/tutors-live:18.0.0",
+          "time": "quay.io/tutors-sdk/tutors-time:18.0.0"
+        }
+      },
+      "harnessVersion": "1.68.2",
+      "runUrl": "https://github.com/tutors-sdk/tutors-release-harness/actions/runs/50461846300",
+      "score": {
+        "score": 100,
+        "grade": "A",
+        "normalness": "normal",
+        "manual": 0
+      },
+      "files": [
+        "2026-12-19T08-19-34Z-noise/report.json",
+        "2026-12-19T08-19-34Z-noise/report.md",
+        "2026-12-19T08-19-34Z-noise/report.html",
+        "2026-12-19T08-19-34Z-noise/scorecard.json",
+        "2026-12-19T08-19-34Z-noise/scorecard.md"
+      ]
+    },
+    {
+      "id": "2026-12-18T08-36-59Z-noise",
+      "mode": "noise",
+      "ranAt": "2026-12-18T08:36:59.906Z",
+      "verdict": "pass",
+      "reasons": [
+        "A/A is clean: the harness may gate releases"
+      ],
+      "sides": {
+        "a": {
+          "reader": "quay.io/tutors-sdk/tutors-reader:18.0.0",
+          "catalogue": "quay.io/tutors-sdk/tutors-catalogue:18.0.0",
+          "live": "quay.io/tutors-sdk/tutors-live:18.0.0",
+          "time": "quay.io/tutors-sdk/tutors-time:18.0.0"
+        },
+        "b": {
+          "reader": "quay.io/tutors-sdk/tutors-reader:18.0.0",
+          "catalogue": "quay.io/tutors-sdk/tutors-catalogue:18.0.0",
+          "live": "quay.io/tutors-sdk/tutors-live:18.0.0",
+          "time": "quay.io/tutors-sdk/tutors-time:18.0.0"
+        }
+      },
+      "harnessVersion": "1.68.2",
+      "runUrl": "https://github.com/tutors-sdk/tutors-release-harness/actions/runs/50254108353",
+      "score": {
+        "score": 100,
+        "grade": "A",
+        "normalness": "normal",
+        "manual": 0
+      },
+      "files": [
+        "2026-12-18T08-36-59Z-noise/report.json",
+        "2026-12-18T08-36-59Z-noise/report.md",
+        "2026-12-18T08-36-59Z-noise/report.html",
+        "2026-12-18T08-36-59Z-noise/scorecard.json",
+        "2026-12-18T08-36-59Z-noise/scorecard.md"
+      ]
+    },
+    {
+      "id": "2026-12-17T08-48-42Z-noise",
+      "mode": "noise",
+      "ranAt": "2026-12-17T08:48:42.799Z",
+      "verdict": "pass",
+      "reasons": [
+        "A/A is clean: the harness may gate releases"
+      ],
+      "sides": {
+        "a": {
+          "reader": "quay.io/tutors-sdk/tutors-reader:18.0.0",
+          "catalogue": "quay.io/tutors-sdk/tutors-catalogue:18.0.0",
+          "live": "quay.io/tutors-sdk/tutors-live:18.0.0",
+          "time": "quay.io/tutors-sdk/tutors-time:18.0.0"
+        },
+        "b": {
+          "reader": "quay.io/tutors-sdk/tutors-reader:18.0.0",
+          "catalogue": "quay.io/tutors-sdk/tutors-catalogue:18.0.0",
+          "live": "quay.io/tutors-sdk/tutors-live:18.0.0",
+          "time": "quay.io/tutors-sdk/tutors-time:18.0.0"
+        }
+      },
+      "harnessVersion": "1.68.0",
+      "runUrl": "https://github.com/tutors-sdk/tutors-release-harness/actions/runs/50009317135",
+      "score": {
+        "score": 100,
+        "grade": "A",
+        "normalness": "normal",
+        "manual": 0
+      },
+      "files": [
+        "2026-12-17T08-48-42Z-noise/report.json",
+        "2026-12-17T08-48-42Z-noise/report.md",
+        "2026-12-17T08-48-42Z-noise/report.html",
+        "2026-12-17T08-48-42Z-noise/scorecard.json",
+        "2026-12-17T08-48-42Z-noise/scorecard.md"
+      ]
+    },
+    {
+      "id": "2026-12-16T01-13-39Z-noise",
+      "mode": "noise",
+      "ranAt": "2026-12-16T01:13:39.552Z",
+      "verdict": "pass",
+      "reasons": [
+        "A/A is clean: the harness may gate releases"
+      ],
+      "sides": {
+        "a": {
+          "reader": "quay.io/tutors-sdk/tutors-reader:18.0.0",
+          "catalogue": "quay.io/tutors-sdk/tutors-catalogue:18.0.0",
+          "live": "quay.io/tutors-sdk/tutors-live:18.0.0",
+          "time": "quay.io/tutors-sdk/tutors-time:18.0.0"
+        },
+        "b": {
+          "reader": "quay.io/tutors-sdk/tutors-reader:18.0.0",
+          "catalogue": "quay.io/tutors-sdk/tutors-catalogue:18.0.0",
+          "live": "quay.io/tutors-sdk/tutors-live:18.0.0",
+          "time": "quay.io/tutors-sdk/tutors-time:18.0.0"
+        }
+      },
+      "harnessVersion": "1.68.0",
+      "runUrl": "https://github.com/tutors-sdk/tutors-release-harness/actions/runs/49686689742",
+      "score": {
+        "score": 100,
+        "grade": "A",
+        "normalness": "normal",
+        "manual": 0
+      },
+      "files": [
+        "2026-12-16T01-13-39Z-noise/report.json",
+        "2026-12-16T01-13-39Z-noise/report.md",
+        "2026-12-16T01-13-39Z-noise/report.html",
+        "2026-12-16T01-13-39Z-noise/scorecard.json",
+        "2026-12-16T01-13-39Z-noise/scorecard.md"
+      ]
+    },
+    {
+      "id": "2026-12-15T09-31-19Z-noise",
+      "mode": "noise",
+      "ranAt": "2026-12-15T09:31:19.379Z",
+      "verdict": "pass",
+      "reasons": [
+        "A/A is clean: the harness may gate releases"
+      ],
+      "sides": {
+        "a": {
+          "reader": "quay.io/tutors-sdk/tutors-reader:18.0.0",
+          "catalogue": "quay.io/tutors-sdk/tutors-catalogue:18.0.0",
+          "live": "quay.io/tutors-sdk/tutors-live:18.0.0",
+          "time": "quay.io/tutors-sdk/tutors-time:18.0.0"
+        },
+        "b": {
+          "reader": "quay.io/tutors-sdk/tutors-reader:18.0.0",
+          "catalogue": "quay.io/tutors-sdk/tutors-catalogue:18.0.0",
+          "live": "quay.io/tutors-sdk/tutors-live:18.0.0",
+          "time": "quay.io/tutors-sdk/tutors-time:18.0.0"
+        }
+      },
+      "harnessVersion": "1.67.4",
+      "runUrl": "https://github.com/tutors-sdk/tutors-release-harness/actions/runs/49503701018",
+      "score": {
+        "score": 100,
+        "grade": "A",
+        "normalness": "normal",
+        "manual": 0
+      },
+      "files": [
+        "2026-12-15T09-31-19Z-noise/report.json",
+        "2026-12-15T09-31-19Z-noise/report.md",
+        "2026-12-15T09-31-19Z-noise/report.html",
+        "2026-12-15T09-31-19Z-noise/scorecard.json",
+        "2026-12-15T09-31-19Z-noise/scorecard.md"
+      ]
+    },
+    {
+      "id": "2026-12-14T22-08-41Z-noise",
+      "mode": "noise",
+      "ranAt": "2026-12-14T22:08:41.516Z",
+      "verdict": "warn",
+      "reasons": [
+        "A/A produced 10 diff(s): the normaliser needs a mask for each, or the stack is not deterministic; the harness is advisory until this is 0"
+      ],
+      "sides": {
+        "a": {
+          "reader": "quay.io/tutors-sdk/tutors-reader:18.0.0",
+          "catalogue": "quay.io/tutors-sdk/tutors-catalogue:18.0.0",
+          "live": "quay.io/tutors-sdk/tutors-live:18.0.0",
+          "time": "quay.io/tutors-sdk/tutors-time:18.0.0"
+        },
+        "b": {
+          "reader": "quay.io/tutors-sdk/tutors-reader:18.0.0",
+          "catalogue": "quay.io/tutors-sdk/tutors-catalogue:18.0.0",
+          "live": "quay.io/tutors-sdk/tutors-live:18.0.0",
+          "time": "quay.io/tutors-sdk/tutors-time:18.0.0"
+        }
+      },
+      "harnessVersion": "1.67.3",
+      "runUrl": "https://github.com/tutors-sdk/tutors-release-harness/actions/runs/49400186179",
+      "score": {
+        "score": 60,
+        "grade": "C",
+        "normalness": "noisy",
+        "manual": 5
+      },
+      "files": [
+        "2026-12-14T22-08-41Z-noise/report.json",
+        "2026-12-14T22-08-41Z-noise/report.md",
+        "2026-12-14T22-08-41Z-noise/report.html",
+        "2026-12-14T22-08-41Z-noise/scorecard.json",
+        "2026-12-14T22-08-41Z-noise/scorecard.md"
+      ]
+    }
+  ]
+}
