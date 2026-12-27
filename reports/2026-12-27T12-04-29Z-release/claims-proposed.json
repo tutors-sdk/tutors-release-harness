@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "ranAt": "2026-12-27T12:04:29.701Z",
+  "production": "18.1.0",
+  "candidate": "sha-316d8c3",
+  "claimsSha256": "481d0efe0c657e1822917d5e14fcadabe4295d359d5d273f8a3f5a764fe6b4ec",
+  "added": [
+    {
+      "artefact": "dom",
+      "scope": "{reader-auth:rule-0585-preferences-after-reload,time-auth:rule-0590-calendar-byday,time-auth:rule-0590-calendar-byweek,time-auth:rule-0590-medians,time-auth:rule-0591-lab-bylab,time-auth:rule-0591-lab-bystep,time-auth:rule-0591-learning-records,time-auth:rule-0591-student}",
+      "reason": "PR #721 (refactor: retire the Moodle sync, Time's Assignments report and the Moodle and Common Cartridge imports (dom, network, persistence, logs)) and PR #757 (build(deps): SvelteKit 3.1.1 to 3.5.3 (none) (sbom)) made them, traced by the code: dom: semantic DOM differs (+# −# lines at line #)",
+      "key": "dom: semantic DOM differs (+# −# lines at line #)",
+      "covers": 8,
+      "prs": [
+        "#721",
+        "#757"
+      ],
+      "how": "pinned"
+    },
+    {
+      "artefact": "sbom",
+      "scope": "*/{entities,parse5}",
+      "reason": "PR #757 (build(deps): SvelteKit 3.1.1 to 3.5.3 (none) (sbom)) made it, declared in the CHANGELOG line: sbom: package bumped",
+      "key": "sbom: package bumped",
+      "covers": 8,
+      "prs": [
+        "#757"
+      ],
+      "how": "declared"
+    },
+    {
+      "artefact": "screenshot",
+      "scope": "{reader:home,time-auth:rule-0590-calendar-byday,time-auth:rule-0590-calendar-byweek,time-auth:rule-0590-medians,time-auth:rule-0591-lab-bylab,time-auth:rule-0591-lab-bystep,time-auth:rule-0591-learning-records,time-auth:rule-0591-student}",
+      "reason": "PR #751 (fix(reader): keep locked cards readable and name View Online as drawn (axe, dom, screenshot)) and PR #721 (refactor: retire the Moodle sync, Time's Assignments report and the Moodle and Common Cartridge imports (dom, network, persistence, logs)) made them, traced by the code: screenshot: #% of pixels differ in #×# at (#, #) (threshold #%)",
+      "key": "screenshot: #% of pixels differ in #×# at (#, #) (threshold #%)",
+      "covers": 8,
+      "prs": [
+        "#751",
+        "#721"
+      ],
+      "how": "pinned"
+    },
+    {
+      "artefact": "focus",
+      "scope": "time-auth:rule-{0590-calendar-byday,0590-calendar-byweek,0590-medians,0591-lab-bylab,0591-lab-bystep,0591-learning-records,0591-student}",
+      "reason": "PR #721 (refactor: retire the Moodle sync, Time's Assignments report and the Moodle and Common Cartridge imports (dom, network, persistence, logs)) made it, traced by the code: focus: keyboard order changed (# stops on a, # on b)",
+      "key": "focus: keyboard order changed (# stops on a, # on b)",
+      "covers": 7,
+      "prs": [
+        "#721"
+      ],
+      "how": "pinned"
+    },
+    {
+      "artefact": "network",
+      "scope": "GET /_app/immutable/chunks/\\{\\{hash\\}\\}.js",
+      "reason": "PR #721 (refactor: retire the Moodle sync, Time's Assignments report and the Moodle and Common Cartridge imports (dom, network, persistence, logs)) made it, declared in the CHANGELOG line: network: GET {{asset}} requested #× on a, #× on b",
+      "key": "network: GET {{asset}} requested #× on a, #× on b",
+      "covers": 7,
+      "prs": [
+        "#721"
+      ],
+      "how": "declared"
+    }
+  ],
+  "removed": [],
+  "needsPerson": [
+    {
+      "key": "network: new request on b: GET {{asset}}",
+      "artefact": "network",
+      "covers": 1,
+      "why": "its narrowest scope would also cover 1 difference of another cause",
+      "scope": "GET /_app/immutable/assets/24.\\{\\{hash\\}\\}.css"
+    },
+    {
+      "key": "network: request no longer made on b: GET {{asset}}",
+      "artefact": "network",
+      "covers": 1,
+      "why": "its narrowest scope would also cover 1 difference of another cause",
+      "scope": "GET /_app/immutable/assets/24.\\{\\{hash\\}\\}.css"
+    }
+  ],
+  "changed": true
+}
