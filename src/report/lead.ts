@@ -185,7 +185,7 @@ function owedSentence(drafts: ClaimDraft[], code: (s: string) => string): string
   const declared = drafts.filter((d) => d.declaredBy);
   const owed = drafts.length - declared.length;
   const n = declared.length;
-  const ofDeclared = n ? `${n} of the ${drafts.length} drafts ${n === 1 ? "is" : "are"} declared in a PR's CHANGELOG line (${[...new Set(declared.map((d) => d.declaredBy!.pr))].join(", ")}) and ${n === 1 ? "carries" : "carry"} that line as the reason: nothing is owed on main, and the release author pastes ${n === 1 ? "it" : "them"} when the release is cut.${owed ? ` ${owed} ${owed === 1 ? "is" : "are"} owed.` : ""}` : "";
+  const ofDeclared = n ? `${n} of the ${drafts.length} drafts ${n === 1 ? "is" : "are"} declared in a PR's CHANGELOG line (${[...new Set(declared.map((d) => d.declaredBy!.pr))].join(", ")}) and ${n === 1 ? "carries" : "carry"} that line as the reason: nothing is owed on main, and release-please.yml writes ${n === 1 ? "it" : "them"} onto the release pull request.${owed ? ` ${owed} ${owed === 1 ? "is" : "are"} owed.` : ""}` : "";
   return `${ofDeclared ? `${ofDeclared} ` : ""}One draft claim per cause, its scope narrowed and checked against this forecast's unclaimed differences: together they cover all ${covered}${overlap ? `, and ${overlap} would also take differences of another cause` : ", and none takes another cause's"}. Paste them under ${code("claims:")} in ${code("release/claims.yaml")} and name the Rule that intends each (${code(`rule: "${DRAFT_RULE}"`)} is refused until you do), or drop ${code("rule")} and give the CHANGELOG entry as the reason, or fix the difference and drop its draft. On a forecast this takes the glance's place; the glance stays for release candidates.`;
 }
 

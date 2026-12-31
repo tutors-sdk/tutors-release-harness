@@ -4,7 +4,7 @@ import { changelogLineOf, declarationOf, hintOf } from "../src/changes/declares.
 import { explainGap, hintMismatches, ledgerSentence, mismatchWords, type LedgerRun } from "../src/changes/explain.ts";
 import { githubBodies, readBodies, readHeads, readTitles } from "../src/changes/github.ts";
 import type { Changes, PrRisk } from "../src/changes/signals.ts";
-import { gateWhy } from "../src/a3/model.ts";
+import { buildA3, gateWhy, type KeptRun } from "../src/a3/model.ts";
 import { draftClaims, draftsYaml } from "../src/claims/draft.ts";
 import { foldCauses } from "../src/report/causes.ts";
 import type { Hunk, RunReport } from "../src/types.ts";
@@ -97,7 +97,7 @@ describe("a difference its PR declared", () => {
     const e = explainGap(now, [before]);
     expect(e.contributed.rows).toMatchObject([{ prs: [{ pr: 505 }], pinned: true }]);
     const why = gateWhy({ verdict: "fail", reasons: [], report: now.report, stream: "main-preview" }, e)!;
-    expect(why).toBe("FAIL only because 6 differences are not claimed yet, and each is pinned on the PR that made it (#505: 4 declared, #505: 2 by its code): nothing is owed on main, and the release author claims them when the release is cut.");
+    expect(why).toBe("FAIL only because 6 differences are not claimed yet, and each is traced to the PR that made it (#505: 4 declared, #505: 2 by its code): nothing is owed on main, and release-please.yml writes these claims onto the release pull request.");
   });
 
   it("says the forecast fails on what no PR can be held to: two PRs whose files match alike stay one group", () => {
@@ -183,15 +183,23 @@ describe("PASS, explained (since 1.42.0)", () => {
     const { declaredPass } = await import("../src/changes/explain.ts");
     const now = { ...run(17, failing(report(today)), changes(nightly, fixed)) };
     expect(declaredPass(now.report, explainGap(now, [before]))).toBe(
-      "PASS, explained: all 6 differences no claim covers yet are declared in the CHANGELOG line of the PR that made them (#505: 6). Nothing is owed on main; the release author pastes the claims from those lines when the release is cut."
+      "PASS, explained: all 6 differences no claim covers yet are declared in the CHANGELOG line of the PR that made them (#505: 6). Nothing is owed on main: release-please.yml writes these claims onto the release pull request."
     );
+  });
+
+  it.each(["PASS", "FAIL"])("since 1.69.1 the A3 says PASS, explained beside its Gate when the kept confidence says %s", (gate) => {
+    const kept = (r: LedgerRun): KeptRun =>
+      ({ ...r, stream: "main-preview", dir: r.id, harnessVersion: "1.69.0", verdict: r.report!.verdict ?? "pass", reasons: r.report!.reasons ?? [], sides: r.report!.sides, confidence: { gate, rcs: null, band: null, glance: [], dimensions: [], run: { reports: {} } } }) as unknown as KeptRun;
+    const now = run(17, failing(report(today)), changes(...[nightly, a11y].map((p) => ({ ...p, deductions: [] }))));
+    const { score } = buildA3({ now: new Date("2026-10-17T08:00:00Z"), harness: "1.69.1", runs: [kept(before), kept(now)], kaizen: [] });
+    expect(score).toMatchObject({ gate: "PASS", why: expect.stringMatching(/^PASS, explained: all 6 differences .* traced to the PR that made them/) });
   });
 
   it("since 1.59.0 passes what the PR's code pins on it too, with the hint it missed as a warning", async () => {
     const { declaredPass } = await import("../src/changes/explain.ts");
     const partly = run(17, failing(report(today)), changes(nightly, a11y));
     expect(declaredPass(partly.report, explainGap(partly, [before]))).toBe(
-      "PASS, explained: all 6 differences no claim covers yet are pinned on the PR that made them, declared in its CHANGELOG line (#505: 4) or traced by its code (#505: 2). Nothing is owed on main; the release author pastes the claims when the release is cut. Warning: 1 PR's hint leaves out what its code moved (#505 says (axe, dom); its code also moved focus (2)); fix the title so the release's changelog says so."
+      "PASS, explained: all 6 differences no claim covers yet are traced to the PR that made them, declared in its CHANGELOG line (#505: 4) or traced by its code (#505: 2). Nothing is owed on main: release-please.yml writes these claims onto the release pull request. Warning: 1 PR's hint leaves out what its code moved (#505 says (axe, dom); its code also moved focus (2)); fix the title so the release's changelog says so."
     );
   });
 
@@ -242,7 +250,7 @@ describe("PASS, explained (since 1.42.0)", () => {
       const { declaredPass } = await import("../src/changes/explain.ts");
       const now = at171(today, [shippedClaim, unnamed, named], [nightly, fixed]);
       expect(declaredPass(now.report, explainGap(now, [old, before]))).toBe(
-        "PASS, explained: all 6 differences no claim covers yet are declared in the CHANGELOG line of the PR that made them (#505: 6). Nothing is owed on main; the release author pastes the claims from those lines when the release is cut. 3 claims (2 seen matching beside 17.0.0; 1 naming only PRs merged before it (#541)) matched nothing because 17.1.0 already ships what they claim: archive them from release/claims.yaml."
+        "PASS, explained: all 6 differences no claim covers yet are declared in the CHANGELOG line of the PR that made them (#505: 6). Nothing is owed on main: release-please.yml writes these claims onto the release pull request. 3 claims (2 seen matching beside 17.0.0; 1 naming only PRs merged before it (#541)) matched nothing because 17.1.0 already ships what they claim: archive them from release/claims.yaml."
       );
       const tidy = at171([], [shippedClaim], []);
       expect(declaredPass(tidy.report, explainGap(tidy, [old]))).toBe(
