@@ -399,19 +399,19 @@ export function gateWhy(run: Pick<KeptRun, "verdict" | "reasons" | "report"> & {
   const pinned = e ? pinnedHunks(e) : 0;
   if (run.verdict === "fail" && unclaimed.length && pinned) {
     const forecast = run.stream === "main-preview";
-    const then = forecast ? "nothing is owed on main, and the release author claims them when the release is cut" : "claim each in release/claims.yaml";
+    const then = forecast ? "nothing is owed on main, and release-please.yml writes these claims onto the release pull request" : "claim each in release/claims.yaml";
     const held = declared + pinned;
     const by = [...(e!.declared?.rows ?? []).map((r) => `${prWords([r.pr])}: ${r.hunks} declared`), ...e!.contributed.rows.filter((r) => r.pinned).map((r) => `${prWords([r.prs[0]!])}: ${r.hunks} by its code`)].join(", ");
     // Since 1.62.0: stale claims nobody saw ship fail a forecast whose every difference is pinned; say so, not "only".
     const stale = (run.report?.compare?.staleClaims?.length ?? 0) - (e!.shipped?.length ?? 0);
-    if (held >= unclaimed.length && stale > 0) return `FAIL because ${plural(stale, "claim")} matched nothing and no kept run saw ${stale === 1 ? "it" : "them"} ship: remove ${stale === 1 ? "it" : "them"} from release/claims.yaml, or make the difference ${stale === 1 ? "it claims" : "they claim"}. Every unclaimed difference is pinned on the PR that made it (${by}): ${then}.`;
-    if (held >= unclaimed.length) return `FAIL only because ${plural(held, "difference")} ${held === 1 ? "is" : "are"} not claimed yet, and each is pinned on the PR that made it (${by}): ${then}.`;
-    return `FAIL because ${unclaimed.length - held === 1 ? "1 difference has" : `${unclaimed.length - held} differences have`} no claim and no PR its code or its CHANGELOG line pins it on. The other ${held} ${held === 1 ? "is" : "are"} pinned on the PR that made ${held === 1 ? "it" : "them"} (${by}): ${then}. A Rule that claims the rest, or a fix on main, turns this to PASS; the gap below says where each came from.`;
+    if (held >= unclaimed.length && stale > 0) return `FAIL because ${plural(stale, "claim")} matched nothing and no kept run saw ${stale === 1 ? "it" : "them"} ship: remove ${stale === 1 ? "it" : "them"} from release/claims.yaml, or make the difference ${stale === 1 ? "it claims" : "they claim"}. Every unclaimed difference is traced to the PR that made it (${by}): ${then}.`;
+    if (held >= unclaimed.length) return `FAIL only because ${plural(held, "difference")} ${held === 1 ? "is" : "are"} not claimed yet, and each is traced to the PR that made it (${by}): ${then}.`;
+    return `FAIL because ${unclaimed.length - held === 1 ? "1 difference has" : `${unclaimed.length - held} differences have`} no claim and no PR its code or its CHANGELOG line traces it to. The other ${held} ${held === 1 ? "is" : "are"} traced to the PR that made ${held === 1 ? "it" : "them"} (${by}): ${then}. A Rule that claims the rest, or a fix on main, turns this to PASS; the gap below says where each came from.`;
   }
   if (run.verdict === "fail" && unclaimed.length && declared) {
     const by = e!.declared!.rows.map((r) => `${prWords([r.pr])}: ${r.hunks}`).join(", ");
     const forecast = run.stream === "main-preview";
-    const then = forecast ? "nothing is owed on main, and the release author claims them from those lines when the release is cut" : "copy each line into release/claims.yaml as its claim";
+    const then = forecast ? "nothing is owed on main, and release-please.yml writes these claims onto the release pull request" : "copy each line into release/claims.yaml as its claim";
     if (declared >= unclaimed.length) return `FAIL only because ${plural(declared, "difference")} ${declared === 1 ? "is" : "are"} not claimed yet, and each is declared in its PR's CHANGELOG line (${by}): ${then}.`;
     const missed = e!.contributed.rows.filter((r) => r.missed?.length).map(missedWords);
     return `FAIL because ${unclaimed.length - declared === 1 ? "1 difference has" : `${unclaimed.length - declared} differences have`} no claim and no PR declared ${unclaimed.length - declared === 1 ? "it" : "them"}${missed.length ? ` (${missed.join("; ")})` : ""}. The other ${declared} ${declared === 1 ? "is" : "are"} declared in its PR's CHANGELOG line (${by}): ${then}. A CHANGELOG line that names what moved, a Rule that claims it, or a fix on main turns this to PASS; the gap below says where each came from.`;
@@ -902,11 +902,13 @@ export function buildA3(i: A3Inputs): A3 {
     // Since 1.42.0: a forecast whose every unclaimed difference its PR declared passes, with the explanation. A
     // confidence.json kept before 1.42.0 still says FAIL; the same reading turns it here.
     const passed = subject.report ? declaredPass(subject.report, gap.explanation) : undefined;
-    if (passed && score.gate.startsWith("FAIL")) {
+    // A kept forecast that already says PASS needs the same sentence: gateWhy reads the raw report, which still says fail.
+    if (passed && /^(FAIL|PASS)/.test(score.gate)) {
+      const turned = score.gate.startsWith("FAIL");
       score.gate = "PASS";
       score.why = passed;
       score.note = passed;
-      gap = gapOf(i.runs, subject, score.gate);
+      if (turned) gap = gapOf(i.runs, subject, score.gate);
     }
   }
   // Beside the same production only: a new release moves production's own limits.

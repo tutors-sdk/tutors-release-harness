@@ -468,8 +468,8 @@ export const mismatchWords = (m: HintMismatch): string =>
  * PASS, explained (since 1.42.0): a forecast whose only reason to fail is unclaimed differences, every one of them
  * declared in the CHANGELOG line of the PR that made it, passes. Since 1.59.0 a difference its PR's code pins on it
  * (`pinned`) counts the same: the gate reads the code, and a hint that leaves an artefact out is a warning
- * (`hintMismatches`). The sentence says so and names the PRs; the release author still pastes the claims when the
- * release is cut, and a release candidate still needs them.
+ * (`hintMismatches`). The sentence says so and names the PRs; the monorepo's release-please.yml writes
+ * the forecast's proposed claims onto the release pull request, and a release candidate still needs them.
  * Since 1.62.0 a stale claim production already ships (`shippedClaims`) is no reason to fail either: the sentence asks
  * for it to be archived.
  * Undefined for anything else: a release candidate, another reason to fail, a stale claim nobody saw ship, or one
@@ -493,10 +493,10 @@ export function declaredPass(run: Pick<RunReport, "verdict" | "reasons" | "sides
   if (!unclaimed) return `PASS, explained: every difference is claimed.${archive}`;
   const by = e.declared?.rows.map((r) => `${prWords([r.pr])}: ${r.hunks}`).join(", ") ?? "";
   const all = unclaimed === 1 ? "the 1 difference no claim covers yet is" : `all ${unclaimed} differences no claim covers yet are`;
-  if (!pinned) return `PASS, explained: ${all} declared in the CHANGELOG line of the PR that made ${unclaimed === 1 ? "it" : "them"} (${by}). Nothing is owed on main; the release author pastes the claims from those lines when the release is cut.${archive}`;
+  if (!pinned) return `PASS, explained: ${all} declared in the CHANGELOG line of the PR that made ${unclaimed === 1 ? "it" : "them"} (${by}). Nothing is owed on main: release-please.yml writes these claims onto the release pull request.${archive}`;
   const traced = e.contributed.rows.filter((r) => r.pinned).map((r) => `${prWords([r.prs[0]!])}: ${r.hunks}`).join(", ");
   const ways = [declared ? `declared in its CHANGELOG line (${by})` : "", `traced by its code (${traced})`].filter(Boolean).join(" or ");
   const off = hintMismatches(e);
   const warn = off.length ? ` Warning: ${off.length === 1 ? "1 PR's hint leaves" : `${off.length} PRs' hints leave`} out what its code moved (${off.map(mismatchWords).join("; ")}); fix the title so the release's changelog says so.` : "";
-  return `PASS, explained: ${all} pinned on the PR that made ${unclaimed === 1 ? "it" : "them"}, ${ways}. Nothing is owed on main; the release author pastes the claims when the release is cut.${archive}${warn}`;
+  return `PASS, explained: ${all} traced to the PR that made ${unclaimed === 1 ? "it" : "them"}, ${ways}. Nothing is owed on main: release-please.yml writes these claims onto the release pull request.${archive}${warn}`;
 }

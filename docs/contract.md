@@ -1,6 +1,6 @@
 # The integration contract
 
-Contract version: `1.69.0`
+Contract version: `1.69.1`
 
 This is what `tutors-sdk/tutors-mono-repo` (or anything else) may build
 against. Everything here is derived from the code, and
@@ -1523,7 +1523,7 @@ more than eight PRs could have made it, with the best file matches named as susp
 counted as theirs). Since 1.41.0 a contributed difference whose PR **declared** it, its title or the
 CHANGELOG line in its body naming the difference's artefact in a trailing parenthesis as the monorepo's
 CONTRIBUTING.md asks (`(axe, dom)`), is its own row, **declared by its PR** (`gap.explanation.declared`):
-the release author turns that line into the claim when the release is cut, so nothing is owed on main. A
+the monorepo's release-please.yml writes the claim onto the release pull request, so nothing is owed on main. A
 contributed row whose PR wrote a CHANGELOG line that does not name what moved carries that PR in `missed`,
 and the Gate's sentence (`score.why`) says which line missed which artefact. `gap.sentence` is the ledger in one line ("1110 differences: claims explain 698;
 #466 most likely contributed 195; …; 148 unexplained"), and the first fact line carries both. When the
@@ -2245,6 +2245,13 @@ tag found. A reader that names a commit none of these match is drift too, and th
 runs it in a `production` job before the A/A, and Main to RC through `harness preview resolve`.
 
 ## Changes
+
+### 1.69.1 (patch; the A3 no longer says FAIL under a PASS)
+
+The release note is [releases/1.69.1.md](releases/1.69.1.md). A patch: on the A3, a forecast kept as PASS, explained keeps that
+sentence beside its Gate; it showed "FAIL only because ..." from the raw report. The sentences say a difference is "traced to" its PR,
+not "pinned on" it, and that release-please.yml writes the claims onto the release pull request. The Gate's rules, verdicts and exit
+codes are unchanged.
 
 ### 1.69.0 (minor; the score asks for what the mono-repo asks for)
 
