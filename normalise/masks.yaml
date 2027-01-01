@@ -188,6 +188,17 @@ masks:
       commit on different machines — request different file names. What is compared instead is how many
       chunks and stylesheets each page loads and their statuses; a bundle that grows or splits still shows.
 
+  - id: csp-inline-script-hash
+    artefact: headers
+    pattern: "'sha256-[A-Za-z0-9+/]{43}='"
+    replace: "'{{inline script hash}}'"
+    reason: >-
+      SvelteKit names a page's inline start script in Content-Security-Policy by its SHA-256. That script
+      holds the names of the build's chunks, so the hash differs between any two builds, as the chunk names
+      do (hashed-assets). Only the 44 characters are rewritten: the directives, their sources and how many
+      hashes there are still compare, and a script the policy does not allow shows as a console error.
+      First sent by tutors-mono-repo PR 838.
+
   - id: footer-tutors-version
     artefact: [dom, focus]
     pattern: "(Tutors v:\\s*)\\d+\\.\\d+\\.\\d+(?:[-+][0-9A-Za-z.+-]+)?"

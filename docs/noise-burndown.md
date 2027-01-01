@@ -369,6 +369,16 @@ sign-in and the identity stub echoes it, as GitHub does. It is a CSRF nonce, so 
 Masked in 1.35.2, in its own PR: `oauth-callback-state` rewrites only the state value on the
 GitHub callback. Mask count 27 → 28, of the review limit of 40.
 
+### The inline script's hash in Content-Security-Policy
+
+*Shows as* a `headers` difference on `content-security-policy` on every page, in every release comparison.
+
+From tutors-mono-repo PR 838 the apps send a policy that names SvelteKit's inline start script by its
+SHA-256. The script lists the build's chunks, so the hash changes with every build. Masked in 1.69.3, in
+its own PR, before the first release that sends the header: `csp-inline-script-hash` rewrites only the
+hash. A source added or removed, a directive changed, or another hash in the policy still compares. Mask
+count 29 → 30, of the review limit of 40.
+
 ### An HTTP/2 reset on the reference course's video
 
 *Shows as* a `console` hunk `error: Failed to load resource: net::ERR_HTTP2_PROTOCOL_ERROR:
