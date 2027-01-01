@@ -2,6 +2,48 @@
   "schemaVersion": 1,
   "runs": [
     {
+      "id": "2027-01-01T17-31-09Z-release",
+      "mode": "release",
+      "ranAt": "2027-01-01T17:31:09.743Z",
+      "verdict": "fail",
+      "reasons": [
+        "24 unclaimed diff(s)"
+      ],
+      "sides": {
+        "a": {
+          "reader": "quay.io/tutors-sdk/tutors-reader:18.1.0@sha256:dc1a87f887f56ab77ecfb447f9c76d815d71277603123b1dd44d9588e7aa5dd8",
+          "catalogue": "quay.io/tutors-sdk/tutors-catalogue:18.1.0@sha256:56d1a1f56e702537bf60a56c97da24e5ea9ef189f4a9193b31ef3dfed7bd6670",
+          "live": "quay.io/tutors-sdk/tutors-live:18.1.0@sha256:f6413c95268256a849c7623187b12ad12c99129aa8ebfddf1d11f7b15234ac72",
+          "time": "quay.io/tutors-sdk/tutors-time:18.1.0@sha256:3090d51571fdb05c2c37fae800514a6fbd57c3ed7f07f095e3efeacdd161e8c5"
+        },
+        "b": {
+          "reader": "quay.io/tutors-sdk/tutors-reader:18.2.0-rc.1@sha256:a0c32e3827422bf52cda381528c77576bb16b794cdf173f4801ddce8c0ad11a8",
+          "catalogue": "quay.io/tutors-sdk/tutors-catalogue:18.2.0-rc.1@sha256:c79fdf37c4e5c0c61414c3fc24d9c8b802f6549906ba6da96184129954eb7513",
+          "live": "quay.io/tutors-sdk/tutors-live:18.2.0-rc.1@sha256:433139369e7a820cdba76779317814a83064f72899cbff79f59602f3e8345cd3",
+          "time": "quay.io/tutors-sdk/tutors-time:18.2.0-rc.1@sha256:2ec377c02a647ad0bc15e1efb82fd9260a3e95c9fa4ec864133455d10f931cb6"
+        }
+      },
+      "harnessVersion": "1.69.3",
+      "runUrl": "https://github.com/tutors-sdk/tutors-release-harness/actions/runs/53170538225",
+      "score": {
+        "score": 40,
+        "grade": "D",
+        "normalness": "normal",
+        "manual": 5
+      },
+      "delta": {
+        "baseline": "18.1.0",
+        "against": null
+      },
+      "files": [
+        "2027-01-01T17-31-09Z-release/report.json",
+        "2027-01-01T17-31-09Z-release/report.md",
+        "2027-01-01T17-31-09Z-release/report.html",
+        "2027-01-01T17-31-09Z-release/scorecard.json",
+        "2027-01-01T17-31-09Z-release/scorecard.md"
+      ]
+    },
+    {
       "id": "2026-12-22T10-06-45Z-release",
       "mode": "release",
       "ranAt": "2026-12-22T10:06:45.990Z",

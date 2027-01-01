@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "mode": "release",
+  "ranAt": "2027-01-01T17:31:09.743Z",
+  "verdict": "fail",
+  "score": 40,
+  "grade": "D",
+  "deductions": [
+    {
+      "points": 60,
+      "why": "24 diff(s) no claim covers"
+    }
+  ],
+  "normalness": {
+    "state": "normal",
+    "source": "noise-status",
+    "hunks": 0,
+    "ranAt": "2027-01-01T10:12:29.791Z"
+  },
+  "rules": [
+    {
+      "rule": null,
+      "hunks": 24,
+      "artefacts": [
+        "screenshot",
+        "sbom"
+      ],
+      "scopes": [
+        "/course/localhost:8080",
+        "/topic/localhost:8080/unit-1/topic-01",
+        "/lab/localhost:8080/unit-1/topic-01/book-lab-01",
+        "/lab/localhost:8080/unit-1/topic-01/book-lab-01/Step-01",
+        "/",
+        "/course/harness-fixture",
+        "/topic/harness-fixture/unit-1/topic-01",
+        "/lab/reference-course/topic-07-reference/book-a",
+        "/course/harness-rules",
+        "/lab/harness-fixture/unit-1/topic-01/book-lab-01",
+        "/lab/harness-fixture/unit-1/topic-01/book-lab-01/Step-01",
+        "/lab/harness-fixture/unit-1/topic-01/book-lab-01/Setup",
+        "/notebook/harness-rules/unit-1/topic-01/notebook-01",
+        "reader/tutors-reader",
+        "catalogue/tutors-catalogue",
+        "live/tutors-live",
+        "time/tutors-time"
+      ],
+      "prs": [],
+      "status": "unclaimed"
+    },
+    {
+      "rule": null,
+      "title": "CHANGELOG: fix(reader): [security] serve the whiteboard's scripts from the reader (#836)",
+      "hunks": 13,
+      "artefacts": [
+        "network"
+      ],
+      "scopes": [
+        "/whiteboard/harness-rules/unit-1/topic-01/whiteboard-01"
+      ],
+      "prs": [],
+      "status": "changelog"
+    },
+    {
+      "rule": null,
+      "title": "PR #721 (refactor: retire the Moodle sync, Time's Assignments report and the Moodle and Common Cartridge imports (dom, network, persistence, logs)) and PR #757 (build(deps): SvelteKit 3.1.1 to 3.5.3 (none) (sbom)) made them, traced by the code: dom: semantic DOM differs (+# −# lines at line #)",
+      "hunks": 8,
+      "artefacts": [
+        "dom"
+      ],
+      "scopes": [
+        "/harness-rules/medians",
+        "/harness-rules/calendar/byweek",
+        "/harness-rules/calendar/byday",
+        "/harness-rules/lab/bylab",
+        "/harness-rules/lab/bystep",
+        "/harness-rules/lab/learning-records",
+        "/harness-rules/harness-quiet",
+        "/course/harness-rules"
+      ],
+      "prs": [
+        721,
+        757
+      ],
+      "status": "changelog"
+    },
+    {
+      "rule": null,
+      "title": "PR #757 (build(deps): SvelteKit 3.1.1 to 3.5.3 (none) (sbom)) made it, declared in the CHANGELOG line: sbom: package bumped",
+      "hunks": 8,
+      "artefacts": [
+        "sbom"
+      ],
+      "scopes": [
+        "reader/entities",
+        "reader/parse5",
+        "catalogue/entities",
+        "catalogue/parse5",
+        "live/entities",
+        "live/parse5",
+        "time/entities",
+        "time/parse5"
+      ],
+      "prs": [
+        757
+      ],
+      "status": "changelog"
+    },
+    {
+      "rule": null,
+      "title": "PR #721 (refactor: retire the Moodle sync, Time's Assignments report and the Moodle and Common Cartridge imports (dom, network, persistence, logs)) made it, traced by the code: screenshot: #% of pixels differ in #×# at (#, #) (threshold #%)",
+      "hunks": 7,
+      "artefacts": [
+        "screenshot"
+      ],
+      "scopes": [
+        "/harness-rules/medians",
+        "/harness-rules/calendar/byweek",
+        "/harness-rules/calendar/byday",
+        "/harness-rules/lab/bylab",
+        "/harness-rules/lab/bystep",
+        "/harness-rules/lab/learning-records",
+        "/harness-rules/harness-quiet"
+      ],
+      "prs": [
+        721
+      ],
+      "status": "changelog"
+    },
+    {
+      "rule": null,
+      "title": "PR #721 (refactor: retire the Moodle sync, Time's Assignments report and the Moodle and Common Cartridge imports (dom, network, persistence, logs)) made it, declared in the CHANGELOG line: network: GET {{asset}} requested #× on a, #× on b",
+      "hunks": 7,
+      "artefacts": [
+        "network"
+      ],
+      "scopes": [
+        "/harness-rules/medians",
+        "/harness-rules/calendar/byweek",
+        "/harness-rules/calendar/byday",
+        "/harness-rules/lab/bylab",
+        "/harness-rules/lab/bystep",
+        "/harness-rules/lab/learning-records",
+        "/harness-rules/harness-quiet"
+      ],
+      "prs": [
+        721
+      ],
+      "status": "changelog"
+    },
+    {
+      "rule": null,
+      "title": "PR #721 (refactor: retire the Moodle sync, Time's Assignments report and the Moodle and Common Cartridge imports (dom, network, persistence, logs)) made it, traced by the code: focus: keyboard order changed (# stops on a, # on b)",
+      "hunks": 7,
+      "artefacts": [
+        "focus"
+      ],
+      "scopes": [
+        "/harness-rules/medians",
+        "/harness-rules/calendar/byweek",
+        "/harness-rules/calendar/byday",
+        "/harness-rules/lab/bylab",
+        "/harness-rules/lab/bystep",
+        "/harness-rules/lab/learning-records",
+        "/harness-rules/harness-quiet"
+      ],
+      "prs": [
+        721
+      ],
+      "status": "changelog"
+    }
+  ],
+  "manual": [
+    {
+      "scope": "/course/harness-rules",
+      "path": "/course/harness-rules",
+      "artefacts": [
+        "screenshot",
+        "dom"
+      ],
+      "hunks": 5,
+      "why": "moved and no claim covers it"
+    },
+    {
+      "scope": "/course/harness-fixture",
+      "path": "/course/harness-fixture",
+      "artefacts": [
+        "screenshot"
+      ],
+      "hunks": 4,
+      "why": "moved and no claim covers it"
+    },
+    {
+      "scope": "/",
+      "path": "/",
+      "artefacts": [
+        "screenshot"
+      ],
+      "hunks": 2,
+      "why": "moved and no claim covers it"
+    },
+    {
+      "scope": "/course/localhost:8080",
+      "path": "/course/localhost:8080",
+      "artefacts": [
+        "screenshot"
+      ],
+      "hunks": 1,
+      "why": "moved and no claim covers it"
+    },
+    {
+      "scope": "/lab/harness-fixture/unit-1/topic-01/book-lab-01",
+      "path": "/lab/harness-fixture/unit-1/topic-01/book-lab-01",
+      "artefacts": [
+        "screenshot"
+      ],
+      "hunks": 1,
+      "why": "moved and no claim covers it"
+    }
+  ]
+}
