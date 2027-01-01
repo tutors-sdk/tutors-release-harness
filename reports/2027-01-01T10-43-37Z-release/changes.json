@@ -1,0 +1,3210 @@
+{
+  "schemaVersion": 1,
+  "a": "18.1.0",
+  "b": "0d4e5cb45c8f235e66d17f0acdb8f11837c02df2",
+  "refs": {
+    "a": "v18.1.0",
+    "b": "0d4e5cb45c8f235e66d17f0acdb8f11837c02df2"
+  },
+  "version": "0d4e5cb45c8f235e66d17f0acdb8f11837c02df2",
+  "repo": "tutors-sdk/tutors-mono-repo",
+  "history": {
+    "asked": 6,
+    "releases": [
+      {
+        "from": "v18.0.0",
+        "to": "v18.1.0"
+      },
+      {
+        "from": "v17.1.0",
+        "to": "v18.0.0"
+      },
+      {
+        "from": "v17.0.0",
+        "to": "v17.1.0"
+      },
+      {
+        "from": "v16.2.2",
+        "to": "v17.0.0"
+      },
+      {
+        "from": "v16.2.1",
+        "to": "v16.2.2"
+      },
+      {
+        "from": "v16.2.0",
+        "to": "v16.2.1"
+      }
+    ]
+  },
+  "score": 4,
+  "lost": 96,
+  "floorBreached": true,
+  "prs": [
+    {
+      "pr": 742,
+      "sha": "5042b993fc5f5b1b1638be62a11a9b81199431ac",
+      "title": "deploy: pin production to 18.1.0",
+      "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/742",
+      "direct": false,
+      "release": false,
+      "author": "tutors-sdk-release[bot]",
+      "firstContribution": false,
+      "files": [
+        "operate/deploy/k8s/overlays/catalogue/kustomization.yaml",
+        "operate/deploy/k8s/overlays/live/kustomization.yaml",
+        "operate/deploy/k8s/overlays/reader/kustomization.yaml",
+        "operate/deploy/k8s/overlays/time/kustomization.yaml",
+        "release/claims.yaml",
+        "release/claims/18.1.0.yaml",
+        "release/deployed.json"
+      ],
+      "churn": 223,
+      "hotspotsTouched": [],
+      "testDelta": {
+        "production": 0,
+        "tests": 0,
+        "ratio": null,
+        "packages": []
+      },
+      "reviewed": true,
+      "points": 0,
+      "deductions": []
+    },
+    {
+      "pr": 667,
+      "sha": "040362944f0d31128eb46526e5c1d650bb38e1b5",
+      "title": "feat(i18n): add Hindi (hi) locale",
+      "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/667",
+      "direct": false,
+      "release": false,
+      "author": "Pushkar Panwar",
+      "firstContribution": true,
+      "files": [
+        "CHANGELOG.md",
+        "src/apps/reader/tests/e2e/preferences-and-themes.spec.ts",
+        "src/platform/i18n/src/index.ts",
+        "src/platform/i18n/src/messages/hi.ts",
+        "src/ui/navigation/src/layout/LanguageSwitcher.svelte",
+        "tests/architecture/known-portability.txt",
+        "tests/bdd/features/developer/i18n-localisation.feature",
+        "tests/bdd/features/ui/preferences-and-themes.feature",
+        "tests/bdd/steps/developer/i18n-localisation.steps.ts",
+        "tests/mutation/nightly-mutation-floors.json"
+      ],
+      "churn": 541,
+      "hotspotsTouched": [],
+      "testDelta": {
+        "production": 514,
+        "tests": 23,
+        "ratio": 0.04,
+        "packages": [
+          {
+            "package": "packages/svelte/ui-navigators",
+            "production": 2,
+            "tests": 21,
+            "ratio": 10.5
+          },
+          {
+            "package": "packages/svelte/utils",
+            "production": 512,
+            "tests": 21,
+            "ratio": 0.04
+          }
+        ]
+      },
+      "reviewed": true,
+      "points": 10,
+      "deductions": [
+        {
+          "points": 10,
+          "rule": "tests",
+          "why": "PR #667, a first contribution, changed 512 production lines in packages/svelte/utils with 21 test lines (0.04): below 0.2",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/667/files#diff-d293558b6bddc4ad33ea331b00d22519b4de06ddca428343986bb65f8c19c985",
+          "file": "src/platform/i18n/src/messages/hi.ts",
+          "pr": 667,
+          "author": "Pushkar Panwar"
+        }
+      ]
+    },
+    {
+      "pr": 749,
+      "sha": "4df6aa69fecb2d80b4b04a0a0d5e0daf6b36fb90",
+      "title": "fix(deps): parse5 8.1.1 for CVE-2026-133245 (sbom, vulns)",
+      "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/749",
+      "direct": false,
+      "release": false,
+      "author": "Leigh Griffin",
+      "firstContribution": false,
+      "files": [
+        "CHANGELOG.md",
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml"
+      ],
+      "churn": 23,
+      "hotspotsTouched": [],
+      "testDelta": {
+        "production": 0,
+        "tests": 0,
+        "ratio": null,
+        "packages": []
+      },
+      "reviewed": true,
+      "points": 0,
+      "deductions": [],
+      "declares": {
+        "artefacts": [
+          "sbom",
+          "vulns"
+        ],
+        "entry": "fix(deps): parse5 8.1.1 for CVE-2026-133245",
+        "source": "title"
+      }
+    },
+    {
+      "pr": 757,
+      "sha": "978d42de837a4b60ef727cb6be03499f14705f73",
+      "title": "build(deps): SvelteKit 3.1.1 to 3.5.3 (none) (sbom)",
+      "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/757",
+      "direct": false,
+      "release": false,
+      "author": "Leigh Griffin",
+      "firstContribution": false,
+      "files": [
+        "CHANGELOG.md",
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml",
+        "src/apps/catalogue/package.json",
+        "src/apps/live/package.json",
+        "src/apps/reader/package.json",
+        "src/apps/time/package.json",
+        "src/apps/validator/package.json",
+        "src/platform/app-config/package.json"
+      ],
+      "churn": 141,
+      "hotspotsTouched": [],
+      "testDelta": {
+        "production": 0,
+        "tests": 0,
+        "ratio": null,
+        "packages": []
+      },
+      "reviewed": true,
+      "points": 0,
+      "deductions": [],
+      "declares": {
+        "artefacts": [
+          "sbom"
+        ],
+        "entry": "build(deps): SvelteKit 3.1.1 to 3.5.3 (none)",
+        "source": "title"
+      }
+    },
+    {
+      "pr": 656,
+      "sha": "aef5b94448f1d9de6d84375171ae5a6b8e4ae5ea",
+      "title": "build(lint): drop the TypeScript compiler API from lint and checks (none)",
+      "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/656",
+      "direct": false,
+      "release": false,
+      "author": "Leigh Griffin",
+      "firstContribution": false,
+      "files": [
+        ".devcontainer/devcontainer.json",
+        ".oxlintrc.json",
+        "CHANGELOG.md",
+        "CONTRIBUTING.md",
+        "docs/guides/testing/TESTING-OVERVIEW.md",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/services/course/src/course/services/live-lab.ts",
+        "src/ui/components/src/validation/Findings.svelte",
+        "src/ui/themes/src/events/festive.svelte.ts",
+        "tests/bdd/steps/developer/shared-types.steps.ts",
+        "tests/unit/lint/lint-without-typescript.test.ts",
+        "tests/unit/types/tutors-types.test.ts",
+        "tests/unit/utils/metrics.test.ts",
+        "tools/config/knip.json",
+        "tools/scripts/checks/data-schema.ts",
+        "tools/scripts/checks/lib/syntax.ts",
+        "tools/scripts/checks/observability.ts",
+        "tools/scripts/checks/security.ts",
+        "tools/scripts/checks/suite-health.ts",
+        "tools/scripts/lint/strip-types-parser.mjs",
+        "tools/scripts/lint/svelte-typescript-plugin.mjs"
+      ],
+      "churn": 1819,
+      "hotspotsTouched": [],
+      "testDelta": {
+        "production": 10,
+        "tests": 169,
+        "ratio": 16.9,
+        "packages": [
+          {
+            "package": "packages/svelte/course",
+            "production": 6,
+            "tests": 169,
+            "ratio": 28.17
+          },
+          {
+            "package": "packages/svelte/themes",
+            "production": 2,
+            "tests": 169,
+            "ratio": 84.5
+          },
+          {
+            "package": "packages/svelte/ui-components",
+            "production": 2,
+            "tests": 169,
+            "ratio": 84.5
+          }
+        ]
+      },
+      "reviewed": true,
+      "points": 0,
+      "deductions": []
+    },
+    {
+      "pr": 765,
+      "sha": "18ba19a6827ee8fcb8504c9f9224b1ed1b86dd03",
+      "title": "build(deps): make TypeScript 7.1 the only TypeScript (sbom)",
+      "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/765",
+      "direct": false,
+      "release": false,
+      "author": "Leigh Griffin",
+      "firstContribution": false,
+      "files": [
+        ".github/dependabot.yml",
+        ".github/workflows/ci.yml",
+        ".oxlintrc.json",
+        "CHANGELOG.md",
+        "CONTRIBUTING.md",
+        "docs/guides/testing/TESTING-OVERVIEW.md",
+        "package.json",
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml",
+        "src/apps/catalogue/package.json",
+        "src/apps/catalogue/tsconfig.json",
+        "src/apps/live/package.json",
+        "src/apps/live/src/routes/[courseid]/+page.ts",
+        "src/apps/live/tsconfig.json",
+        "src/apps/reader/package.json",
+        "src/apps/reader/src/lib/server/api/store.ts",
+        "src/apps/reader/src/routes/(auth)/auth/[courseid]/+page.ts",
+        "src/apps/reader/src/routes/(course-reader)/course/[courseid]/+page.ts",
+        "src/apps/reader/src/routes/(course-reader)/llm/[courseid]/+page.ts",
+        "src/apps/reader/src/routes/(course-reader)/time/[courseid]/+page.ts",
+        "src/apps/reader/src/routes/(home)/+page.ts",
+        "src/apps/reader/tsconfig.json",
+        "src/apps/time/package.json",
+        "src/apps/time/src/routes/[courseid]/(calendar-lab)/calendar/+page.ts",
+        "src/apps/time/src/routes/[courseid]/(calendar-lab)/lab/+page.ts",
+        "src/apps/time/tsconfig.json",
+        "src/apps/validator/package.json",
+        "src/apps/validator/tsconfig.json",
+        "src/platform/app-config/package.json",
+        "src/platform/i18n/package.json",
+        "src/ui/components/package.json",
+        "src/ui/components/src/content/WidthToggle.svelte",
+        "src/ui/components/src/content/talk/TalkAdobe.svelte",
+        "src/ui/components/src/layout/Card.svelte",
+        "src/ui/components/src/layout/Wall.svelte",
+        "src/ui/components/src/time/CourseGroup.svelte",
+        "src/ui/components/src/validation/Findings.svelte",
+        "src/ui/navigation/src/buttons/EditCoursButton.svelte",
+        "src/ui/primitives/src/components/Icon.svelte",
+        "src/ui/primitives/src/components/Image.svelte",
+        "src/ui/primitives/src/components/LoContextTreeView.svelte",
+        "src/ui/primitives/src/components/ToastProvider.svelte",
+        "src/ui/themes/package.json",
+        "tests/architecture/typescript-versions.test.ts",
+        "tests/unit/types/tutors-types.test.ts",
+        "tools/scripts/api-surface.ts",
+        "tools/scripts/checks/changelog-entry.ts",
+        "tools/scripts/checks/tutors-cli-version.ts",
+        "tools/scripts/tsconfig.json",
+        "tsconfig.json"
+      ],
+      "churn": 941,
+      "hotspotsTouched": [
+        "src/ui/primitives/src/components/LoContextTreeView.svelte"
+      ],
+      "testDelta": {
+        "production": 95,
+        "tests": 64,
+        "ratio": 0.67,
+        "packages": [
+          {
+            "package": "apps/live",
+            "production": 3,
+            "tests": 64,
+            "ratio": 21.33
+          },
+          {
+            "package": "apps/reader",
+            "production": 25,
+            "tests": 64,
+            "ratio": 2.56
+          },
+          {
+            "package": "apps/time",
+            "production": 6,
+            "tests": 64,
+            "ratio": 10.67
+          },
+          {
+            "package": "packages/svelte/ui-components",
+            "production": 33,
+            "tests": 64,
+            "ratio": 1.94
+          },
+          {
+            "package": "packages/svelte/ui-navigators",
+            "production": 10,
+            "tests": 64,
+            "ratio": 6.4
+          },
+          {
+            "package": "packages/svelte/ui-primitives",
+            "production": 18,
+            "tests": 64,
+            "ratio": 3.56
+          }
+        ]
+      },
+      "reviewed": true,
+      "points": 48,
+      "deductions": [
+        {
+          "points": 3,
+          "rule": "hotspot",
+          "why": "PR #765 touches hotspot src/ui/primitives/src/components/LoContextTreeView.svelte (4 of the last 6 releases)",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/765/files#diff-2af12a11e8a8ffd37d9b7566c9f9781018662f8903e7868bd70cb90013353a5e",
+          "file": "src/ui/primitives/src/components/LoContextTreeView.svelte",
+          "pr": 765,
+          "author": "Leigh Griffin"
+        },
+        {
+          "points": 5,
+          "rule": "dependency",
+          "why": "PR #765 moves typescript 6.0.3 → 7.1.2 in the root: a major bump, ground the journeys may not cover",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/765/files#diff-32824c984905bb02bc7ffcef96a77addd1f1602cff71a11fbbfdd7f53ee026bb",
+          "file": "pnpm-lock.yaml",
+          "pr": 765,
+          "author": "Leigh Griffin"
+        },
+        {
+          "points": 5,
+          "rule": "dependency",
+          "why": "PR #765 moves typescript 6.0.3 → 7.1.2 in src/apps/catalogue: a major bump, ground the journeys may not cover",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/765/files#diff-32824c984905bb02bc7ffcef96a77addd1f1602cff71a11fbbfdd7f53ee026bb",
+          "file": "pnpm-lock.yaml",
+          "pr": 765,
+          "author": "Leigh Griffin"
+        },
+        {
+          "points": 5,
+          "rule": "dependency",
+          "why": "PR #765 moves typescript 6.0.3 → 7.1.2 in src/apps/live: a major bump, ground the journeys may not cover",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/765/files#diff-32824c984905bb02bc7ffcef96a77addd1f1602cff71a11fbbfdd7f53ee026bb",
+          "file": "pnpm-lock.yaml",
+          "pr": 765,
+          "author": "Leigh Griffin"
+        },
+        {
+          "points": 5,
+          "rule": "dependency",
+          "why": "PR #765 moves typescript 6.0.3 → 7.1.2 in src/apps/reader: a major bump, ground the journeys may not cover",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/765/files#diff-32824c984905bb02bc7ffcef96a77addd1f1602cff71a11fbbfdd7f53ee026bb",
+          "file": "pnpm-lock.yaml",
+          "pr": 765,
+          "author": "Leigh Griffin"
+        },
+        {
+          "points": 5,
+          "rule": "dependency",
+          "why": "PR #765 moves typescript 6.0.3 → 7.1.2 in src/apps/time: a major bump, ground the journeys may not cover",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/765/files#diff-32824c984905bb02bc7ffcef96a77addd1f1602cff71a11fbbfdd7f53ee026bb",
+          "file": "pnpm-lock.yaml",
+          "pr": 765,
+          "author": "Leigh Griffin"
+        },
+        {
+          "points": 5,
+          "rule": "dependency",
+          "why": "PR #765 moves typescript 6.0.3 → 7.1.2 in src/apps/validator: a major bump, ground the journeys may not cover",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/765/files#diff-32824c984905bb02bc7ffcef96a77addd1f1602cff71a11fbbfdd7f53ee026bb",
+          "file": "pnpm-lock.yaml",
+          "pr": 765,
+          "author": "Leigh Griffin"
+        },
+        {
+          "points": 5,
+          "rule": "dependency",
+          "why": "PR #765 moves typescript 6.0.3 → 7.1.2 in src/platform/app-config: a major bump, ground the journeys may not cover",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/765/files#diff-32824c984905bb02bc7ffcef96a77addd1f1602cff71a11fbbfdd7f53ee026bb",
+          "file": "pnpm-lock.yaml",
+          "pr": 765,
+          "author": "Leigh Griffin"
+        },
+        {
+          "points": 5,
+          "rule": "dependency",
+          "why": "PR #765 moves typescript 6.0.3 → 7.1.2 in src/platform/i18n: a major bump, ground the journeys may not cover",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/765/files#diff-32824c984905bb02bc7ffcef96a77addd1f1602cff71a11fbbfdd7f53ee026bb",
+          "file": "pnpm-lock.yaml",
+          "pr": 765,
+          "author": "Leigh Griffin"
+        },
+        {
+          "points": 5,
+          "rule": "dependency",
+          "why": "PR #765 moves typescript 6.0.3 → 7.1.2 in src/ui/themes: a major bump, ground the journeys may not cover",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/765/files#diff-32824c984905bb02bc7ffcef96a77addd1f1602cff71a11fbbfdd7f53ee026bb",
+          "file": "pnpm-lock.yaml",
+          "pr": 765,
+          "author": "Leigh Griffin"
+        }
+      ],
+      "declares": {
+        "artefacts": [
+          "sbom"
+        ],
+        "entry": "build(deps): make TypeScript 7.1 the only TypeScript",
+        "source": "title"
+      }
+    },
+    {
+      "pr": 744,
+      "sha": "5cc529d890062ef62198737523716f21c15a1315",
+      "title": "fix(release): create the release/X.Y.Z snapshot when the branch does not exist yet (none)",
+      "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/744",
+      "direct": false,
+      "release": false,
+      "author": "Eamonn de Leastar",
+      "firstContribution": false,
+      "files": [
+        ".github/workflows/release-please.yml",
+        "CHANGELOG.md",
+        "tests/bdd/steps/developer/release-please.steps.ts"
+      ],
+      "churn": 13,
+      "hotspotsTouched": [],
+      "testDelta": {
+        "production": 0,
+        "tests": 6,
+        "ratio": null,
+        "packages": []
+      },
+      "reviewed": true,
+      "points": 0,
+      "deductions": []
+    },
+    {
+      "pr": 740,
+      "sha": "c2e7c1d8fc7243f6e5480915e3a2327f187bd997",
+      "title": "chore(tutors): drop the @5 pin from the tutors build commands Tutors writes (none)",
+      "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/740",
+      "direct": false,
+      "release": false,
+      "author": "Eamonn de Leastar",
+      "firstContribution": false,
+      "files": [
+        ".github/actions/tutors-validate/README.md",
+        ".github/actions/tutors-validate/action.yml",
+        ".github/workflows/npm-publish.yml",
+        ".github/workflows/tutors-cli-version.yml",
+        "CHANGELOG.md",
+        "docs/RELEASES.md",
+        "docs/guides/Release-Strategy.md",
+        "src/apps/cli/npm/tutors/README.md",
+        "src/apps/cli/npm/tutors/package.json",
+        "src/apps/cli/package.json",
+        "src/course/creation/src/templates.ts",
+        "src/course/generator/tutors/readme.md",
+        "src/course/rules/src/templates.ts",
+        "tests/bdd/ears-retired-rule-ids.txt",
+        "tests/bdd/features/developer/jsr-publish.feature",
+        "tests/bdd/features/developer/tutors-cli-version.feature",
+        "tests/bdd/features/developer/validate-ci.feature",
+        "tests/bdd/features/instructor/course-validate-action.feature",
+        "tests/bdd/features/instructor/course-warnings.feature",
+        "tests/bdd/steps/developer/validate-ci.steps.ts",
+        "tests/bdd/steps/instructor/course-validate-action.steps.ts",
+        "tests/conformance/release-please.test.ts",
+        "tests/fixtures/validate/V011.yaml",
+        "tools/jsr-forward/README.md",
+        "tools/jsr-forward/tutors-create/deno.json",
+        "tools/jsr-forward/tutors-create/mod.ts",
+        "tools/jsr-forward/tutors-lite/deno.json",
+        "tools/jsr-forward/tutors-lite/mod.ts",
+        "tools/jsr-forward/tutors/deno.json",
+        "tools/jsr-forward/tutors/mod.ts",
+        "tools/scripts/checks/tutors-cli-version.ts"
+      ],
+      "churn": 135,
+      "hotspotsTouched": [],
+      "testDelta": {
+        "production": 12,
+        "tests": 75,
+        "ratio": 6.25,
+        "packages": [
+          {
+            "package": "packages/jsr-forward",
+            "production": 8,
+            "tests": 75,
+            "ratio": 9.38
+          },
+          {
+            "package": "packages/jsr/course-rules",
+            "production": 2,
+            "tests": 75,
+            "ratio": 37.5
+          },
+          {
+            "package": "packages/jsr/create",
+            "production": 2,
+            "tests": 75,
+            "ratio": 37.5
+          }
+        ]
+      },
+      "reviewed": true,
+      "points": 0,
+      "deductions": []
+    },
+    {
+      "pr": 769,
+      "sha": "31653129e8b29a30f89348e00e0450d515415811",
+      "title": "build(deps): bump the compose-images group across 2 directories with 1 update",
+      "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/769",
+      "direct": false,
+      "release": false,
+      "author": "dependabot[bot]",
+      "firstContribution": false,
+      "files": [
+        "operate/observability/compose.yaml",
+        "operate/observability/grafana/docker-compose.yml"
+      ],
+      "churn": 4,
+      "hotspotsTouched": [],
+      "testDelta": {
+        "production": 0,
+        "tests": 0,
+        "ratio": null,
+        "packages": []
+      },
+      "reviewed": true,
+      "points": 0,
+      "deductions": []
+    },
+    {
+      "pr": 721,
+      "sha": "72e346d3c432c022c90f95dfe3038d246e7f5afd",
+      "title": "refactor: retire the Moodle sync, Time's Assignments report and the Moodle and Common Cartridge imports (dom, network, persistence, logs)",
+      "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/721",
+      "direct": false,
+      "release": false,
+      "author": "Eamonn de Leastar",
+      "firstContribution": false,
+      "files": [
+        ".env.example",
+        "CHANGELOG.md",
+        "docs/DATA-INVENTORY.md",
+        "docs/PORTS-AND-ADAPTERS.md",
+        "docs/guides/RBAC.md",
+        "docs/guides/SERVER-WRITES.md",
+        "docs/guides/testing/TESTING.md",
+        "operate/deploy/README.md",
+        "operate/deploy/k8s/base/secrets.yaml.example",
+        "operate/deploy/k8s/overlays/reader/kustomization.yaml",
+        "operate/deploy/k8s/overlays/reader/secrets.yaml.example",
+        "operate/deploy/staging/.env.example",
+        "operate/deploy/staging/compose.yaml",
+        "src/apps/reader/src/lib/server/api/time-data.ts",
+        "src/apps/reader/src/lib/server/moodle/assignments-service.ts",
+        "src/apps/reader/src/lib/server/moodle/assignments-sync-service.ts",
+        "src/apps/reader/src/lib/server/moodle/moodle-client.ts",
+        "src/apps/reader/src/lib/server/moodle/submissions-repository.ts",
+        "src/apps/reader/src/routes/api/courses/[courseid]/moodle-sync/+server.ts",
+        "src/apps/time/README.md",
+        "src/apps/time/src/lib/components/Navigation.svelte",
+        "src/apps/time/src/lib/components/tables/AssignmentsTable.svelte",
+        "src/apps/time/src/routes/+layout.ts",
+        "src/apps/time/src/routes/[courseid]/(calendar-lab)/assignments/+page.svelte",
+        "src/apps/time/src/routes/[courseid]/(calendar-lab)/assignments/+page.ts",
+        "src/apps/time/src/routes/[courseid]/+layout.svelte",
+        "src/course/creation/src/archive.ts",
+        "src/course/creation/src/course-archive.ts",
+        "src/course/creation/src/import-cli.ts",
+        "src/course/rules/src/shape.ts",
+        "src/course/types/src/rows.ts",
+        "src/platform/app-config/src/env-contract.js",
+        "src/platform/i18n/src/messages/de.ts",
+        "src/platform/i18n/src/messages/en.ts",
+        "src/platform/i18n/src/messages/es.ts",
+        "src/platform/i18n/src/messages/fr.ts",
+        "src/platform/i18n/src/messages/ga.ts",
+        "src/platform/i18n/src/messages/hi.ts",
+        "src/platform/i18n/src/messages/it.ts",
+        "src/services/time/src/services/source.ts",
+        "src/ui/navigation/src/buttons/EducatorControlButton.svelte",
+        "tests/bdd/ears-retired-rule-ids.txt",
+        "tests/bdd/features/instructor/course-archive-import.feature",
+        "tests/bdd/features/instructor/course-import.feature",
+        "tests/bdd/features/instructor/moodle-sync.feature",
+        "tests/bdd/features/journeys/signed-in.feature",
+        "tests/bdd/steps/instructor/course-archive-import.steps.ts",
+        "tests/bdd/steps/instructor/course-import.steps.ts",
+        "tests/bdd/steps/instructor/moodle-sync.steps.ts",
+        "tests/bdd/steps/shared/server-data-access.steps.ts",
+        "tests/bdd/steps/time/reporting-period.steps.ts",
+        "tests/conformance/package-imports.test.ts",
+        "tests/conformance/platform-conformance.test.ts",
+        "tests/data/schema/known-gaps.txt",
+        "tests/e2e-stack/README.md",
+        "tests/e2e-stack/authorisation/known-gaps.txt",
+        "tests/e2e-stack/authorisation/matrix.json",
+        "tests/e2e-stack/compose.yaml",
+        "tests/e2e-stack/fixtures/persistence/stub.mjs",
+        "tests/e2e-stack/journeys/signed-in.journey.spec.ts",
+        "tests/fixtures/import/README.md",
+        "tests/fixtures/import/week-folders.yaml",
+        "tests/mutation/nightly-mutation-floors.json",
+        "tests/security/mutating-routes.txt",
+        "tests/support/course-archives.ts",
+        "tests/support/private-env-stub.ts",
+        "tests/unit/course-rules/shape.test.ts",
+        "tests/unit/create/archive.test.ts",
+        "tests/unit/create/course-archive.test.ts",
+        "tests/unit/create/import-cli.test.ts",
+        "tests/unit/time/date-range-navigation.test.ts",
+        "tests/unit/time/reader-time-source.test.ts"
+      ],
+      "churn": 2302,
+      "hotspotsTouched": [
+        "src/platform/i18n/src/messages/fr.ts",
+        "src/platform/i18n/src/messages/es.ts",
+        "src/platform/i18n/src/messages/de.ts",
+        "src/platform/i18n/src/messages/it.ts",
+        "src/platform/i18n/src/messages/ga.ts",
+        "src/platform/i18n/src/messages/en.ts"
+      ],
+      "testDelta": {
+        "production": 1162,
+        "tests": 1054,
+        "ratio": 0.91,
+        "packages": [
+          {
+            "package": "apps/reader",
+            "production": 528,
+            "tests": 1054,
+            "ratio": 2
+          },
+          {
+            "package": "apps/time",
+            "production": 130,
+            "tests": 1054,
+            "ratio": 8.11
+          },
+          {
+            "package": "packages/jsr/course-rules",
+            "production": 4,
+            "tests": 1054,
+            "ratio": 263.5
+          },
+          {
+            "package": "packages/jsr/create",
+            "production": 341,
+            "tests": 1054,
+            "ratio": 3.09
+          },
+          {
+            "package": "packages/jsr/time",
+            "production": 3,
+            "tests": 1054,
+            "ratio": 351.33
+          },
+          {
+            "package": "packages/jsr/types",
+            "production": 2,
+            "tests": 1054,
+            "ratio": 527
+          },
+          {
+            "package": "packages/svelte/app-config",
+            "production": 5,
+            "tests": 1054,
+            "ratio": 210.8
+          },
+          {
+            "package": "packages/svelte/ui-navigators",
+            "production": 44,
+            "tests": 1054,
+            "ratio": 23.95
+          },
+          {
+            "package": "packages/svelte/utils",
+            "production": 105,
+            "tests": 1054,
+            "ratio": 10.04
+          }
+        ]
+      },
+      "reviewed": true,
+      "points": 8,
+      "deductions": [
+        {
+          "points": 3,
+          "rule": "hotspot",
+          "why": "PR #721 touches 6 hotspots src/platform/i18n/src/messages/fr.ts (6 of the last 6 releases), src/platform/i18n/src/messages/es.ts (6 of the last 6 releases), src/platform/i18n/src/messages/de.ts (6 of the last 6 releases) and 3 more",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/721/files#diff-321719a6ddc2f02417d759b6d7e7f703a79e4ac5dd1945186f199dc3a62d8912",
+          "file": "src/platform/i18n/src/messages/fr.ts",
+          "pr": 721,
+          "author": "Eamonn de Leastar"
+        },
+        {
+          "points": 5,
+          "rule": "churn",
+          "why": "time churn 166 lines, above 2× its median of 44 over the last 6 releases; PR #721 is the largest part (134 lines)",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/721/files#diff-198e0f2df823704692b83b7024edbe1e48ccbd4f11d09839294cf997441f0fd5",
+          "file": "src/apps/time/src/lib/components/tables/AssignmentsTable.svelte",
+          "pr": 721,
+          "author": "Eamonn de Leastar"
+        }
+      ],
+      "declares": {
+        "artefacts": [
+          "dom",
+          "network",
+          "persistence",
+          "logs"
+        ],
+        "entry": "refactor: retire the Moodle sync, Time's Assignments report and the Moodle and Common Cartridge imports",
+        "source": "title"
+      }
+    },
+    {
+      "pr": 773,
+      "sha": "cb544604502cc0cfb4e33e3f16c0a736f911712d",
+      "title": "chore(tutors): withdraw the JSR forwarding packages (none)",
+      "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/773",
+      "direct": false,
+      "release": false,
+      "author": "Eamonn de Leastar",
+      "firstContribution": false,
+      "files": [
+        ".github/workflows/npm-publish.yml",
+        "CHANGELOG.md",
+        "CONTRIBUTING.md",
+        "README.md",
+        "docs/ARCHITECTURE.md",
+        "docs/guides/Release-Strategy.md",
+        "src/apps/cli/npm/tutors/README.md",
+        "src/apps/cli/src/commands.ts",
+        "src/apps/cli/src/run.ts",
+        "src/course/generator/tutors/readme.md",
+        "tests/bdd/ears-retired-rule-ids.txt",
+        "tests/bdd/features/developer/jsr-publish.feature",
+        "tests/bdd/features/developer/tutors-cli.feature",
+        "tests/bdd/features/developer/tutors-npm.feature",
+        "tests/bdd/steps/developer/jsr-publish.steps.ts",
+        "tests/bdd/steps/developer/tutors-npm.steps.ts",
+        "tests/unit/tutors-cli/run.test.ts",
+        "tools/jsr-forward/README.md",
+        "tools/jsr-forward/tutors-create/deno.json",
+        "tools/jsr-forward/tutors-create/mod.ts",
+        "tools/jsr-forward/tutors-lite/deno.json",
+        "tools/jsr-forward/tutors-lite/mod.ts",
+        "tools/jsr-forward/tutors/deno.json",
+        "tools/jsr-forward/tutors/mod.ts",
+        "tools/scripts/release/jsr-publish.mjs"
+      ],
+      "churn": 444,
+      "hotspotsTouched": [],
+      "testDelta": {
+        "production": 25,
+        "tests": 215,
+        "ratio": 8.6,
+        "packages": [
+          {
+            "package": "packages/jsr-forward",
+            "production": 20,
+            "tests": 215,
+            "ratio": 10.75
+          },
+          {
+            "package": "packages/jsr/tutors-cli",
+            "production": 5,
+            "tests": 215,
+            "ratio": 43
+          }
+        ]
+      },
+      "reviewed": true,
+      "points": 0,
+      "deductions": []
+    },
+    {
+      "pr": 753,
+      "sha": "7db4ee060b544ff712ab789714c66a0dbaef6677",
+      "title": "ci(nightly): give the every-module mutation run 180 minutes (none)",
+      "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/753",
+      "direct": false,
+      "release": false,
+      "author": "Leigh Griffin",
+      "firstContribution": false,
+      "files": [
+        ".github/workflows/nightly.yml",
+        "CHANGELOG.md",
+        "docs/guides/testing/MUTATION-TESTING.md"
+      ],
+      "churn": 9,
+      "hotspotsTouched": [],
+      "testDelta": {
+        "production": 0,
+        "tests": 0,
+        "ratio": null,
+        "packages": []
+      },
+      "reviewed": true,
+      "points": 0,
+      "deductions": []
+    },
+    {
+      "pr": 751,
+      "sha": "316d8c3b075341488bea087e169bbca6869e205b",
+      "title": "fix(reader): keep locked cards readable and name View Online as drawn (axe, dom, screenshot)",
+      "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/751",
+      "direct": false,
+      "release": false,
+      "author": "Leigh Griffin",
+      "firstContribution": false,
+      "files": [
+        "CHANGELOG.md",
+        "src/apps/reader/tests/e2e/accessibility.spec.ts",
+        "src/apps/reader/tests/e2e/content-locks.spec.ts",
+        "src/ui/components/src/layout/Card.svelte",
+        "src/ui/navigation/src/buttons/OnlineButton.svelte",
+        "tests/bdd/features/ui/accessibility.feature",
+        "tests/bdd/features/ui/content-locks.feature"
+      ],
+      "churn": 73,
+      "hotspotsTouched": [],
+      "testDelta": {
+        "production": 12,
+        "tests": 57,
+        "ratio": 4.75,
+        "packages": [
+          {
+            "package": "packages/svelte/ui-components",
+            "production": 7,
+            "tests": 22,
+            "ratio": 3.14
+          },
+          {
+            "package": "packages/svelte/ui-navigators",
+            "production": 5,
+            "tests": 22,
+            "ratio": 4.4
+          }
+        ]
+      },
+      "reviewed": true,
+      "points": 0,
+      "deductions": [],
+      "declares": {
+        "artefacts": [
+          "axe",
+          "dom",
+          "screenshot"
+        ],
+        "entry": "fix(reader): keep locked cards readable and name View Online as drawn",
+        "source": "title"
+      }
+    },
+    {
+      "pr": 759,
+      "sha": "5d3c0a09ba1841576caa871dd00f32c1bb144878",
+      "title": "test(ui): hold the sanitizer, site links and motion settings to what they do (none)",
+      "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/759",
+      "direct": false,
+      "release": false,
+      "author": "Leigh Griffin",
+      "firstContribution": false,
+      "files": [
+        "CHANGELOG.md",
+        "tests/mutation/nightly-mutation-floors.json",
+        "tests/suite-health/coverage-floors.json",
+        "tests/unit/ui/animations.test.ts",
+        "tests/unit/ui/sanitize-first-slide.test.ts",
+        "tests/unit/ui/sanitize.test.ts",
+        "tests/unit/ui/site-urls.test.ts"
+      ],
+      "churn": 158,
+      "hotspotsTouched": [],
+      "testDelta": {
+        "production": 0,
+        "tests": 157,
+        "ratio": null,
+        "packages": []
+      },
+      "reviewed": true,
+      "points": 0,
+      "deductions": []
+    },
+    {
+      "pr": 761,
+      "sha": "535ec55f39d8960e3d8c5ca8b74785031f1245ac",
+      "title": "test(reader): hold course search and the page a result opens to what they do (none)",
+      "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/761",
+      "direct": false,
+      "release": false,
+      "author": "Leigh Griffin",
+      "firstContribution": false,
+      "files": [
+        "CHANGELOG.md",
+        "tests/mutation/nightly-mutation-floors.json",
+        "tests/unit/reader/resource-search-page.test.ts",
+        "tests/unit/reader/resource-search.test.ts"
+      ],
+      "churn": 199,
+      "hotspotsTouched": [],
+      "testDelta": {
+        "production": 0,
+        "tests": 198,
+        "ratio": null,
+        "packages": []
+      },
+      "reviewed": true,
+      "points": 0,
+      "deductions": []
+    },
+    {
+      "pr": 763,
+      "sha": "a82da4bf4425a8a847dcdbe6446fa6d1894888dc",
+      "title": "refactor(themes): test what the themes service does and drop its unused forced theme (none)",
+      "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/763",
+      "direct": false,
+      "release": false,
+      "author": "Leigh Griffin",
+      "firstContribution": false,
+      "files": [
+        "CHANGELOG.md",
+        "src/ui/themes/src/services/themes.svelte.ts",
+        "src/ui/themes/src/types.ts",
+        "tests/mutation/nightly-mutation-floors.json",
+        "tests/unit/themes/theme-behaviour.test.ts"
+      ],
+      "churn": 126,
+      "hotspotsTouched": [
+        "src/ui/themes/src/services/themes.svelte.ts"
+      ],
+      "testDelta": {
+        "production": 19,
+        "tests": 106,
+        "ratio": 5.58,
+        "packages": [
+          {
+            "package": "packages/svelte/themes",
+            "production": 19,
+            "tests": 106,
+            "ratio": 5.58
+          }
+        ]
+      },
+      "reviewed": true,
+      "points": 3,
+      "deductions": [
+        {
+          "points": 3,
+          "rule": "hotspot",
+          "why": "PR #763 touches hotspot src/ui/themes/src/services/themes.svelte.ts (3 of the last 6 releases)",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/763/files#diff-5737edffc602e20e8debeb2330664cf759dff9703579bc5234b04e5cfd2fb434",
+          "file": "src/ui/themes/src/services/themes.svelte.ts",
+          "pr": 763,
+          "author": "Leigh Griffin"
+        }
+      ]
+    },
+    {
+      "pr": 704,
+      "sha": "30d61cc2e1521dea788a5f275ef6c96d094237b3",
+      "title": "ci(release): attest each release's parts and attach the Sigstore bundle (none)",
+      "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/704",
+      "direct": false,
+      "release": false,
+      "author": "Leigh Griffin",
+      "firstContribution": false,
+      "files": [
+        ".github/workflows/release-assets.yml",
+        ".github/workflows/release-dispatch.yml",
+        "CHANGELOG.md",
+        "tests/bdd/features/developer/release-dependency.feature",
+        "tests/bdd/steps/developer/release-dependency.steps.ts"
+      ],
+      "churn": 97,
+      "hotspotsTouched": [],
+      "testDelta": {
+        "production": 0,
+        "tests": 50,
+        "ratio": null,
+        "packages": []
+      },
+      "reviewed": true,
+      "points": 0,
+      "deductions": []
+    },
+    {
+      "pr": 775,
+      "sha": "c5e80581ecb33d287fa140ac7f6849734c9c551b",
+      "title": "chore(typecheck): check the libraries under src/ and tests/ with tsc (sbom)",
+      "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/775",
+      "direct": false,
+      "release": false,
+      "author": "Leigh Griffin",
+      "firstContribution": false,
+      "files": [
+        ".github/workflows/ci.yml",
+        "CHANGELOG.md",
+        "CONTRIBUTING.md",
+        "docs/guides/testing/TESTING-OVERVIEW.md",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/ambient.d.ts",
+        "src/course/generator/src/services/course-builder.ts",
+        "src/course/generator/src/utils/lr-utils.ts",
+        "src/tsconfig.json",
+        "tests/architecture/typescript-versions.test.ts",
+        "tests/bdd/steps/course/course-loading.steps.ts",
+        "tests/bdd/steps/course/llm-exports.steps.ts",
+        "tests/bdd/steps/developer/anon-data-access.steps.ts",
+        "tests/bdd/steps/developer/ears-dashboard.steps.ts",
+        "tests/bdd/steps/developer/guided-tour.steps.ts",
+        "tests/bdd/steps/developer/message-contracts.steps.ts",
+        "tests/bdd/steps/developer/service-level-objectives.steps.ts",
+        "tests/bdd/steps/developer/test-quality-ratchets.steps.ts",
+        "tests/bdd/steps/instructor/content-lock-changes.steps.ts",
+        "tests/bdd/steps/instructor/course-rich-content.steps.ts",
+        "tests/bdd/steps/shared/live-activity-budget.steps.ts",
+        "tests/bdd/steps/shared/realtime-gateway.steps.ts",
+        "tests/bdd/steps/shared/realtime-usage.steps.ts",
+        "tests/bdd/steps/shared/server-data-access.steps.ts",
+        "tests/bdd/steps/shared/sign-in-session.steps.ts",
+        "tests/bdd/steps/student/code-blocks.steps.ts",
+        "tests/bdd/steps/student/course-discovery.steps.ts",
+        "tests/bdd/steps/student/learning-progress.steps.ts",
+        "tests/bdd/support/mocks.ts",
+        "tests/bdd/support/reader-auth.ts",
+        "tests/conformance/build-identity.test.ts",
+        "tests/contract/course/course-json.contract.test.ts",
+        "tests/contract/support/schemas.ts",
+        "tests/observability/observability-contracts.test.ts",
+        "tests/support/public-env-stub.ts",
+        "tests/support/std-assert.ts",
+        "tests/svelte-modules.d.ts",
+        "tests/tsconfig.json",
+        "tests/unit/apps/catalogue-page.test.ts",
+        "tests/unit/community/error-transport.test.ts",
+        "tests/unit/connect/all-course-access.test.ts",
+        "tests/unit/course-rules/patterns.test.ts",
+        "tests/unit/course/refresh-after-code-theme.test.ts",
+        "tests/unit/gen/course-builder-mutations.test.ts",
+        "tests/unit/lint/lint-without-typescript.test.ts",
+        "tests/unit/markdown/code-blocks.test.ts",
+        "tests/unit/model/course-utils-mutations.test.ts",
+        "tests/unit/quiz/quiz-writer.test.ts",
+        "tests/unit/rbac/lock-tree.integration.test.ts",
+        "tests/unit/reader/llms-rbac.test.ts",
+        "tests/unit/restructure/restructure.test.ts",
+        "tests/unit/utils/metrics.test.ts",
+        "tools/scripts/tsconfig.json",
+        "tsconfig.json"
+      ],
+      "churn": 364,
+      "hotspotsTouched": [
+        "src/course/generator/src/services/course-builder.ts"
+      ],
+      "testDelta": {
+        "production": 6,
+        "tests": 301,
+        "ratio": 50.17,
+        "packages": [
+          {
+            "package": "packages/jsr/gen",
+            "production": 6,
+            "tests": 301,
+            "ratio": 50.17
+          }
+        ]
+      },
+      "reviewed": true,
+      "points": 3,
+      "deductions": [
+        {
+          "points": 3,
+          "rule": "hotspot",
+          "why": "PR #775 touches hotspot src/course/generator/src/services/course-builder.ts (3 of the last 6 releases)",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/775/files#diff-220d76da8259f80951228cf1dd352107818d4a88322340a32eb55de1739a0654",
+          "file": "src/course/generator/src/services/course-builder.ts",
+          "pr": 775,
+          "author": "Leigh Griffin"
+        }
+      ],
+      "declares": {
+        "artefacts": [
+          "sbom"
+        ],
+        "entry": "chore(typecheck): check the libraries under src/ and tests/ with tsc",
+        "source": "title"
+      }
+    },
+    {
+      "pr": 777,
+      "sha": "322f1ba1c7745f04658281d3015fb6f19f27e89e",
+      "title": "chore(lint): lint with types through oxlint-tsgolint (sbom)",
+      "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/777",
+      "direct": false,
+      "release": false,
+      "author": "Leigh Griffin",
+      "firstContribution": false,
+      "files": [
+        ".oxlintrc.json",
+        "CHANGELOG.md",
+        "docs/guides/testing/TESTING-OVERVIEW.md",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/apps/catalogue/package.json",
+        "src/apps/catalogue/tsconfig.check.json",
+        "src/apps/catalogue/tsconfig.json",
+        "src/apps/live/package.json",
+        "src/apps/live/tsconfig.check.json",
+        "src/apps/live/tsconfig.json",
+        "src/apps/reader/package.json",
+        "src/apps/reader/tests/e2e/reading.spec.ts",
+        "src/apps/reader/tsconfig.check.json",
+        "src/apps/reader/tsconfig.json",
+        "src/apps/time/package.json",
+        "src/apps/time/src/lib/components/calendar/OnlineCellRenderer.ts",
+        "src/apps/time/src/lib/components/calendar/SentimentCellRenderer.ts",
+        "src/apps/time/src/lib/components/calendar/StudentAvatarCellRenderer.ts",
+        "src/apps/time/tsconfig.check.json",
+        "src/apps/time/tsconfig.json",
+        "src/apps/validator/package.json",
+        "src/apps/validator/tsconfig.check.json",
+        "src/apps/validator/tsconfig.json",
+        "src/services/community/src/types.svelte.ts",
+        "src/services/identity/connect/src/services/connect.svelte.ts",
+        "src/services/identity/connect/src/services/localStorageProfile.ts",
+        "src/services/identity/connect/src/types.ts",
+        "tests/architecture/typescript-versions.test.ts",
+        "tests/bdd/steps/developer/environment-contract.steps.ts",
+        "tests/bdd/steps/developer/message-contracts.steps.ts",
+        "tests/bdd/steps/developer/static-reader.steps.ts",
+        "tests/bdd/steps/instructor/course-check-reader.component.steps.ts",
+        "tests/bdd/steps/shared/lo-artwork-and-icons.component.steps.ts",
+        "tests/bdd/support/connect.ts",
+        "tests/bdd/support/mocks.ts",
+        "tests/bdd/support/reader-api.ts",
+        "tests/bdd/support/reader-auth.ts",
+        "tests/bdd/support/reader-loading.ts",
+        "tests/conformance/deploy-pins.test.ts",
+        "tests/conformance/no-docker-hub.test.ts",
+        "tests/conformance/release-changelog.test.ts",
+        "tests/conformance/release-report-comment.test.ts",
+        "tests/conformance/two-layouts.test.ts",
+        "tests/contract/messages/contracts.ts",
+        "tests/release/comparators/json-comparator.ts",
+        "tests/support/arbitraries/course-tree.ts",
+        "tests/unit/community/error-transport.test.ts",
+        "tests/unit/community/presence-live-report.test.ts",
+        "tests/unit/connect/all-course-access.test.ts",
+        "tests/unit/course-rules/course-warnings.test.ts",
+        "tests/unit/course/course-url.test.ts",
+        "tests/unit/lint/lint-without-typescript.test.ts",
+        "tests/unit/reader/learning-record-increments.test.ts",
+        "tests/unit/scripts/shown.test.ts",
+        "tests/unit/ui/cards-without-properties.component.test.ts",
+        "tests/unit/ui/course-tree.component.test.ts",
+        "tools/config/knip.json",
+        "tools/scripts/checks/build-identity.ts",
+        "tools/scripts/checks/conformance.ts",
+        "tools/scripts/checks/container-smoke.ts",
+        "tools/scripts/checks/data-schema.ts",
+        "tools/scripts/checks/deploy-pins.ts",
+        "tools/scripts/checks/generator-compare.ts",
+        "tools/scripts/checks/lib/registry.ts",
+        "tools/scripts/checks/security.ts",
+        "tools/scripts/generate-okf.ts",
+        "tools/scripts/lib/shown.ts",
+        "tools/scripts/promote-image.ts",
+        "tools/scripts/release-report-comment.ts"
+      ],
+      "atBase": [
+        "src/apps/catalogue/tsconfig.json",
+        "src/apps/live/tsconfig.json",
+        "src/apps/reader/tsconfig.json",
+        "src/apps/time/tsconfig.json",
+        "src/apps/validator/tsconfig.json"
+      ],
+      "churn": 418,
+      "hotspotsTouched": [
+        "src/services/identity/connect/src/services/connect.svelte.ts"
+      ],
+      "testDelta": {
+        "production": 46,
+        "tests": 139,
+        "ratio": 3.02,
+        "packages": [
+          {
+            "package": "apps/time",
+            "production": 14,
+            "tests": 137,
+            "ratio": 9.79
+          },
+          {
+            "package": "packages/svelte/community",
+            "production": 2,
+            "tests": 137,
+            "ratio": 68.5
+          },
+          {
+            "package": "packages/svelte/connect",
+            "production": 30,
+            "tests": 137,
+            "ratio": 4.57
+          }
+        ]
+      },
+      "reviewed": true,
+      "points": 3,
+      "deductions": [
+        {
+          "points": 3,
+          "rule": "hotspot",
+          "why": "PR #777 touches hotspot src/services/identity/connect/src/services/connect.svelte.ts (3 of the last 6 releases)",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/777/files#diff-f40f078b3f7d1a96e68075870b26c9525fc80cf0cc7e92335362d5ff3280ff4c",
+          "file": "src/services/identity/connect/src/services/connect.svelte.ts",
+          "pr": 777,
+          "author": "Leigh Griffin"
+        }
+      ],
+      "declares": {
+        "artefacts": [
+          "sbom"
+        ],
+        "entry": "chore(lint): lint with types through oxlint-tsgolint",
+        "source": "title"
+      }
+    },
+    {
+      "pr": 802,
+      "sha": "d65564a739ac5fc9c58b1c456fe66f55516e0c64",
+      "title": "fix(deps): better-auth, es-toolkit and postcss-selector-parser for three advisories (sbom, vulns)",
+      "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/802",
+      "direct": false,
+      "release": false,
+      "author": "Eamonn de Leastar",
+      "firstContribution": false,
+      "files": [
+        "CHANGELOG.md",
+        "pnpm-lock.yaml",
+        "src/services/identity/sveltekit/package.json"
+      ],
+      "churn": 209,
+      "hotspotsTouched": [],
+      "testDelta": {
+        "production": 0,
+        "tests": 0,
+        "ratio": null,
+        "packages": []
+      },
+      "reviewed": false,
+      "points": 0,
+      "deductions": [
+        {
+          "points": 0,
+          "rule": "review",
+          "floor": true,
+          "why": "PR #802 was merged with no approving review",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/802",
+          "pr": 802,
+          "author": "Eamonn de Leastar"
+        }
+      ],
+      "declares": {
+        "artefacts": [
+          "sbom",
+          "vulns"
+        ],
+        "entry": "fix(deps): better-auth, es-toolkit and postcss-selector-parser for three advisories",
+        "source": "title"
+      }
+    },
+    {
+      "pr": 799,
+      "sha": "01a397981e081ae883a700d0769860db29f57400",
+      "title": "fix(reader): open a lab that is only a PDF (dom)",
+      "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/799",
+      "direct": false,
+      "release": false,
+      "author": "Leigh Griffin",
+      "firstContribution": false,
+      "files": [
+        "CHANGELOG.md",
+        "src/services/course/src/course/services/live-lab.ts",
+        "tests/unit/course/live-lab-pdf.test.ts"
+      ],
+      "churn": 15,
+      "hotspotsTouched": [],
+      "testDelta": {
+        "production": 2,
+        "tests": 12,
+        "ratio": 6,
+        "packages": [
+          {
+            "package": "packages/svelte/course",
+            "production": 2,
+            "tests": 12,
+            "ratio": 6
+          }
+        ]
+      },
+      "reviewed": true,
+      "points": 0,
+      "deductions": [],
+      "declares": {
+        "artefacts": [
+          "dom"
+        ],
+        "entry": "fix(reader): open a lab that is only a PDF",
+        "source": "title"
+      }
+    },
+    {
+      "pr": 790,
+      "sha": "afd1bd307ca0e5f0969b753b5a728b9580ee93fb",
+      "title": "fix(observability): Grafana's reporting views apply to a date calendar and count active time in seconds (none)",
+      "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/790",
+      "direct": false,
+      "release": false,
+      "author": "Leigh Griffin",
+      "firstContribution": false,
+      "files": [
+        "CHANGELOG.md",
+        "operate/observability/grafana/sql/reporting_views.sql",
+        "tests/conformance/grafana-reporting-views.test.ts"
+      ],
+      "churn": 64,
+      "hotspotsTouched": [],
+      "testDelta": {
+        "production": 0,
+        "tests": 54,
+        "ratio": null,
+        "packages": []
+      },
+      "reviewed": true,
+      "points": 0,
+      "deductions": []
+    },
+    {
+      "pr": 808,
+      "sha": "3f773451f644f0cb1a4a1d5e44b27741845930b6",
+      "title": "fix(cli): hold marpit below 3.2.4 so tutors builds when installed from npm (sbom)",
+      "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/808",
+      "direct": false,
+      "release": false,
+      "author": "Leigh Griffin",
+      "firstContribution": false,
+      "files": [
+        "CHANGELOG.md",
+        "pnpm-lock.yaml",
+        "src/apps/cli/npm/tutors/build.mjs",
+        "src/apps/cli/npm/tutors/package.json",
+        "tools/config/knip.json"
+      ],
+      "churn": 18,
+      "hotspotsTouched": [],
+      "testDelta": {
+        "production": 12,
+        "tests": 0,
+        "ratio": 0,
+        "packages": [
+          {
+            "package": "packages/npm",
+            "production": 12,
+            "tests": 0,
+            "ratio": 0
+          }
+        ]
+      },
+      "reviewed": true,
+      "points": 10,
+      "deductions": [
+        {
+          "points": 10,
+          "rule": "tests",
+          "why": "PR #808 changed 12 production lines in packages/npm with 0 test lines (0.00): below 0.2",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/808/files#diff-70f928f8f6e113feae6386432a825059e3cdc9ebefc5aa0fbd5adc49efe0ad48",
+          "file": "src/apps/cli/npm/tutors/build.mjs",
+          "pr": 808,
+          "author": "Leigh Griffin"
+        }
+      ],
+      "declares": {
+        "artefacts": [
+          "sbom"
+        ],
+        "entry": "fix(cli): hold marpit below 3.2.4 so tutors builds when installed from npm",
+        "source": "title"
+      }
+    },
+    {
+      "pr": 791,
+      "sha": "ebf746b98e09b2cd20a9864f1c0cdb8a6f2441e4",
+      "title": "docs(observability): how to connect Grafana to the production database (none)",
+      "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/791",
+      "direct": false,
+      "release": false,
+      "author": "Leigh Griffin",
+      "firstContribution": false,
+      "files": [
+        "CHANGELOG.md",
+        "operate/observability/grafana/.env.example",
+        "operate/observability/grafana/PRODUCTION.md",
+        "operate/observability/grafana/README.md"
+      ],
+      "churn": 107,
+      "hotspotsTouched": [],
+      "testDelta": {
+        "production": 0,
+        "tests": 0,
+        "ratio": null,
+        "packages": []
+      },
+      "reviewed": true,
+      "points": 0,
+      "deductions": []
+    },
+    {
+      "pr": 806,
+      "sha": "956a3938e08ed4ad2f499b06013840fc79be555a",
+      "title": "fix(deps): minimatch 11.0.30 for GHSA-p9q2-3w37-w9wr (sbom, vulns)",
+      "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/806",
+      "direct": false,
+      "release": false,
+      "author": "Eamonn de Leastar",
+      "firstContribution": false,
+      "files": [
+        "CHANGELOG.md",
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml"
+      ],
+      "churn": 43,
+      "hotspotsTouched": [],
+      "testDelta": {
+        "production": 0,
+        "tests": 0,
+        "ratio": null,
+        "packages": []
+      },
+      "reviewed": true,
+      "points": 0,
+      "deductions": [],
+      "declares": {
+        "artefacts": [
+          "sbom",
+          "vulns"
+        ],
+        "entry": "fix(deps): minimatch 11.0.30 for GHSA-p9q2-3w37-w9wr",
+        "source": "title"
+      }
+    },
+    {
+      "pr": 810,
+      "sha": "4b8440f2f7f8d9e2019659813b58d6201250297b",
+      "title": "test(quiz): expect the quiz writer to refuse a code fence left open (none)",
+      "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/810",
+      "direct": false,
+      "release": false,
+      "author": "Leigh Griffin",
+      "firstContribution": false,
+      "files": [
+        "CHANGELOG.md",
+        "tests/unit/quiz/quiz-writer.test.ts"
+      ],
+      "churn": 12,
+      "hotspotsTouched": [],
+      "testDelta": {
+        "production": 0,
+        "tests": 11,
+        "ratio": null,
+        "packages": []
+      },
+      "reviewed": true,
+      "points": 0,
+      "deductions": []
+    },
+    {
+      "pr": 787,
+      "sha": "3080c7eb743adf347c46ccbd05fb1f0c20cfe7ba",
+      "title": "test(release): build the payload from the test's own repository, wherever CI runs (none)",
+      "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/787",
+      "direct": false,
+      "release": false,
+      "author": "Leigh Griffin",
+      "firstContribution": false,
+      "files": [
+        "CHANGELOG.md",
+        "tests/conformance/release-harness.test.ts"
+      ],
+      "churn": 3,
+      "hotspotsTouched": [],
+      "testDelta": {
+        "production": 0,
+        "tests": 2,
+        "ratio": null,
+        "packages": []
+      },
+      "reviewed": true,
+      "points": 0,
+      "deductions": []
+    },
+    {
+      "pr": 788,
+      "sha": "fdd534567cb2293f56463d457bbe13293d649660",
+      "title": "test(i18n): check every supported language in the unit test, Hindi included (none)",
+      "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/788",
+      "direct": false,
+      "release": false,
+      "author": "Leigh Griffin",
+      "firstContribution": false,
+      "files": [
+        "CHANGELOG.md",
+        "tests/unit/utils/i18n.test.ts"
+      ],
+      "churn": 38,
+      "hotspotsTouched": [],
+      "testDelta": {
+        "production": 0,
+        "tests": 37,
+        "ratio": null,
+        "packages": []
+      },
+      "reviewed": true,
+      "points": 0,
+      "deductions": []
+    },
+    {
+      "pr": 789,
+      "sha": "a5ad8e3a2b2c115222583435dcbbfd8ac4c70499",
+      "title": "refactor(i18n): type every translation against the English messages (none)",
+      "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/789",
+      "direct": false,
+      "release": false,
+      "author": "Leigh Griffin",
+      "firstContribution": false,
+      "files": [
+        "CHANGELOG.md",
+        "src/platform/i18n/src/index.ts",
+        "src/platform/i18n/src/messages/de.ts",
+        "src/platform/i18n/src/messages/es.ts",
+        "src/platform/i18n/src/messages/fr.ts",
+        "src/platform/i18n/src/messages/ga.ts",
+        "src/platform/i18n/src/messages/hi.ts",
+        "src/platform/i18n/src/messages/it.ts",
+        "tests/bdd/steps/developer/i18n-localisation.steps.ts",
+        "tests/mutation/nightly-mutation-floors.json"
+      ],
+      "churn": 35,
+      "hotspotsTouched": [
+        "src/platform/i18n/src/messages/fr.ts",
+        "src/platform/i18n/src/messages/es.ts",
+        "src/platform/i18n/src/messages/de.ts",
+        "src/platform/i18n/src/messages/it.ts",
+        "src/platform/i18n/src/messages/ga.ts"
+      ],
+      "testDelta": {
+        "production": 28,
+        "tests": 6,
+        "ratio": 0.21,
+        "packages": [
+          {
+            "package": "packages/svelte/utils",
+            "production": 28,
+            "tests": 6,
+            "ratio": 0.21
+          }
+        ]
+      },
+      "reviewed": true,
+      "points": 8,
+      "deductions": [
+        {
+          "points": 3,
+          "rule": "hotspot",
+          "why": "PR #789 touches 5 hotspots src/platform/i18n/src/messages/fr.ts (6 of the last 6 releases), src/platform/i18n/src/messages/es.ts (6 of the last 6 releases), src/platform/i18n/src/messages/de.ts (6 of the last 6 releases) and 2 more",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/789/files#diff-321719a6ddc2f02417d759b6d7e7f703a79e4ac5dd1945186f199dc3a62d8912",
+          "file": "src/platform/i18n/src/messages/fr.ts",
+          "pr": 789,
+          "author": "Leigh Griffin"
+        },
+        {
+          "points": 5,
+          "rule": "ownership",
+          "why": "src/platform/i18n/src/messages/hi.ts had 3 authors this release (PR #667, PR #721, PR #789): no one holds the whole picture",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/789/files#diff-d293558b6bddc4ad33ea331b00d22519b4de06ddca428343986bb65f8c19c985",
+          "file": "src/platform/i18n/src/messages/hi.ts",
+          "pr": 789,
+          "author": "Leigh Griffin"
+        }
+      ]
+    },
+    {
+      "pr": 792,
+      "sha": "a7d4a0baa53b5776db67a6802a656ded6ef8bcf2",
+      "title": "refactor(reader): build the server's database client in one module (none)",
+      "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/792",
+      "direct": false,
+      "release": false,
+      "author": "Leigh Griffin",
+      "firstContribution": false,
+      "files": [
+        "CHANGELOG.md",
+        "docs/ARCHITECTURE.md",
+        "docs/guides/SERVER-WRITES.md",
+        "src/apps/reader/src/lib/server/api/service-client.ts",
+        "src/apps/reader/src/lib/server/supabase-service.ts",
+        "src/apps/reader/src/routes/api/courses/[courseid]/enrollment/+server.ts",
+        "src/apps/reader/src/routes/api/courses/[courseid]/locks/+server.ts",
+        "tests/architecture/browser-data-access.test.ts",
+        "tests/architecture/dependency-rules.test.ts",
+        "tests/architecture/fixtures/workspace/src/apps/reader/src/lib/server/api/service-client.ts",
+        "tests/architecture/fixtures/workspace/src/apps/reader/src/lib/server/own-client.ts",
+        "tests/architecture/known-portability.txt",
+        "tests/bdd/features/developer/server-database-client.feature",
+        "tests/bdd/steps/developer/server-database-client.steps.ts",
+        "tests/bdd/steps/instructor/content-lock-changes.steps.ts",
+        "tests/bdd/steps/instructor/enrollment-export.steps.ts",
+        "tests/unit/reader/lock-enrollment.test.ts",
+        "tools/config/.dependency-cruiser.cjs"
+      ],
+      "churn": 152,
+      "hotspotsTouched": [
+        "src/apps/reader/src/routes/api/courses/[courseid]/enrollment/+server.ts"
+      ],
+      "testDelta": {
+        "production": 34,
+        "tests": 100,
+        "ratio": 2.94,
+        "packages": [
+          {
+            "package": "apps/reader",
+            "production": 34,
+            "tests": 100,
+            "ratio": 2.94
+          }
+        ]
+      },
+      "reviewed": true,
+      "points": 3,
+      "deductions": [
+        {
+          "points": 3,
+          "rule": "hotspot",
+          "why": "PR #792 touches hotspot src/apps/reader/src/routes/api/courses/[courseid]/enrollment/+server.ts (3 of the last 6 releases)",
+          "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/792/files#diff-3269bedd44ae0d9e3fc70cf6ab376c33996c4aad12802a6cc532d70140429961",
+          "file": "src/apps/reader/src/routes/api/courses/[courseid]/enrollment/+server.ts",
+          "pr": 792,
+          "author": "Leigh Griffin"
+        }
+      ]
+    },
+    {
+      "pr": 812,
+      "sha": "bd8b896577775681960b780a30c439cb37d1d727",
+      "title": "chore(tutors): move the tutors npm package to 5.5.2 (none)",
+      "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/812",
+      "direct": false,
+      "release": false,
+      "author": "Eamonn de Leastar",
+      "firstContribution": false,
+      "files": [
+        "CHANGELOG.md",
+        "src/apps/cli/npm/tutors/package.json",
+        "src/apps/cli/package.json"
+      ],
+      "churn": 5,
+      "hotspotsTouched": [],
+      "testDelta": {
+        "production": 0,
+        "tests": 0,
+        "ratio": null,
+        "packages": []
+      },
+      "reviewed": true,
+      "points": 0,
+      "deductions": []
+    },
+    {
+      "pr": 818,
+      "sha": "b892f2ebbf6c637a393add7d47807f686a1e396b",
+      "title": "fix(deps): ws 8.23.4, js-yaml 4.3.3 and 3.15.3 for five advisories (sbom, vulns)",
+      "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/818",
+      "direct": false,
+      "release": false,
+      "author": "Leigh Griffin",
+      "firstContribution": false,
+      "files": [
+        "CHANGELOG.md",
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml"
+      ],
+      "churn": 55,
+      "hotspotsTouched": [],
+      "testDelta": {
+        "production": 0,
+        "tests": 0,
+        "ratio": null,
+        "packages": []
+      },
+      "reviewed": true,
+      "points": 0,
+      "deductions": [],
+      "declares": {
+        "artefacts": [
+          "sbom",
+          "vulns"
+        ],
+        "entry": "fix(deps): ws 8.23.4, js-yaml 4.3.3 and 3.15.3 for five advisories",
+        "source": "title"
+      }
+    },
+    {
+      "pr": 816,
+      "sha": "a7285c6e21b629e834aa4876dc79a96f681f9bc7",
+      "title": "ci(images): build arm64 on native runners instead of emulation (image-manifest)",
+      "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/816",
+      "direct": false,
+      "release": false,
+      "author": "Leigh Griffin",
+      "firstContribution": false,
+      "files": [
+        ".github/ci-images/Dockerfile",
+        ".github/dependabot.yml",
+        ".github/workflows/image-build.yml",
+        "CHANGELOG.md",
+        "README.md",
+        "operate/deploy/README.md",
+        "tests/conformance/no-docker-hub.test.ts",
+        "tests/conformance/promote-image.test.ts",
+        "tools/scripts/release-candidate.ts"
+      ],
+      "churn": 312,
+      "hotspotsTouched": [],
+      "testDelta": {
+        "production": 0,
+        "tests": 62,
+        "ratio": null,
+        "packages": []
+      },
+      "reviewed": true,
+      "points": 0,
+      "deductions": [],
+      "declares": {
+        "artefacts": [
+          "image-manifest"
+        ],
+        "entry": "ci(images): build arm64 on native runners instead of emulation",
+        "source": "title"
+      }
+    },
+    {
+      "pr": 815,
+      "sha": "0d4e5cb45c8f235e66d17f0acdb8f11837c02df2",
+      "title": "ci(release): link the release gate to the harness verdict and its report (none)",
+      "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/815",
+      "direct": false,
+      "release": false,
+      "author": "Leigh Griffin",
+      "firstContribution": false,
+      "files": [
+        ".github/release-please/config.json",
+        ".github/workflows/release-harness-report.yml",
+        "CHANGELOG.md",
+        "docs/RELEASES.md",
+        "docs/guides/Release-Strategy.md",
+        "tests/bdd/features/developer/release-please.feature",
+        "tests/bdd/steps/developer/release-please.steps.ts",
+        "tests/conformance/release-report-comment.test.ts",
+        "tools/scripts/release-report-comment.ts"
+      ],
+      "churn": 84,
+      "hotspotsTouched": [],
+      "testDelta": {
+        "production": 0,
+        "tests": 52,
+        "ratio": null,
+        "packages": []
+      },
+      "reviewed": true,
+      "points": 0,
+      "deductions": []
+    }
+  ],
+  "signals": {
+    "churn": {
+      "status": "measured",
+      "apps": [
+        {
+          "app": "reader",
+          "churn": 638,
+          "median": 868.5,
+          "above": false,
+          "history": [
+            1419,
+            318,
+            2135,
+            3795,
+            2,
+            109
+          ]
+        },
+        {
+          "app": "catalogue",
+          "churn": 12,
+          "median": 44,
+          "above": false,
+          "history": [
+            43,
+            45,
+            60,
+            206,
+            2,
+            11
+          ]
+        },
+        {
+          "app": "live",
+          "churn": 15,
+          "median": 29,
+          "above": false,
+          "history": [
+            13,
+            45,
+            50,
+            308,
+            2,
+            3
+          ]
+        },
+        {
+          "app": "time",
+          "churn": 166,
+          "median": 44,
+          "above": true,
+          "history": [
+            43,
+            45,
+            1088,
+            2177,
+            2,
+            15
+          ]
+        }
+      ]
+    },
+    "hotspots": {
+      "status": "measured",
+      "files": [
+        {
+          "path": "packages/svelte/utils/i18n/src/messages/fr.ts",
+          "releases": 6,
+          "weight": 483
+        },
+        {
+          "path": "packages/svelte/utils/i18n/src/messages/es.ts",
+          "releases": 6,
+          "weight": 461
+        },
+        {
+          "path": "packages/svelte/utils/i18n/src/messages/de.ts",
+          "releases": 6,
+          "weight": 447
+        },
+        {
+          "path": "packages/svelte/utils/i18n/src/messages/it.ts",
+          "releases": 6,
+          "weight": 397
+        },
+        {
+          "path": "packages/svelte/utils/i18n/src/messages/ga.ts",
+          "releases": 5,
+          "weight": 374
+        },
+        {
+          "path": "packages/svelte/utils/i18n/src/messages/en.ts",
+          "releases": 5,
+          "weight": 373
+        },
+        {
+          "path": "packages/svelte/course/src/markdown/services/markdown.svelte.ts",
+          "releases": 5,
+          "weight": 172
+        },
+        {
+          "path": "packages/svelte/course/src/course/services/course.svelte.ts",
+          "releases": 5,
+          "weight": 142
+        },
+        {
+          "path": "packages/jsr/model/src/utils/markdown-utils.ts",
+          "releases": 5,
+          "weight": 60
+        },
+        {
+          "path": "packages/jsr/gen/src/utils/file-utils.ts",
+          "releases": 4,
+          "weight": 192
+        },
+        {
+          "path": "packages/svelte/ui-primitives/src/components/LoContextTreeView.svelte",
+          "releases": 4,
+          "weight": 175
+        },
+        {
+          "path": "apps/reader/src/hooks.server.ts",
+          "releases": 4,
+          "weight": 157
+        },
+        {
+          "path": "packages/svelte/course/src/course/services/lo-tree.ts",
+          "releases": 4,
+          "weight": 109
+        },
+        {
+          "path": "packages/jsr/model/src/utils/course-utils.ts",
+          "releases": 4,
+          "weight": 58
+        },
+        {
+          "path": "packages/jsr/tutors-lite/main.ts",
+          "releases": 4,
+          "weight": 53
+        },
+        {
+          "path": "packages/jsr/create/src/cli.ts",
+          "releases": 4,
+          "weight": 47
+        },
+        {
+          "path": "apps/reader/playwright.config.ts",
+          "releases": 4,
+          "weight": 46
+        },
+        {
+          "path": "apps/time/src/hooks.server.ts",
+          "releases": 4,
+          "weight": 41
+        },
+        {
+          "path": "packages/jsr/gen/src/tutors.ts",
+          "releases": 4,
+          "weight": 41
+        },
+        {
+          "path": "apps/reader/src/app.css",
+          "releases": 4,
+          "weight": 23
+        },
+        {
+          "path": "apps/catalogue/src/app.css",
+          "releases": 4,
+          "weight": 19
+        },
+        {
+          "path": "apps/live/src/app.css",
+          "releases": 4,
+          "weight": 19
+        },
+        {
+          "path": "packages/svelte/community/src/utils/supabase-client.ts",
+          "releases": 3,
+          "weight": 535
+        },
+        {
+          "path": "packages/svelte/quiz/src/services/quiz-parser.ts",
+          "releases": 3,
+          "weight": 484
+        },
+        {
+          "path": "apps/reader/src/routes/(create)/create/+page.svelte",
+          "releases": 3,
+          "weight": 334
+        },
+        {
+          "path": "packages/svelte/ui-components/src/quiz/QuizQuestion.svelte",
+          "releases": 3,
+          "weight": 298
+        },
+        {
+          "path": "packages/svelte/ui-navigators/src/CourseNavigation.svelte",
+          "releases": 3,
+          "weight": 227
+        },
+        {
+          "path": "packages/svelte/community/src/services/presence.svelte.ts",
+          "releases": 3,
+          "weight": 223
+        },
+        {
+          "path": "apps/reader/src/routes/(course-reader)/search/[courseid]/+page.svelte",
+          "releases": 3,
+          "weight": 181
+        },
+        {
+          "path": "packages/svelte/connect/src/services/connect.svelte.ts",
+          "releases": 3,
+          "weight": 178
+        },
+        {
+          "path": "packages/svelte/quiz/src/services/quiz-content.ts",
+          "releases": 3,
+          "weight": 158
+        },
+        {
+          "path": "apps/reader/src/routes/api/courses/[courseid]/enrollment/+server.ts",
+          "releases": 3,
+          "weight": 115
+        },
+        {
+          "path": "packages/svelte/app-config/src/svelte.js",
+          "releases": 3,
+          "weight": 115
+        },
+        {
+          "path": "packages/svelte/ui-primitives/src/components/ErrorPage.svelte",
+          "releases": 3,
+          "weight": 114
+        },
+        {
+          "path": "packages/svelte/utils/logger/src/request-logger.ts",
+          "releases": 3,
+          "weight": 92
+        },
+        {
+          "path": "apps/reader/src/routes/(create)/create/DownloadStep.svelte",
+          "releases": 3,
+          "weight": 85
+        },
+        {
+          "path": "apps/reader/src/routes/(course-reader)/+layout.svelte",
+          "releases": 3,
+          "weight": 74
+        },
+        {
+          "path": "packages/svelte/ui-components/src/learning-objects/content/talk/TalkMarp.svelte",
+          "releases": 3,
+          "weight": 70
+        },
+        {
+          "path": "packages/svelte/ui-components/src/time/Catalogue.svelte",
+          "releases": 3,
+          "weight": 70
+        },
+        {
+          "path": "apps/time/src/app.css",
+          "releases": 3,
+          "weight": 66
+        },
+        {
+          "path": "packages/svelte/app-config/src/env.js",
+          "releases": 3,
+          "weight": 60
+        },
+        {
+          "path": "packages/svelte/themes/src/services/themes.svelte.ts",
+          "releases": 3,
+          "weight": 59
+        },
+        {
+          "path": "packages/svelte/ui-components/src/learning-objects/content/QuizLo.svelte",
+          "releases": 3,
+          "weight": 58
+        },
+        {
+          "path": "apps/reader/src/routes/(create)/create/PreviewStep.svelte",
+          "releases": 3,
+          "weight": 52
+        },
+        {
+          "path": "packages/svelte/community/src/services/analytics.svelte.ts",
+          "releases": 3,
+          "weight": 41
+        },
+        {
+          "path": "packages/jsr/gen/src/utils/llms.ts",
+          "releases": 3,
+          "weight": 38
+        },
+        {
+          "path": "packages/svelte/community/src/utils/error-transport.ts",
+          "releases": 3,
+          "weight": 37
+        },
+        {
+          "path": "packages/svelte/ui-components/src/learning-objects/layout/Cards.svelte",
+          "releases": 3,
+          "weight": 33
+        },
+        {
+          "path": "apps/reader/src/routes/+layout.server.ts",
+          "releases": 3,
+          "weight": 32
+        },
+        {
+          "path": "apps/catalogue/src/hooks.server.ts",
+          "releases": 3,
+          "weight": 28
+        },
+        {
+          "path": "apps/live/src/hooks.server.ts",
+          "releases": 3,
+          "weight": 28
+        },
+        {
+          "path": "packages/jsr/gen/src/services/course-builder.ts",
+          "releases": 3,
+          "weight": 21
+        },
+        {
+          "path": "packages/jsr/time/src/services/base-lab-model.ts",
+          "releases": 3,
+          "weight": 20
+        },
+        {
+          "path": "packages/svelte/themes/src/styles/index.css",
+          "releases": 3,
+          "weight": 14
+        },
+        {
+          "path": "packages/jsr/model/src/utils/markdown-plugins.ts",
+          "releases": 3,
+          "weight": 11
+        },
+        {
+          "path": "packages/jsr/tutors/main.ts",
+          "releases": 3,
+          "weight": 10
+        }
+      ],
+      "touched": [
+        {
+          "path": "src/ui/primitives/src/components/LoContextTreeView.svelte",
+          "prs": [
+            765
+          ]
+        },
+        {
+          "path": "src/platform/i18n/src/messages/fr.ts",
+          "prs": [
+            721,
+            789
+          ]
+        },
+        {
+          "path": "src/platform/i18n/src/messages/es.ts",
+          "prs": [
+            721,
+            789
+          ]
+        },
+        {
+          "path": "src/platform/i18n/src/messages/de.ts",
+          "prs": [
+            721,
+            789
+          ]
+        },
+        {
+          "path": "src/platform/i18n/src/messages/it.ts",
+          "prs": [
+            721,
+            789
+          ]
+        },
+        {
+          "path": "src/platform/i18n/src/messages/ga.ts",
+          "prs": [
+            721,
+            789
+          ]
+        },
+        {
+          "path": "src/platform/i18n/src/messages/en.ts",
+          "prs": [
+            721
+          ]
+        },
+        {
+          "path": "src/ui/themes/src/services/themes.svelte.ts",
+          "prs": [
+            763
+          ]
+        },
+        {
+          "path": "src/course/generator/src/services/course-builder.ts",
+          "prs": [
+            775
+          ]
+        },
+        {
+          "path": "src/services/identity/connect/src/services/connect.svelte.ts",
+          "prs": [
+            777
+          ]
+        },
+        {
+          "path": "src/apps/reader/src/routes/api/courses/[courseid]/enrollment/+server.ts",
+          "prs": [
+            792
+          ]
+        }
+      ]
+    },
+    "ownership": {
+      "files": [
+        {
+          "path": "src/platform/i18n/src/messages/hi.ts",
+          "authors": 3,
+          "prs": [
+            667,
+            721,
+            789
+          ]
+        }
+      ]
+    },
+    "orphans": {
+      "diffs": {
+        "status": "measured",
+        "source": "pnpm release:changelog --json",
+        "items": []
+      },
+      "entries": {
+        "status": "not measured",
+        "reason": "CHANGELOG.md at 0d4e5cb45c8f235e66d17f0acdb8f11837c02df2 has no \"### v0d4e5cb45c8f235e66d17f0acdb8f11837c02df2\" entries under a product section"
+      }
+    },
+    "tests": {
+      "packages": [
+        {
+          "package": "apps/live",
+          "production": 3,
+          "tests": 64,
+          "ratio": 21.33,
+          "below": false
+        },
+        {
+          "package": "apps/reader",
+          "production": 587,
+          "tests": 1218,
+          "ratio": 2.07,
+          "below": false
+        },
+        {
+          "package": "apps/time",
+          "production": 150,
+          "tests": 1255,
+          "ratio": 8.37,
+          "below": false
+        },
+        {
+          "package": "packages/jsr-forward",
+          "production": 28,
+          "tests": 290,
+          "ratio": 10.36,
+          "below": false
+        },
+        {
+          "package": "packages/jsr/course-rules",
+          "production": 6,
+          "tests": 1129,
+          "ratio": 188.17,
+          "below": false
+        },
+        {
+          "package": "packages/jsr/create",
+          "production": 343,
+          "tests": 1129,
+          "ratio": 3.29,
+          "below": false
+        },
+        {
+          "package": "packages/jsr/gen",
+          "production": 6,
+          "tests": 301,
+          "ratio": 50.17,
+          "below": false
+        },
+        {
+          "package": "packages/jsr/time",
+          "production": 3,
+          "tests": 1054,
+          "ratio": 351.33,
+          "below": false
+        },
+        {
+          "package": "packages/jsr/tutors-cli",
+          "production": 5,
+          "tests": 215,
+          "ratio": 43,
+          "below": false
+        },
+        {
+          "package": "packages/jsr/types",
+          "production": 2,
+          "tests": 1054,
+          "ratio": 527,
+          "below": false
+        },
+        {
+          "package": "packages/npm",
+          "production": 12,
+          "tests": 0,
+          "ratio": 0,
+          "below": true
+        },
+        {
+          "package": "packages/svelte/app-config",
+          "production": 5,
+          "tests": 1054,
+          "ratio": 210.8,
+          "below": false
+        },
+        {
+          "package": "packages/svelte/community",
+          "production": 2,
+          "tests": 137,
+          "ratio": 68.5,
+          "below": false
+        },
+        {
+          "package": "packages/svelte/connect",
+          "production": 30,
+          "tests": 137,
+          "ratio": 4.57,
+          "below": false
+        },
+        {
+          "package": "packages/svelte/course",
+          "production": 8,
+          "tests": 181,
+          "ratio": 22.63,
+          "below": false
+        },
+        {
+          "package": "packages/svelte/themes",
+          "production": 21,
+          "tests": 275,
+          "ratio": 13.1,
+          "below": false
+        },
+        {
+          "package": "packages/svelte/ui-components",
+          "production": 42,
+          "tests": 255,
+          "ratio": 6.07,
+          "below": false
+        },
+        {
+          "package": "packages/svelte/ui-navigators",
+          "production": 61,
+          "tests": 1161,
+          "ratio": 19.03,
+          "below": false
+        },
+        {
+          "package": "packages/svelte/ui-primitives",
+          "production": 18,
+          "tests": 64,
+          "ratio": 3.56,
+          "below": false
+        },
+        {
+          "package": "packages/svelte/utils",
+          "production": 645,
+          "tests": 1081,
+          "ratio": 1.68,
+          "below": false
+        }
+      ]
+    },
+    "reviews": {
+      "status": "measured",
+      "reviewed": [
+        742,
+        667,
+        749,
+        757,
+        656,
+        765,
+        744,
+        740,
+        769,
+        721,
+        773,
+        753,
+        751,
+        759,
+        761,
+        763,
+        704,
+        775,
+        777,
+        799,
+        790,
+        808,
+        791,
+        806,
+        810,
+        787,
+        788,
+        789,
+        792,
+        812,
+        818,
+        816,
+        815
+      ],
+      "unreviewed": [
+        802
+      ],
+      "unknown": [],
+      "problems": [],
+      "direct": []
+    },
+    "dependencies": {
+      "status": "measured",
+      "majorBumps": [
+        {
+          "kind": "major",
+          "name": "typescript",
+          "importer": ".",
+          "from": "6.0.3",
+          "to": "7.1.2",
+          "pr": 765
+        },
+        {
+          "kind": "major",
+          "name": "typescript",
+          "importer": "src/apps/catalogue",
+          "from": "6.0.3",
+          "to": "7.1.2",
+          "pr": 765
+        },
+        {
+          "kind": "major",
+          "name": "typescript",
+          "importer": "src/apps/live",
+          "from": "6.0.3",
+          "to": "7.1.2",
+          "pr": 765
+        },
+        {
+          "kind": "major",
+          "name": "typescript",
+          "importer": "src/apps/reader",
+          "from": "6.0.3",
+          "to": "7.1.2",
+          "pr": 765
+        },
+        {
+          "kind": "major",
+          "name": "typescript",
+          "importer": "src/apps/time",
+          "from": "6.0.3",
+          "to": "7.1.2",
+          "pr": 765
+        },
+        {
+          "kind": "major",
+          "name": "typescript",
+          "importer": "src/apps/validator",
+          "from": "6.0.3",
+          "to": "7.1.2",
+          "pr": 765
+        },
+        {
+          "kind": "major",
+          "name": "typescript",
+          "importer": "src/platform/app-config",
+          "from": "6.0.3",
+          "to": "7.1.2",
+          "pr": 765
+        },
+        {
+          "kind": "major",
+          "name": "typescript",
+          "importer": "src/platform/i18n",
+          "from": "6.0.3",
+          "to": "7.1.2",
+          "pr": 765
+        },
+        {
+          "kind": "major",
+          "name": "typescript",
+          "importer": "src/ui/themes",
+          "from": "6.0.3",
+          "to": "7.1.2",
+          "pr": 765
+        }
+      ],
+      "newPackages": [
+        {
+          "kind": "new",
+          "name": "@marp-team/marpit",
+          "importer": "src/apps/cli/npm/tutors",
+          "to": "3.2.2",
+          "pr": 808
+        },
+        {
+          "kind": "new",
+          "name": "@sveltejs/ts-content-mapper",
+          "importer": ".",
+          "to": "0.2.1",
+          "pr": 765
+        },
+        {
+          "kind": "new",
+          "name": "@types/archiver",
+          "importer": ".",
+          "to": "8.0.0",
+          "pr": 775
+        },
+        {
+          "kind": "new",
+          "name": "@types/js-yaml",
+          "importer": ".",
+          "to": "4.0.9",
+          "pr": 765
+        },
+        {
+          "kind": "new",
+          "name": "@types/node",
+          "importer": ".",
+          "to": "26.2.0",
+          "pr": 765
+        },
+        {
+          "kind": "new",
+          "name": "amaro",
+          "importer": ".",
+          "to": "1.3.0",
+          "pr": 656
+        },
+        {
+          "kind": "new",
+          "name": "espree",
+          "importer": ".",
+          "to": "11.2.0",
+          "pr": 656
+        },
+        {
+          "kind": "new",
+          "name": "oxc-parser",
+          "importer": ".",
+          "to": "0.162.0",
+          "pr": 656
+        },
+        {
+          "kind": "new",
+          "name": "oxlint",
+          "importer": ".",
+          "to": "1.97.0",
+          "pr": 656
+        },
+        {
+          "kind": "new",
+          "name": "oxlint-tsgolint",
+          "importer": ".",
+          "to": "7.1.2000",
+          "pr": 777
+        }
+      ]
+    }
+  },
+  "notMeasured": [
+    {
+      "signal": "orphan entries (a changelog entry with no diff)",
+      "reason": "CHANGELOG.md at 0d4e5cb45c8f235e66d17f0acdb8f11837c02df2 has no \"### v0d4e5cb45c8f235e66d17f0acdb8f11837c02df2\" entries under a product section"
+    }
+  ],
+  "changeRisk": {
+    "score": 4,
+    "prs": [
+      {
+        "number": 742,
+        "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/742",
+        "reviewed": true,
+        "firstTimeContributor": false,
+        "hotspots": []
+      },
+      {
+        "number": 667,
+        "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/667",
+        "reviewed": true,
+        "firstTimeContributor": true,
+        "hotspots": []
+      },
+      {
+        "number": 749,
+        "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/749",
+        "reviewed": true,
+        "firstTimeContributor": false,
+        "hotspots": []
+      },
+      {
+        "number": 757,
+        "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/757",
+        "reviewed": true,
+        "firstTimeContributor": false,
+        "hotspots": []
+      },
+      {
+        "number": 656,
+        "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/656",
+        "reviewed": true,
+        "firstTimeContributor": false,
+        "hotspots": []
+      },
+      {
+        "number": 765,
+        "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/765",
+        "reviewed": true,
+        "firstTimeContributor": false,
+        "hotspots": [
+          "src/ui/primitives/src/components/LoContextTreeView.svelte"
+        ]
+      },
+      {
+        "number": 744,
+        "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/744",
+        "reviewed": true,
+        "firstTimeContributor": false,
+        "hotspots": []
+      },
+      {
+        "number": 740,
+        "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/740",
+        "reviewed": true,
+        "firstTimeContributor": false,
+        "hotspots": []
+      },
+      {
+        "number": 769,
+        "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/769",
+        "reviewed": true,
+        "firstTimeContributor": false,
+        "hotspots": []
+      },
+      {
+        "number": 721,
+        "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/721",
+        "reviewed": true,
+        "firstTimeContributor": false,
+        "hotspots": [
+          "src/platform/i18n/src/messages/fr.ts",
+          "src/platform/i18n/src/messages/es.ts",
+          "src/platform/i18n/src/messages/de.ts",
+          "src/platform/i18n/src/messages/it.ts",
+          "src/platform/i18n/src/messages/ga.ts",
+          "src/platform/i18n/src/messages/en.ts"
+        ]
+      },
+      {
+        "number": 773,
+        "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/773",
+        "reviewed": true,
+        "firstTimeContributor": false,
+        "hotspots": []
+      },
+      {
+        "number": 753,
+        "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/753",
+        "reviewed": true,
+        "firstTimeContributor": false,
+        "hotspots": []
+      },
+      {
+        "number": 751,
+        "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/751",
+        "reviewed": true,
+        "firstTimeContributor": false,
+        "hotspots": []
+      },
+      {
+        "number": 759,
+        "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/759",
+        "reviewed": true,
+        "firstTimeContributor": false,
+        "hotspots": []
+      },
+      {
+        "number": 761,
+        "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/761",
+        "reviewed": true,
+        "firstTimeContributor": false,
+        "hotspots": []
+      },
+      {
+        "number": 763,
+        "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/763",
+        "reviewed": true,
+        "firstTimeContributor": false,
+        "hotspots": [
+          "src/ui/themes/src/services/themes.svelte.ts"
+        ]
+      },
+      {
+        "number": 704,
+        "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/704",
+        "reviewed": true,
+        "firstTimeContributor": false,
+        "hotspots": []
+      },
+      {
+        "number": 775,
+        "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/775",
+        "reviewed": true,
+        "firstTimeContributor": false,
+        "hotspots": [
+          "src/course/generator/src/services/course-builder.ts"
+        ]
+      },
+      {
+        "number": 777,
+        "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/777",
+        "reviewed": true,
+        "firstTimeContributor": false,
+        "hotspots": [
+          "src/services/identity/connect/src/services/connect.svelte.ts"
+        ]
+      },
+      {
+        "number": 802,
+        "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/802",
+        "reviewed": false,
+        "firstTimeContributor": false,
+        "hotspots": []
+      },
+      {
+        "number": 799,
+        "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/799",
+        "reviewed": true,
+        "firstTimeContributor": false,
+        "hotspots": []
+      },
+      {
+        "number": 790,
+        "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/790",
+        "reviewed": true,
+        "firstTimeContributor": false,
+        "hotspots": []
+      },
+      {
+        "number": 808,
+        "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/808",
+        "reviewed": true,
+        "firstTimeContributor": false,
+        "hotspots": []
+      },
+      {
+        "number": 791,
+        "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/791",
+        "reviewed": true,
+        "firstTimeContributor": false,
+        "hotspots": []
+      },
+      {
+        "number": 806,
+        "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/806",
+        "reviewed": true,
+        "firstTimeContributor": false,
+        "hotspots": []
+      },
+      {
+        "number": 810,
+        "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/810",
+        "reviewed": true,
+        "firstTimeContributor": false,
+        "hotspots": []
+      },
+      {
+        "number": 787,
+        "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/787",
+        "reviewed": true,
+        "firstTimeContributor": false,
+        "hotspots": []
+      },
+      {
+        "number": 788,
+        "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/788",
+        "reviewed": true,
+        "firstTimeContributor": false,
+        "hotspots": []
+      },
+      {
+        "number": 789,
+        "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/789",
+        "reviewed": true,
+        "firstTimeContributor": false,
+        "hotspots": [
+          "src/platform/i18n/src/messages/fr.ts",
+          "src/platform/i18n/src/messages/es.ts",
+          "src/platform/i18n/src/messages/de.ts",
+          "src/platform/i18n/src/messages/it.ts",
+          "src/platform/i18n/src/messages/ga.ts"
+        ]
+      },
+      {
+        "number": 792,
+        "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/792",
+        "reviewed": true,
+        "firstTimeContributor": false,
+        "hotspots": [
+          "src/apps/reader/src/routes/api/courses/[courseid]/enrollment/+server.ts"
+        ]
+      },
+      {
+        "number": 812,
+        "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/812",
+        "reviewed": true,
+        "firstTimeContributor": false,
+        "hotspots": []
+      },
+      {
+        "number": 818,
+        "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/818",
+        "reviewed": true,
+        "firstTimeContributor": false,
+        "hotspots": []
+      },
+      {
+        "number": 816,
+        "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/816",
+        "reviewed": true,
+        "firstTimeContributor": false,
+        "hotspots": []
+      },
+      {
+        "number": 815,
+        "url": "https://github.com/tutors-sdk/tutors-mono-repo/pull/815",
+        "reviewed": true,
+        "firstTimeContributor": false,
+        "hotspots": []
+      }
+    ],
+    "direct": [],
+    "deductions": [
+      {
+        "points": 10,
+        "rule": "tests",
+        "why": "PR #667, a first contribution, changed 512 production lines in packages/svelte/utils with 21 test lines (0.04): below 0.2",
+        "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/667/files#diff-d293558b6bddc4ad33ea331b00d22519b4de06ddca428343986bb65f8c19c985",
+        "file": "src/platform/i18n/src/messages/hi.ts",
+        "pr": 667,
+        "author": "Pushkar Panwar"
+      },
+      {
+        "points": 3,
+        "rule": "hotspot",
+        "why": "PR #765 touches hotspot src/ui/primitives/src/components/LoContextTreeView.svelte (4 of the last 6 releases)",
+        "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/765/files#diff-2af12a11e8a8ffd37d9b7566c9f9781018662f8903e7868bd70cb90013353a5e",
+        "file": "src/ui/primitives/src/components/LoContextTreeView.svelte",
+        "pr": 765,
+        "author": "Leigh Griffin"
+      },
+      {
+        "points": 5,
+        "rule": "dependency",
+        "why": "PR #765 moves typescript 6.0.3 → 7.1.2 in the root: a major bump, ground the journeys may not cover",
+        "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/765/files#diff-32824c984905bb02bc7ffcef96a77addd1f1602cff71a11fbbfdd7f53ee026bb",
+        "file": "pnpm-lock.yaml",
+        "pr": 765,
+        "author": "Leigh Griffin"
+      },
+      {
+        "points": 5,
+        "rule": "dependency",
+        "why": "PR #765 moves typescript 6.0.3 → 7.1.2 in src/apps/catalogue: a major bump, ground the journeys may not cover",
+        "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/765/files#diff-32824c984905bb02bc7ffcef96a77addd1f1602cff71a11fbbfdd7f53ee026bb",
+        "file": "pnpm-lock.yaml",
+        "pr": 765,
+        "author": "Leigh Griffin"
+      },
+      {
+        "points": 5,
+        "rule": "dependency",
+        "why": "PR #765 moves typescript 6.0.3 → 7.1.2 in src/apps/live: a major bump, ground the journeys may not cover",
+        "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/765/files#diff-32824c984905bb02bc7ffcef96a77addd1f1602cff71a11fbbfdd7f53ee026bb",
+        "file": "pnpm-lock.yaml",
+        "pr": 765,
+        "author": "Leigh Griffin"
+      },
+      {
+        "points": 5,
+        "rule": "dependency",
+        "why": "PR #765 moves typescript 6.0.3 → 7.1.2 in src/apps/reader: a major bump, ground the journeys may not cover",
+        "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/765/files#diff-32824c984905bb02bc7ffcef96a77addd1f1602cff71a11fbbfdd7f53ee026bb",
+        "file": "pnpm-lock.yaml",
+        "pr": 765,
+        "author": "Leigh Griffin"
+      },
+      {
+        "points": 5,
+        "rule": "dependency",
+        "why": "PR #765 moves typescript 6.0.3 → 7.1.2 in src/apps/time: a major bump, ground the journeys may not cover",
+        "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/765/files#diff-32824c984905bb02bc7ffcef96a77addd1f1602cff71a11fbbfdd7f53ee026bb",
+        "file": "pnpm-lock.yaml",
+        "pr": 765,
+        "author": "Leigh Griffin"
+      },
+      {
+        "points": 5,
+        "rule": "dependency",
+        "why": "PR #765 moves typescript 6.0.3 → 7.1.2 in src/apps/validator: a major bump, ground the journeys may not cover",
+        "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/765/files#diff-32824c984905bb02bc7ffcef96a77addd1f1602cff71a11fbbfdd7f53ee026bb",
+        "file": "pnpm-lock.yaml",
+        "pr": 765,
+        "author": "Leigh Griffin"
+      },
+      {
+        "points": 5,
+        "rule": "dependency",
+        "why": "PR #765 moves typescript 6.0.3 → 7.1.2 in src/platform/app-config: a major bump, ground the journeys may not cover",
+        "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/765/files#diff-32824c984905bb02bc7ffcef96a77addd1f1602cff71a11fbbfdd7f53ee026bb",
+        "file": "pnpm-lock.yaml",
+        "pr": 765,
+        "author": "Leigh Griffin"
+      },
+      {
+        "points": 5,
+        "rule": "dependency",
+        "why": "PR #765 moves typescript 6.0.3 → 7.1.2 in src/platform/i18n: a major bump, ground the journeys may not cover",
+        "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/765/files#diff-32824c984905bb02bc7ffcef96a77addd1f1602cff71a11fbbfdd7f53ee026bb",
+        "file": "pnpm-lock.yaml",
+        "pr": 765,
+        "author": "Leigh Griffin"
+      },
+      {
+        "points": 5,
+        "rule": "dependency",
+        "why": "PR #765 moves typescript 6.0.3 → 7.1.2 in src/ui/themes: a major bump, ground the journeys may not cover",
+        "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/765/files#diff-32824c984905bb02bc7ffcef96a77addd1f1602cff71a11fbbfdd7f53ee026bb",
+        "file": "pnpm-lock.yaml",
+        "pr": 765,
+        "author": "Leigh Griffin"
+      },
+      {
+        "points": 3,
+        "rule": "hotspot",
+        "why": "PR #721 touches 6 hotspots src/platform/i18n/src/messages/fr.ts (6 of the last 6 releases), src/platform/i18n/src/messages/es.ts (6 of the last 6 releases), src/platform/i18n/src/messages/de.ts (6 of the last 6 releases) and 3 more",
+        "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/721/files#diff-321719a6ddc2f02417d759b6d7e7f703a79e4ac5dd1945186f199dc3a62d8912",
+        "file": "src/platform/i18n/src/messages/fr.ts",
+        "pr": 721,
+        "author": "Eamonn de Leastar"
+      },
+      {
+        "points": 5,
+        "rule": "churn",
+        "why": "time churn 166 lines, above 2× its median of 44 over the last 6 releases; PR #721 is the largest part (134 lines)",
+        "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/721/files#diff-198e0f2df823704692b83b7024edbe1e48ccbd4f11d09839294cf997441f0fd5",
+        "file": "src/apps/time/src/lib/components/tables/AssignmentsTable.svelte",
+        "pr": 721,
+        "author": "Eamonn de Leastar"
+      },
+      {
+        "points": 3,
+        "rule": "hotspot",
+        "why": "PR #763 touches hotspot src/ui/themes/src/services/themes.svelte.ts (3 of the last 6 releases)",
+        "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/763/files#diff-5737edffc602e20e8debeb2330664cf759dff9703579bc5234b04e5cfd2fb434",
+        "file": "src/ui/themes/src/services/themes.svelte.ts",
+        "pr": 763,
+        "author": "Leigh Griffin"
+      },
+      {
+        "points": 3,
+        "rule": "hotspot",
+        "why": "PR #775 touches hotspot src/course/generator/src/services/course-builder.ts (3 of the last 6 releases)",
+        "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/775/files#diff-220d76da8259f80951228cf1dd352107818d4a88322340a32eb55de1739a0654",
+        "file": "src/course/generator/src/services/course-builder.ts",
+        "pr": 775,
+        "author": "Leigh Griffin"
+      },
+      {
+        "points": 3,
+        "rule": "hotspot",
+        "why": "PR #777 touches hotspot src/services/identity/connect/src/services/connect.svelte.ts (3 of the last 6 releases)",
+        "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/777/files#diff-f40f078b3f7d1a96e68075870b26c9525fc80cf0cc7e92335362d5ff3280ff4c",
+        "file": "src/services/identity/connect/src/services/connect.svelte.ts",
+        "pr": 777,
+        "author": "Leigh Griffin"
+      },
+      {
+        "points": 0,
+        "rule": "review",
+        "floor": true,
+        "why": "PR #802 was merged with no approving review",
+        "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/802",
+        "pr": 802,
+        "author": "Eamonn de Leastar"
+      },
+      {
+        "points": 10,
+        "rule": "tests",
+        "why": "PR #808 changed 12 production lines in packages/npm with 0 test lines (0.00): below 0.2",
+        "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/808/files#diff-70f928f8f6e113feae6386432a825059e3cdc9ebefc5aa0fbd5adc49efe0ad48",
+        "file": "src/apps/cli/npm/tutors/build.mjs",
+        "pr": 808,
+        "author": "Leigh Griffin"
+      },
+      {
+        "points": 3,
+        "rule": "hotspot",
+        "why": "PR #789 touches 5 hotspots src/platform/i18n/src/messages/fr.ts (6 of the last 6 releases), src/platform/i18n/src/messages/es.ts (6 of the last 6 releases), src/platform/i18n/src/messages/de.ts (6 of the last 6 releases) and 2 more",
+        "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/789/files#diff-321719a6ddc2f02417d759b6d7e7f703a79e4ac5dd1945186f199dc3a62d8912",
+        "file": "src/platform/i18n/src/messages/fr.ts",
+        "pr": 789,
+        "author": "Leigh Griffin"
+      },
+      {
+        "points": 5,
+        "rule": "ownership",
+        "why": "src/platform/i18n/src/messages/hi.ts had 3 authors this release (PR #667, PR #721, PR #789): no one holds the whole picture",
+        "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/789/files#diff-d293558b6bddc4ad33ea331b00d22519b4de06ddca428343986bb65f8c19c985",
+        "file": "src/platform/i18n/src/messages/hi.ts",
+        "pr": 789,
+        "author": "Leigh Griffin"
+      },
+      {
+        "points": 3,
+        "rule": "hotspot",
+        "why": "PR #792 touches hotspot src/apps/reader/src/routes/api/courses/[courseid]/enrollment/+server.ts (3 of the last 6 releases)",
+        "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/792/files#diff-3269bedd44ae0d9e3fc70cf6ab376c33996c4aad12802a6cc532d70140429961",
+        "file": "src/apps/reader/src/routes/api/courses/[courseid]/enrollment/+server.ts",
+        "pr": 792,
+        "author": "Leigh Griffin"
+      }
+    ],
+    "gaps": [
+      "orphan entries (a changelog entry with no diff): CHANGELOG.md at 0d4e5cb45c8f235e66d17f0acdb8f11837c02df2 has no \"### v0d4e5cb45c8f235e66d17f0acdb8f11837c02df2\" entries under a product section"
+    ],
+    "orphans": 0,
+    "evidence": "changes.json"
+  },
+  "harness": {
+    "version": "1.69.3",
+    "contractVersion": "1.69.2"
+  },
+  "traceability": {
+    "entries": [
+      {
+        "entry": "#667 feat(i18n): add Hindi (hi) locale",
+        "kind": "feature",
+        "ears": "tests/bdd/features/developer/i18n-localisation.feature",
+        "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/667"
+      },
+      {
+        "entry": "#749 fix(deps): parse5 8.1.1 for CVE-2026-133245 (sbom, vulns)",
+        "kind": "fix",
+        "ears": null,
+        "claimed": false,
+        "declares": [
+          "sbom",
+          "vulns"
+        ],
+        "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/749"
+      },
+      {
+        "entry": "#744 fix(release): create the release/X.Y.Z snapshot when the branch does not exist yet (none)",
+        "kind": "fix",
+        "ears": null,
+        "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/744"
+      },
+      {
+        "entry": "#751 fix(reader): keep locked cards readable and name View Online as drawn (axe, dom, screenshot)",
+        "kind": "fix",
+        "ears": "tests/bdd/features/ui/accessibility.feature",
+        "claimed": false,
+        "declares": [
+          "axe",
+          "dom",
+          "screenshot"
+        ],
+        "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/751"
+      },
+      {
+        "entry": "#802 fix(deps): better-auth, es-toolkit and postcss-selector-parser for three advisories (sbom, vulns)",
+        "kind": "fix",
+        "ears": null,
+        "claimed": false,
+        "declares": [
+          "sbom",
+          "vulns"
+        ],
+        "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/802"
+      },
+      {
+        "entry": "#799 fix(reader): open a lab that is only a PDF (dom)",
+        "kind": "fix",
+        "ears": null,
+        "claimed": false,
+        "declares": [
+          "dom"
+        ],
+        "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/799"
+      },
+      {
+        "entry": "#790 fix(observability): Grafana's reporting views apply to a date calendar and count active time in seconds (none)",
+        "kind": "fix",
+        "ears": null,
+        "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/790"
+      },
+      {
+        "entry": "#808 fix(cli): hold marpit below 3.2.4 so tutors builds when installed from npm (sbom)",
+        "kind": "fix",
+        "ears": null,
+        "claimed": false,
+        "declares": [
+          "sbom"
+        ],
+        "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/808"
+      },
+      {
+        "entry": "#806 fix(deps): minimatch 11.0.30 for GHSA-p9q2-3w37-w9wr (sbom, vulns)",
+        "kind": "fix",
+        "ears": null,
+        "claimed": false,
+        "declares": [
+          "sbom",
+          "vulns"
+        ],
+        "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/806"
+      },
+      {
+        "entry": "#818 fix(deps): ws 8.23.4, js-yaml 4.3.3 and 3.15.3 for five advisories (sbom, vulns)",
+        "kind": "fix",
+        "ears": null,
+        "claimed": false,
+        "declares": [
+          "sbom",
+          "vulns"
+        ],
+        "evidence": "https://github.com/tutors-sdk/tutors-mono-repo/pull/818"
+      }
+    ],
+    "evidence": "changes.json and claims.yaml"
+  }
+}
