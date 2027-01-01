@@ -1,6 +1,6 @@
 # The integration contract
 
-Contract version: `1.69.1`
+Contract version: `1.69.2`
 
 This is what `tutors-sdk/tutors-mono-repo` (or anything else) may build
 against. Everything here is derived from the code, and
@@ -2245,6 +2245,11 @@ tag found. A reader that names a commit none of these match is drift too, and th
 runs it in a `production` job before the A/A, and Main to RC through `harness preview resolve`.
 
 ## Changes
+
+### 1.69.2 (patch; both sides open /metrics)
+
+The release note is [releases/1.69.2.md](releases/1.69.2.md). A patch: every app in the stack runs with `METRICS_PUBLIC=TRUE`, so the
+harness still reads `/metrics` from images that close it without a token. The Gate's rules, verdicts and exit codes are unchanged.
 
 ### 1.69.1 (patch; the A3 no longer says FAIL under a PASS)
 

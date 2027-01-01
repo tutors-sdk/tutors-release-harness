@@ -70,6 +70,8 @@ x-app: &app
 x-env: &env
   PUBLIC_ANON_MODE: "TRUE"
   LOG_LEVEL: info
+  # Since 1.69.2: images from mono-repo #830 on answer 403 on /metrics without this or a token. Older ones ignore it.
+  METRICS_PUBLIC: "TRUE"
   HARNESS_NOW: ${HARNESS_NOW:-2026-09-16T09:05:00.000Z}
   # Anonymous mode with a secret set, as a deployment that also offers sign-in
   # would run it. Not a real secret; it exists only inside this stack.
@@ -81,6 +83,7 @@ x-env: &env
 x-auth-env: &auth-env
   PUBLIC_ANON_MODE: ""
   LOG_LEVEL: info
+  METRICS_PUBLIC: "TRUE"
   HARNESS_NOW: ${HARNESS_NOW:-2026-09-16T09:05:00.000Z}
   PRIVATE_AUTH_SECRET: harness-only-not-a-real-secret-000000000000
   PRIVATE_AUTH_GITHUB_ID: harness-client-id
