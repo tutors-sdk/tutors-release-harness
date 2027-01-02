@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "ranAt": "2027-01-02T10:00:55.479Z",
+  "production": "18.1.0",
+  "candidate": "sha-f1267ee",
+  "claimsSha256": "c9cc737a715bbb038cd22b49c0b0c217b3b99fe11bfd0eb0e22da5e156a5c467",
+  "added": [
+    {
+      "artefact": "dom",
+      "scope": "{reader-auth:rule-0585-preferences-after-reload,time-auth:rule-0590-calendar-byday,time-auth:rule-0590-calendar-byweek,time-auth:rule-0590-medians,time-auth:rule-0591-lab-bylab,time-auth:rule-0591-lab-bystep,time-auth:rule-0591-learning-records,time-auth:rule-0591-student}",
+      "reason": "PR #721 (refactor: retire the Moodle sync, Time's Assignments report and the Moodle and Common Cartridge imports (dom, network, persistence, logs)) and PR #757 (build(deps): SvelteKit 3.1.1 to 3.5.3 (none) (sbom)) made them, traced by the code: dom: semantic DOM differs (+# −# lines at line #)",
+      "key": "dom: semantic DOM differs (+# −# lines at line #)",
+      "covers": 8,
+      "prs": [
+        "#721",
+        "#757"
+      ],
+      "how": "pinned"
+    },
+    {
+      "artefact": "sbom",
+      "scope": "*/{entities,parse5}",
+      "reason": "PR #757 (build(deps): SvelteKit 3.1.1 to 3.5.3 (none) (sbom)) made it, declared in the CHANGELOG line: sbom: package bumped",
+      "key": "sbom: package bumped",
+      "covers": 8,
+      "prs": [
+        "#757"
+      ],
+      "how": "declared"
+    },
+    {
+      "artefact": "focus",
+      "scope": "time-auth:rule-{0590-calendar-byday,0590-calendar-byweek,0590-medians,0591-lab-bylab,0591-lab-bystep,0591-learning-records,0591-student}",
+      "reason": "PR #721 (refactor: retire the Moodle sync, Time's Assignments report and the Moodle and Common Cartridge imports (dom, network, persistence, logs)) made it, traced by the code: focus: keyboard order changed (# stops on a, # on b)",
+      "key": "focus: keyboard order changed (# stops on a, # on b)",
+      "covers": 7,
+      "prs": [
+        "#721"
+      ],
+      "how": "pinned"
+    },
+    {
+      "artefact": "network",
+      "scope": "GET /_app/immutable/chunks/\\{\\{hash\\}\\}.js",
+      "reason": "PR #721 (refactor: retire the Moodle sync, Time's Assignments report and the Moodle and Common Cartridge imports (dom, network, persistence, logs)) made it, declared in the CHANGELOG line: network: GET {{asset}} requested #× on a, #× on b",
+      "key": "network: GET {{asset}} requested #× on a, #× on b",
+      "covers": 7,
+      "prs": [
+        "#721"
+      ],
+      "how": "declared"
+    },
+    {
+      "artefact": "screenshot",
+      "scope": "time-auth:rule-{0590-calendar-byday,0590-calendar-byweek,0590-medians,0591-lab-bylab,0591-lab-bystep,0591-learning-records,0591-student}",
+      "reason": "PR #721 (refactor: retire the Moodle sync, Time's Assignments report and the Moodle and Common Cartridge imports (dom, network, persistence, logs)) made it, traced by the code: screenshot: #% of pixels differ in #×# at (#, #) (threshold #%)",
+      "key": "screenshot: #% of pixels differ in #×# at (#, #) (threshold #%)",
+      "covers": 7,
+      "prs": [
+        "#721"
+      ],
+      "how": "pinned"
+    },
+    {
+      "artefact": "network",
+      "scope": "GET /whiteboard-lib/assets/Assistant-Bold-gm-uSS1B.woff2",
+      "reason": "PR #836 (fix(reader): [security] serve the whiteboard's scripts from the reader (network, sbom)) made it, declared in the CHANGELOG line: network: new request on b: GET /whiteboard-lib/assets/Assistant-Bold-gm-uSS#B.woff#",
+      "key": "network: new request on b: GET /whiteboard-lib/assets/Assistant-Bold-gm-uSS#B.woff#",
+      "covers": 1,
+      "prs": [
+        "#836"
+      ],
+      "how": "declared"
+    },
+    {
+      "artefact": "network",
+      "scope": "GET /whiteboard-lib/assets/Assistant-Medium-DrcxCXg3.woff2",
+      "reason": "PR #836 (fix(reader): [security] serve the whiteboard's scripts from the reader (network, sbom)) made it, declared in the CHANGELOG line: network: new request on b: GET /whiteboard-lib/assets/Assistant-Medium-DrcxCXg#.woff#",
+      "key": "network: new request on b: GET /whiteboard-lib/assets/Assistant-Medium-DrcxCXg#.woff#",
+      "covers": 1,
+      "prs": [
+        "#836"
+      ],
+      "how": "declared"
+    },
+    {
+      "artefact": "network",
+      "scope": "GET /whiteboard-lib/assets/Assistant-Regular-DVxZuzxb.woff2",
+      "reason": "PR #836 (fix(reader): [security] serve the whiteboard's scripts from the reader (network, sbom)) made it, declared in the CHANGELOG line: network: new request on b: GET /whiteboard-lib/assets/Assistant-Regular-DVxZuzxb.woff#",
+      "key": "network: new request on b: GET /whiteboard-lib/assets/Assistant-Regular-DVxZuzxb.woff#",
+      "covers": 1,
+      "prs": [
+        "#836"
+      ],
+      "how": "declared"
+    },
+    {
+      "artefact": "network",
+      "scope": "GET /whiteboard-lib/chunks/directory-open-01563666-D4xXyWb_.js",
+      "reason": "PR #836 (fix(reader): [security] serve the whiteboard's scripts from the reader (network, sbom)) made it, declared in the CHANGELOG line: network: new request on b: GET /whiteboard-lib/chunks/directory-open-#-D#xXyWb_.js",
+      "key": "network: new request on b: GET /whiteboard-lib/chunks/directory-open-#-D#xXyWb_.js",
+      "covers": 1,
+      "prs": [
+        "#836"
+      ],
+      "how": "declared"
+    },
+    {
+      "artefact": "network",
+      "scope": "GET /whiteboard-lib/chunks/en-B4ZKOASM-ChUJlyYI.js",
+      "reason": "PR #836 (fix(reader): [security] serve the whiteboard's scripts from the reader (network, sbom)) made it, declared in the CHANGELOG line: network: new request on b: GET /whiteboard-lib/chunks/en-B#ZKOASM-ChUJlyYI.js",
+      "key": "network: new request on b: GET /whiteboard-lib/chunks/en-B#ZKOASM-ChUJlyYI.js",
+      "covers": 1,
+      "prs": [
+        "#836"
+      ],
+      "how": "declared"
+    },
+    {
+      "artefact": "network",
+      "scope": "GET /whiteboard-lib/chunks/file-open-7c801643-DZtJT5zp.js",
+      "reason": "PR #836 (fix(reader): [security] serve the whiteboard's scripts from the reader (network, sbom)) made it, declared in the CHANGELOG line: network: new request on b: GET /whiteboard-lib/chunks/file-open-#c#-DZtJT#zp.js",
+      "key": "network: new request on b: GET /whiteboard-lib/chunks/file-open-#c#-DZtJT#zp.js",
+      "covers": 1,
+      "prs": [
+        "#836"
+      ],
+      "how": "declared"
+    },
+    {
+      "artefact": "network",
+      "scope": "GET /whiteboard-lib/chunks/file-save-3189631c-CO9S4HFW.js",
+      "reason": "PR #836 (fix(reader): [security] serve the whiteboard's scripts from the reader (network, sbom)) made it, declared in the CHANGELOG line: network: new request on b: GET /whiteboard-lib/chunks/file-save-#c-CO#S#HFW.js",
+      "key": "network: new request on b: GET /whiteboard-lib/chunks/file-save-#c-CO#S#HFW.js",
+      "covers": 1,
+      "prs": [
+        "#836"
+      ],
+      "how": "declared"
+    },
+    {
+      "artefact": "network",
+      "scope": "GET /whiteboard-lib/chunks/prod--upHnhB8.js",
+      "reason": "PR #836 (fix(reader): [security] serve the whiteboard's scripts from the reader (network, sbom)) made it, declared in the CHANGELOG line: network: new request on b: GET /whiteboard-lib/chunks/prod--upHnhB#.js",
+      "key": "network: new request on b: GET /whiteboard-lib/chunks/prod--upHnhB#.js",
+      "covers": 1,
+      "prs": [
+        "#836"
+      ],
+      "how": "declared"
+    },
+    {
+      "artefact": "network",
+      "scope": "GET /whiteboard-lib/chunks/rolldown-runtime-COiEfhsA.js",
+      "reason": "PR #836 (fix(reader): [security] serve the whiteboard's scripts from the reader (network, sbom)) made it, declared in the CHANGELOG line: network: new request on b: GET /whiteboard-lib/chunks/rolldown-runtime-COiEfhsA.js",
+      "key": "network: new request on b: GET /whiteboard-lib/chunks/rolldown-runtime-COiEfhsA.js",
+      "covers": 1,
+      "prs": [
+        "#836"
+      ],
+      "how": "declared"
+    },
+    {
+      "artefact": "network",
+      "scope": "GET /whiteboard-lib/chunks/roundRect-D01gJrlt.js",
+      "reason": "PR #836 (fix(reader): [security] serve the whiteboard's scripts from the reader (network, sbom)) made it, declared in the CHANGELOG line: network: new request on b: GET /whiteboard-lib/chunks/roundRect-D#gJrlt.js",
+      "key": "network: new request on b: GET /whiteboard-lib/chunks/roundRect-D#gJrlt.js",
+      "covers": 1,
+      "prs": [
+        "#836"
+      ],
+      "how": "declared"
+    },
+    {
+      "artefact": "network",
+      "scope": "GET /whiteboard-lib/editor.css",
+      "reason": "PR #836 (fix(reader): [security] serve the whiteboard's scripts from the reader (network, sbom)) made it, declared in the CHANGELOG line: network: new request on b: GET /whiteboard-lib/editor.css",
+      "key": "network: new request on b: GET /whiteboard-lib/editor.css",
+      "covers": 1,
+      "prs": [
+        "#836"
+      ],
+      "how": "declared"
+    },
+    {
+      "artefact": "network",
+      "scope": "GET /whiteboard-lib/editor.js",
+      "reason": "PR #836 (fix(reader): [security] serve the whiteboard's scripts from the reader (network, sbom)) made it, declared in the CHANGELOG line: network: new request on b: GET /whiteboard-lib/editor.js",
+      "key": "network: new request on b: GET /whiteboard-lib/editor.js",
+      "covers": 1,
+      "prs": [
+        "#836"
+      ],
+      "how": "declared"
+    },
+    {
+      "artefact": "network",
+      "scope": "GET /whiteboard-lib/viewer.js",
+      "reason": "PR #836 (fix(reader): [security] serve the whiteboard's scripts from the reader (network, sbom)) made it, declared in the CHANGELOG line: network: new request on b: GET /whiteboard-lib/viewer.js",
+      "key": "network: new request on b: GET /whiteboard-lib/viewer.js",
+      "covers": 1,
+      "prs": [
+        "#836"
+      ],
+      "how": "declared"
+    }
+  ],
+  "removed": [],
+  "needsPerson": [],
+  "changed": true
+}
