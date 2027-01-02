@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "mode": "noise",
+  "ranAt": "2027-01-01T10:12:29.791Z",
+  "verdict": "pass",
+  "score": 100,
+  "grade": "A",
+  "deductions": [],
+  "normalness": {
+    "state": "normal",
+    "source": "this-run",
+    "hunks": 0,
+    "ranAt": "2027-01-01T10:12:29.791Z"
+  },
+  "rules": [],
+  "manual": []
+}
