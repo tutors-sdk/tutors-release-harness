@@ -2,6 +2,65 @@
   "schemaVersion": 1,
   "runs": [
     {
+      "id": "2027-01-02T17-32-10Z-release",
+      "mode": "release",
+      "ranAt": "2027-01-02T17:32:10.351Z",
+      "verdict": "pass",
+      "reasons": [
+        "every difference is claimed"
+      ],
+      "sides": {
+        "a": {
+          "reader": "quay.io/tutors-sdk/tutors-reader:18.1.0@sha256:dc1a87f887f56ab77ecfb447f9c76d815d71277603123b1dd44d9588e7aa5dd8",
+          "catalogue": "quay.io/tutors-sdk/tutors-catalogue:18.1.0@sha256:56d1a1f56e702537bf60a56c97da24e5ea9ef189f4a9193b31ef3dfed7bd6670",
+          "live": "quay.io/tutors-sdk/tutors-live:18.1.0@sha256:f6413c95268256a849c7623187b12ad12c99129aa8ebfddf1d11f7b15234ac72",
+          "time": "quay.io/tutors-sdk/tutors-time:18.1.0@sha256:3090d51571fdb05c2c37fae800514a6fbd57c3ed7f07f095e3efeacdd161e8c5"
+        },
+        "b": {
+          "reader": "quay.io/tutors-sdk/tutors-reader:18.2.0-rc.2@sha256:1a8f9cc046fd6a81ae64402aa1d03b763aa76b2ab3872858fc994868991b587a",
+          "catalogue": "quay.io/tutors-sdk/tutors-catalogue:18.2.0-rc.2@sha256:1cf59b359a684be43f6be1ed756c21bc7918f288813dd8c2cb6016eda87efed9",
+          "live": "quay.io/tutors-sdk/tutors-live:18.2.0-rc.2@sha256:07d8d6150e11be4f9f3794a059e5545d89b0b6710b9ae1418b5d1e663bdf908c",
+          "time": "quay.io/tutors-sdk/tutors-time:18.2.0-rc.2@sha256:20992875349e1d683b5309e71e7f7a4b9887ef1a16f77c7ef7e27da6cd106532"
+        }
+      },
+      "harnessVersion": "1.69.3",
+      "runUrl": "https://github.com/tutors-sdk/tutors-release-harness/actions/runs/53329226591",
+      "score": {
+        "score": 97,
+        "grade": "A",
+        "normalness": "normal",
+        "manual": 5
+      },
+      "delta": {
+        "baseline": "18.1.0",
+        "against": {
+          "id": "2027-01-01T17-31-09Z-release",
+          "ranAt": "2027-01-01T17:31:09.743Z",
+          "candidate": "18.2.0-rc.1",
+          "harnessVersion": "1.69.3"
+        },
+        "new": 0,
+        "gone": 24,
+        "byArtefact": {
+          "sbom": {
+            "new": 0,
+            "gone": 4
+          },
+          "screenshot": {
+            "new": 0,
+            "gone": 20
+          }
+        }
+      },
+      "files": [
+        "2027-01-02T17-32-10Z-release/report.json",
+        "2027-01-02T17-32-10Z-release/report.md",
+        "2027-01-02T17-32-10Z-release/report.html",
+        "2027-01-02T17-32-10Z-release/scorecard.json",
+        "2027-01-02T17-32-10Z-release/scorecard.md"
+      ]
+    },
+    {
       "id": "2027-01-01T17-31-09Z-release",
       "mode": "release",
       "ranAt": "2027-01-01T17:31:09.743Z",

@@ -1,0 +1,4055 @@
+{
+  "schemaVersion": 1,
+  "harness": {
+    "version": "1.69.3",
+    "gitSha": "219e5e06c2715645384fe650f93db9be83a26c34",
+    "contractVersion": "1.69.2"
+  },
+  "harnessVersion": "1.69.3",
+  "mode": "release",
+  "substrate": "compose",
+  "ranAt": "2027-01-02T17:32:10.351Z",
+  "now": "2026-09-16T09:05:00.000Z",
+  "runs": 5,
+  "sides": {
+    "a": {
+      "reader": "quay.io/tutors-sdk/tutors-reader:18.1.0@sha256:dc1a87f887f56ab77ecfb447f9c76d815d71277603123b1dd44d9588e7aa5dd8",
+      "catalogue": "quay.io/tutors-sdk/tutors-catalogue:18.1.0@sha256:56d1a1f56e702537bf60a56c97da24e5ea9ef189f4a9193b31ef3dfed7bd6670",
+      "live": "quay.io/tutors-sdk/tutors-live:18.1.0@sha256:f6413c95268256a849c7623187b12ad12c99129aa8ebfddf1d11f7b15234ac72",
+      "time": "quay.io/tutors-sdk/tutors-time:18.1.0@sha256:3090d51571fdb05c2c37fae800514a6fbd57c3ed7f07f095e3efeacdd161e8c5"
+    },
+    "b": {
+      "reader": "quay.io/tutors-sdk/tutors-reader:18.2.0-rc.2@sha256:1a8f9cc046fd6a81ae64402aa1d03b763aa76b2ab3872858fc994868991b587a",
+      "catalogue": "quay.io/tutors-sdk/tutors-catalogue:18.2.0-rc.2@sha256:1cf59b359a684be43f6be1ed756c21bc7918f288813dd8c2cb6016eda87efed9",
+      "live": "quay.io/tutors-sdk/tutors-live:18.2.0-rc.2@sha256:07d8d6150e11be4f9f3794a059e5545d89b0b6710b9ae1418b5d1e663bdf908c",
+      "time": "quay.io/tutors-sdk/tutors-time:18.2.0-rc.2@sha256:20992875349e1d683b5309e71e7f7a4b9887ef1a16f77c7ef7e27da6cd106532"
+    }
+  },
+  "provenance": {
+    "a": {
+      "summary": "pulled+verified",
+      "images": {
+        "reader": {
+          "ref": "quay.io/tutors-sdk/tutors-reader:18.1.0@sha256:dc1a87f887f56ab77ecfb447f9c76d815d71277603123b1dd44d9588e7aa5dd8",
+          "id": "sha256:ec0e2f47106b82025b12128be97b75adf237d525a1eec403cc0ee87a1665c7b8",
+          "digest": "sha256:dc1a87f887f56ab77ecfb447f9c76d815d71277603123b1dd44d9588e7aa5dd8",
+          "revision": "30d16253b0037569169195db60d3d20ab09408ac",
+          "version": "18.1.0-rc.2",
+          "created": "2026-12-21T12:03:51.042Z",
+          "provenance": "pulled+verified",
+          "verifiedIdentity": "^https://github.com/tutors-sdk/tutors-mono-repo/\\.github/workflows/image-build\\.yml@"
+        },
+        "catalogue": {
+          "ref": "quay.io/tutors-sdk/tutors-catalogue:18.1.0@sha256:56d1a1f56e702537bf60a56c97da24e5ea9ef189f4a9193b31ef3dfed7bd6670",
+          "id": "sha256:c87c5c5949da6ee98dfcf57a6961441d3f02cfd55796bbe4a3cf9795727b10ad",
+          "digest": "sha256:56d1a1f56e702537bf60a56c97da24e5ea9ef189f4a9193b31ef3dfed7bd6670",
+          "revision": "30d16253b0037569169195db60d3d20ab09408ac",
+          "version": "18.1.0-rc.2",
+          "created": "2026-12-21T12:03:51.029Z",
+          "provenance": "pulled+verified",
+          "verifiedIdentity": "^https://github.com/tutors-sdk/tutors-mono-repo/\\.github/workflows/image-build\\.yml@"
+        },
+        "live": {
+          "ref": "quay.io/tutors-sdk/tutors-live:18.1.0@sha256:f6413c95268256a849c7623187b12ad12c99129aa8ebfddf1d11f7b15234ac72",
+          "id": "sha256:c30e47cb68ad844385a9a2658ff3f4577eb8b5332f0d9a38d938d5d3a7090f9a",
+          "digest": "sha256:f6413c95268256a849c7623187b12ad12c99129aa8ebfddf1d11f7b15234ac72",
+          "revision": "30d16253b0037569169195db60d3d20ab09408ac",
+          "version": "18.1.0-rc.2",
+          "created": "2026-12-21T12:04:13.272Z",
+          "provenance": "pulled+verified",
+          "verifiedIdentity": "^https://github.com/tutors-sdk/tutors-mono-repo/\\.github/workflows/image-build\\.yml@"
+        },
+        "time": {
+          "ref": "quay.io/tutors-sdk/tutors-time:18.1.0@sha256:3090d51571fdb05c2c37fae800514a6fbd57c3ed7f07f095e3efeacdd161e8c5",
+          "id": "sha256:d03e972a0fe1df3c389cdffd2e259d33fd1e870cf44611edcb4aabd875fb043c",
+          "digest": "sha256:3090d51571fdb05c2c37fae800514a6fbd57c3ed7f07f095e3efeacdd161e8c5",
+          "revision": "30d16253b0037569169195db60d3d20ab09408ac",
+          "version": "18.1.0-rc.2",
+          "created": "2026-12-21T12:04:06.452Z",
+          "provenance": "pulled+verified",
+          "verifiedIdentity": "^https://github.com/tutors-sdk/tutors-mono-repo/\\.github/workflows/image-build\\.yml@"
+        }
+      }
+    },
+    "b": {
+      "summary": "pulled+verified",
+      "images": {
+        "reader": {
+          "ref": "quay.io/tutors-sdk/tutors-reader:18.2.0-rc.2@sha256:1a8f9cc046fd6a81ae64402aa1d03b763aa76b2ab3872858fc994868991b587a",
+          "id": "sha256:814952bee4b433b6bf54fe8825d753540a38ed409452229703750cc5a9d3232e",
+          "digest": "sha256:1a8f9cc046fd6a81ae64402aa1d03b763aa76b2ab3872858fc994868991b587a",
+          "revision": "ccd9ec6029f408a2019bc31b7a69144e17c5aa92",
+          "version": "18.2.0-rc.2",
+          "created": "2027-01-02T17:00:34.219Z",
+          "provenance": "pulled+verified",
+          "verifiedIdentity": "^https://github.com/tutors-sdk/tutors-mono-repo/\\.github/workflows/image-build\\.yml@"
+        },
+        "catalogue": {
+          "ref": "quay.io/tutors-sdk/tutors-catalogue:18.2.0-rc.2@sha256:1cf59b359a684be43f6be1ed756c21bc7918f288813dd8c2cb6016eda87efed9",
+          "id": "sha256:574ef68785f28080e991c9e39385fcab3b20b2fe775392c06eaa05fafc824183",
+          "digest": "sha256:1cf59b359a684be43f6be1ed756c21bc7918f288813dd8c2cb6016eda87efed9",
+          "revision": "ccd9ec6029f408a2019bc31b7a69144e17c5aa92",
+          "version": "18.2.0-rc.2",
+          "created": "2027-01-02T17:00:43.234Z",
+          "provenance": "pulled+verified",
+          "verifiedIdentity": "^https://github.com/tutors-sdk/tutors-mono-repo/\\.github/workflows/image-build\\.yml@"
+        },
+        "live": {
+          "ref": "quay.io/tutors-sdk/tutors-live:18.2.0-rc.2@sha256:07d8d6150e11be4f9f3794a059e5545d89b0b6710b9ae1418b5d1e663bdf908c",
+          "id": "sha256:7ccd99f5f32933090b3a5f689c3a6e1697038a9b734f80dd3403fea125c03c8c",
+          "digest": "sha256:07d8d6150e11be4f9f3794a059e5545d89b0b6710b9ae1418b5d1e663bdf908c",
+          "revision": "ccd9ec6029f408a2019bc31b7a69144e17c5aa92",
+          "version": "18.2.0-rc.2",
+          "created": "2027-01-02T17:00:32.517Z",
+          "provenance": "pulled+verified",
+          "verifiedIdentity": "^https://github.com/tutors-sdk/tutors-mono-repo/\\.github/workflows/image-build\\.yml@"
+        },
+        "time": {
+          "ref": "quay.io/tutors-sdk/tutors-time:18.2.0-rc.2@sha256:20992875349e1d683b5309e71e7f7a4b9887ef1a16f77c7ef7e27da6cd106532",
+          "id": "sha256:165ece750bf7c0b137362b96f3aa280bdef69d01266fcf2c66fb44956436ec4d",
+          "digest": "sha256:20992875349e1d683b5309e71e7f7a4b9887ef1a16f77c7ef7e27da6cd106532",
+          "revision": "ccd9ec6029f408a2019bc31b7a69144e17c5aa92",
+          "version": "18.2.0-rc.2",
+          "created": "2027-01-02T17:00:33.881Z",
+          "provenance": "pulled+verified",
+          "verifiedIdentity": "^https://github.com/tutors-sdk/tutors-mono-repo/\\.github/workflows/image-build\\.yml@"
+        }
+      }
+    }
+  },
+  "verdict": "pass",
+  "reasons": [
+    "every difference is claimed"
+  ],
+  "noise": {
+    "schemaVersion": 1,
+    "ranAt": "2027-01-02T09:33:23.932Z",
+    "clean": true,
+    "hunks": 0
+  },
+  "compare": {
+    "hunks": [
+      {
+        "id": "dom:time-auth:rule-0590-medians:1",
+        "artefact": "dom",
+        "scope": "time-auth:rule-0590-medians",
+        "path": "/harness-rules/medians",
+        "severity": "fail",
+        "summary": "time-auth:rule-0590-medians: semantic DOM differs (+0 −2 lines at line 28)",
+        "detail": "     - link \"Learning records\":\n       - /url: /harness-rules/lab/learning-records\n-    - link \"Assignments\":\n-      - /url: /harness-rules/assignments\n     - paragraph: Course\n     - link \"Change course\":"
+      },
+      {
+        "id": "dom:time-auth:rule-0590-calendar-byweek:2",
+        "artefact": "dom",
+        "scope": "time-auth:rule-0590-calendar-byweek",
+        "path": "/harness-rules/calendar/byweek",
+        "severity": "fail",
+        "summary": "time-auth:rule-0590-calendar-byweek: semantic DOM differs (+0 −2 lines at line 28)",
+        "detail": "     - link \"Learning records\":\n       - /url: /harness-rules/lab/learning-records\n-    - link \"Assignments\":\n-      - /url: /harness-rules/assignments\n     - paragraph: Course\n     - link \"Change course\":"
+      },
+      {
+        "id": "dom:time-auth:rule-0590-calendar-byday:3",
+        "artefact": "dom",
+        "scope": "time-auth:rule-0590-calendar-byday",
+        "path": "/harness-rules/calendar/byday",
+        "severity": "fail",
+        "summary": "time-auth:rule-0590-calendar-byday: semantic DOM differs (+0 −2 lines at line 28)",
+        "detail": "     - link \"Learning records\":\n       - /url: /harness-rules/lab/learning-records\n-    - link \"Assignments\":\n-      - /url: /harness-rules/assignments\n     - paragraph: Course\n     - link \"Change course\":"
+      },
+      {
+        "id": "dom:time-auth:rule-0591-lab-bylab:4",
+        "artefact": "dom",
+        "scope": "time-auth:rule-0591-lab-bylab",
+        "path": "/harness-rules/lab/bylab",
+        "severity": "fail",
+        "summary": "time-auth:rule-0591-lab-bylab: semantic DOM differs (+0 −2 lines at line 28)",
+        "detail": "     - link \"Learning records\":\n       - /url: /harness-rules/lab/learning-records\n-    - link \"Assignments\":\n-      - /url: /harness-rules/assignments\n     - paragraph: Course\n     - link \"Change course\":"
+      },
+      {
+        "id": "dom:time-auth:rule-0591-lab-bystep:5",
+        "artefact": "dom",
+        "scope": "time-auth:rule-0591-lab-bystep",
+        "path": "/harness-rules/lab/bystep",
+        "severity": "fail",
+        "summary": "time-auth:rule-0591-lab-bystep: semantic DOM differs (+0 −2 lines at line 28)",
+        "detail": "     - link \"Learning records\":\n       - /url: /harness-rules/lab/learning-records\n-    - link \"Assignments\":\n-      - /url: /harness-rules/assignments\n     - paragraph: Course\n     - link \"Change course\":"
+      },
+      {
+        "id": "dom:time-auth:rule-0591-learning-records:6",
+        "artefact": "dom",
+        "scope": "time-auth:rule-0591-learning-records",
+        "path": "/harness-rules/lab/learning-records",
+        "severity": "fail",
+        "summary": "time-auth:rule-0591-learning-records: semantic DOM differs (+0 −2 lines at line 28)",
+        "detail": "     - link \"Learning records\":\n       - /url: /harness-rules/lab/learning-records\n-    - link \"Assignments\":\n-      - /url: /harness-rules/assignments\n     - paragraph: Course\n     - link \"Change course\":"
+      },
+      {
+        "id": "dom:time-auth:rule-0591-student:7",
+        "artefact": "dom",
+        "scope": "time-auth:rule-0591-student",
+        "path": "/harness-rules/harness-quiet",
+        "severity": "fail",
+        "summary": "time-auth:rule-0591-student: semantic DOM differs (+0 −2 lines at line 28)",
+        "detail": "     - link \"Learning records\":\n       - /url: /harness-rules/lab/learning-records\n-    - link \"Assignments\":\n-      - /url: /harness-rules/assignments\n     - paragraph: Course\n     - link \"Change course\":"
+      },
+      {
+        "id": "dom:reader-auth:rule-0585-preferences-after-reload:8",
+        "artefact": "dom",
+        "scope": "reader-auth:rule-0585-preferences-after-reload",
+        "path": "/course/harness-rules",
+        "severity": "fail",
+        "summary": "reader-auth:rule-0585-preferences-after-reload: semantic DOM differs (+1 −0 lines at line 93)",
+        "detail": "       - option \"Español\"\n       - option \"Gaeilge\"\n+      - option \"हिन्दी\"\n   - button \"Start Tour\"\n\\ No newline at end of file"
+      },
+      {
+        "id": "screenshot:reader:course:9",
+        "artefact": "screenshot",
+        "scope": "reader:course",
+        "path": "/course/localhost:8080",
+        "severity": "fail",
+        "summary": "reader:course: 0.24% of pixels differ in 444×13 at (393, 747) (threshold 0.10%)",
+        "detail": "diff image: diff/anonymous-student-reads-course-1/reader_course.png"
+      },
+      {
+        "id": "screenshot:reader:topic:10",
+        "artefact": "screenshot",
+        "scope": "reader:topic",
+        "path": "/topic/localhost:8080/unit-1/topic-01",
+        "severity": "fail",
+        "summary": "reader:topic: 0.24% of pixels differ in 444×13 at (393, 747) (threshold 0.10%)",
+        "detail": "diff image: diff/anonymous-student-reads-course-1/reader_topic.png"
+      },
+      {
+        "id": "screenshot:reader:lab-step:11",
+        "artefact": "screenshot",
+        "scope": "reader:lab-step",
+        "path": "/lab/localhost:8080/unit-1/topic-01/book-lab-01",
+        "severity": "fail",
+        "summary": "reader:lab-step: 0.24% of pixels differ in 444×13 at (393, 747) (threshold 0.10%)",
+        "detail": "diff image: diff/anonymous-student-reads-course-1/reader_lab-step.png"
+      },
+      {
+        "id": "screenshot:reader:lab-step-2:12",
+        "artefact": "screenshot",
+        "scope": "reader:lab-step-2",
+        "path": "/lab/localhost:8080/unit-1/topic-01/book-lab-01/Step-01",
+        "severity": "fail",
+        "summary": "reader:lab-step-2: 0.24% of pixels differ in 444×13 at (393, 747) (threshold 0.10%)",
+        "detail": "diff image: diff/anonymous-student-reads-course-1/reader_lab-step-2.png"
+      },
+      {
+        "id": "screenshot:catalogue:home:13",
+        "artefact": "screenshot",
+        "scope": "catalogue:home",
+        "path": "/",
+        "severity": "fail",
+        "summary": "catalogue:home: 0.24% of pixels differ in 444×13 at (393, 747) (threshold 0.10%)",
+        "detail": "diff image: diff/catalogue-loads-1/catalogue_home.png"
+      },
+      {
+        "id": "screenshot:live:home:14",
+        "artefact": "screenshot",
+        "scope": "live:home",
+        "path": "/",
+        "severity": "fail",
+        "summary": "live:home: 0.24% of pixels differ in 444×13 at (393, 747) (threshold 0.10%)",
+        "detail": "diff image: diff/live-loads-1/live_home.png"
+      },
+      {
+        "id": "screenshot:reader-auth:course:15",
+        "artefact": "screenshot",
+        "scope": "reader-auth:course",
+        "path": "/course/harness-fixture",
+        "severity": "fail",
+        "summary": "reader-auth:course: 0.24% of pixels differ in 444×13 at (393, 747) (threshold 0.10%)",
+        "detail": "diff image: diff/student-signs-in-1/reader-auth_course.png"
+      },
+      {
+        "id": "screenshot:reader-auth:topic:16",
+        "artefact": "screenshot",
+        "scope": "reader-auth:topic",
+        "path": "/topic/harness-fixture/unit-1/topic-01",
+        "severity": "fail",
+        "summary": "reader-auth:topic: 0.24% of pixels differ in 444×13 at (393, 747) (threshold 0.10%)",
+        "detail": "diff image: diff/student-signs-in-1/reader-auth_topic.png"
+      },
+      {
+        "id": "screenshot:reference:lab:17",
+        "artefact": "screenshot",
+        "scope": "reference:lab",
+        "path": "/lab/reference-course/topic-07-reference/book-a",
+        "severity": "fail",
+        "summary": "reference:lab: 0.24% of pixels differ in 444×13 at (393, 747) (threshold 0.10%)",
+        "detail": "diff image: diff/reference-course-reads-1/reference_lab.png"
+      },
+      {
+        "id": "screenshot:reader-auth:rule-0588-lecturer-locked:18",
+        "artefact": "screenshot",
+        "scope": "reader-auth:rule-0588-lecturer-locked",
+        "path": "/course/harness-rules",
+        "severity": "fail",
+        "summary": "reader-auth:rule-0588-lecturer-locked: 0.32% of pixels differ in 571×486 at (393, 274) (threshold 0.10%)",
+        "detail": "diff image: diff/rule-0588-content-lock-1/reader-auth_rule-0588-lecturer-locked.png"
+      },
+      {
+        "id": "screenshot:reader-auth:rule-0588-student-hidden:19",
+        "artefact": "screenshot",
+        "scope": "reader-auth:rule-0588-student-hidden",
+        "path": "/course/harness-rules",
+        "severity": "fail",
+        "summary": "reader-auth:rule-0588-student-hidden: 0.24% of pixels differ in 444×13 at (393, 747) (threshold 0.10%)",
+        "detail": "diff image: diff/rule-0588-content-lock-1/reader-auth_rule-0588-student-hidden.png"
+      },
+      {
+        "id": "screenshot:reader-auth:rule-0588-student-locked-card:20",
+        "artefact": "screenshot",
+        "scope": "reader-auth:rule-0588-student-locked-card",
+        "path": "/course/harness-rules",
+        "severity": "fail",
+        "summary": "reader-auth:rule-0588-student-locked-card: 0.32% of pixels differ in 571×486 at (393, 274) (threshold 0.10%)",
+        "detail": "diff image: diff/rule-0588-content-lock-1/reader-auth_rule-0588-student-locked-card.png"
+      },
+      {
+        "id": "screenshot:time-auth:rule-0590-medians:21",
+        "artefact": "screenshot",
+        "scope": "time-auth:rule-0590-medians",
+        "path": "/harness-rules/medians",
+        "severity": "fail",
+        "summary": "time-auth:rule-0590-medians: 0.17% of pixels differ in 149×131 at (29, 513) (threshold 0.10%)",
+        "detail": "diff image: diff/rule-0590-time-calendar-1/time-auth_rule-0590-medians.png"
+      },
+      {
+        "id": "screenshot:time-auth:rule-0590-calendar-byweek:22",
+        "artefact": "screenshot",
+        "scope": "time-auth:rule-0590-calendar-byweek",
+        "path": "/harness-rules/calendar/byweek",
+        "severity": "fail",
+        "summary": "time-auth:rule-0590-calendar-byweek: 0.17% of pixels differ in 149×131 at (29, 513) (threshold 0.10%)",
+        "detail": "diff image: diff/rule-0590-time-calendar-1/time-auth_rule-0590-calendar-byweek.png"
+      },
+      {
+        "id": "screenshot:time-auth:rule-0590-calendar-byday:23",
+        "artefact": "screenshot",
+        "scope": "time-auth:rule-0590-calendar-byday",
+        "path": "/harness-rules/calendar/byday",
+        "severity": "fail",
+        "summary": "time-auth:rule-0590-calendar-byday: 0.17% of pixels differ in 149×131 at (29, 513) (threshold 0.10%)",
+        "detail": "diff image: diff/rule-0590-time-calendar-1/time-auth_rule-0590-calendar-byday.png"
+      },
+      {
+        "id": "screenshot:time-auth:rule-0591-lab-bylab:24",
+        "artefact": "screenshot",
+        "scope": "time-auth:rule-0591-lab-bylab",
+        "path": "/harness-rules/lab/bylab",
+        "severity": "fail",
+        "summary": "time-auth:rule-0591-lab-bylab: 0.17% of pixels differ in 149×131 at (29, 513) (threshold 0.10%)",
+        "detail": "diff image: diff/rule-0591-time-labs-1/time-auth_rule-0591-lab-bylab.png"
+      },
+      {
+        "id": "screenshot:time-auth:rule-0591-lab-bystep:25",
+        "artefact": "screenshot",
+        "scope": "time-auth:rule-0591-lab-bystep",
+        "path": "/harness-rules/lab/bystep",
+        "severity": "fail",
+        "summary": "time-auth:rule-0591-lab-bystep: 0.17% of pixels differ in 149×131 at (29, 513) (threshold 0.10%)",
+        "detail": "diff image: diff/rule-0591-time-labs-1/time-auth_rule-0591-lab-bystep.png"
+      },
+      {
+        "id": "screenshot:time-auth:rule-0591-learning-records:26",
+        "artefact": "screenshot",
+        "scope": "time-auth:rule-0591-learning-records",
+        "path": "/harness-rules/lab/learning-records",
+        "severity": "fail",
+        "summary": "time-auth:rule-0591-learning-records: 0.17% of pixels differ in 149×131 at (29, 513) (threshold 0.10%)",
+        "detail": "diff image: diff/rule-0591-time-labs-1/time-auth_rule-0591-learning-records.png"
+      },
+      {
+        "id": "screenshot:time-auth:rule-0591-student:27",
+        "artefact": "screenshot",
+        "scope": "time-auth:rule-0591-student",
+        "path": "/harness-rules/harness-quiet",
+        "severity": "fail",
+        "summary": "time-auth:rule-0591-student: 0.17% of pixels differ in 149×131 at (29, 513) (threshold 0.10%)",
+        "detail": "diff image: diff/rule-0591-time-labs-1/time-auth_rule-0591-student.png"
+      },
+      {
+        "id": "screenshot:reader-auth:rule-0582-course:28",
+        "artefact": "screenshot",
+        "scope": "reader-auth:rule-0582-course",
+        "path": "/course/harness-fixture",
+        "severity": "fail",
+        "summary": "reader-auth:rule-0582-course: 0.24% of pixels differ in 444×13 at (393, 747) (threshold 0.10%)",
+        "detail": "diff image: diff/rule-0582-signed-in-lab-1/reader-auth_rule-0582-course.png"
+      },
+      {
+        "id": "screenshot:reader-auth:rule-0582-lab-step:29",
+        "artefact": "screenshot",
+        "scope": "reader-auth:rule-0582-lab-step",
+        "path": "/lab/harness-fixture/unit-1/topic-01/book-lab-01",
+        "severity": "fail",
+        "summary": "reader-auth:rule-0582-lab-step: 0.24% of pixels differ in 444×13 at (393, 747) (threshold 0.10%)",
+        "detail": "diff image: diff/rule-0582-signed-in-lab-1/reader-auth_rule-0582-lab-step.png"
+      },
+      {
+        "id": "screenshot:reader-auth:rule-0582-lab-step-2:30",
+        "artefact": "screenshot",
+        "scope": "reader-auth:rule-0582-lab-step-2",
+        "path": "/lab/harness-fixture/unit-1/topic-01/book-lab-01/Step-01",
+        "severity": "fail",
+        "summary": "reader-auth:rule-0582-lab-step-2: 0.24% of pixels differ in 444×13 at (393, 747) (threshold 0.10%)",
+        "detail": "diff image: diff/rule-0582-signed-in-lab-1/reader-auth_rule-0582-lab-step-2.png"
+      },
+      {
+        "id": "screenshot:reader-auth:rule-0582-lab-step-back:31",
+        "artefact": "screenshot",
+        "scope": "reader-auth:rule-0582-lab-step-back",
+        "path": "/lab/harness-fixture/unit-1/topic-01/book-lab-01/Setup",
+        "severity": "fail",
+        "summary": "reader-auth:rule-0582-lab-step-back: 0.24% of pixels differ in 444×13 at (393, 747) (threshold 0.10%)",
+        "detail": "diff image: diff/rule-0582-signed-in-lab-1/reader-auth_rule-0582-lab-step-back.png"
+      },
+      {
+        "id": "screenshot:reader-auth:rule-0583-profile-menu:32",
+        "artefact": "screenshot",
+        "scope": "reader-auth:rule-0583-profile-menu",
+        "path": "/course/harness-fixture",
+        "severity": "fail",
+        "summary": "reader-auth:rule-0583-profile-menu: 0.24% of pixels differ in 444×13 at (393, 747) (threshold 0.10%)",
+        "detail": "diff image: diff/rule-0583-presence-1/reader-auth_rule-0583-profile-menu.png"
+      },
+      {
+        "id": "screenshot:reader-auth:rule-0583-online-list:33",
+        "artefact": "screenshot",
+        "scope": "reader-auth:rule-0583-online-list",
+        "path": "/course/harness-fixture",
+        "severity": "fail",
+        "summary": "reader-auth:rule-0583-online-list: 0.21% of pixels differ in 443×13 at (394, 747) (threshold 0.10%)",
+        "detail": "diff image: diff/rule-0583-presence-1/reader-auth_rule-0583-online-list.png"
+      },
+      {
+        "id": "screenshot:reader-auth:rule-0584-notebook-cell-2:34",
+        "artefact": "screenshot",
+        "scope": "reader-auth:rule-0584-notebook-cell-2",
+        "path": "/notebook/harness-rules/unit-1/topic-01/notebook-01",
+        "severity": "fail",
+        "summary": "reader-auth:rule-0584-notebook-cell-2: 0.24% of pixels differ in 444×13 at (393, 747) (threshold 0.10%)",
+        "detail": "diff image: diff/rule-0584-quiz-notebook-talk-1/reader-auth_rule-0584-notebook-cell-2.png"
+      },
+      {
+        "id": "screenshot:reader-auth:rule-0587-calendar-assessments:35",
+        "artefact": "screenshot",
+        "scope": "reader-auth:rule-0587-calendar-assessments",
+        "path": "/course/harness-rules",
+        "severity": "fail",
+        "summary": "reader-auth:rule-0587-calendar-assessments: 0.21% of pixels differ in 443×13 at (394, 747) (threshold 0.10%)",
+        "detail": "diff image: diff/rule-0587-calendar-llm-1/reader-auth_rule-0587-calendar-assessments.png"
+      },
+      {
+        "id": "network:GET_/_app/immutable/chunks/__hash__.js:36",
+        "artefact": "network",
+        "scope": "GET /_app/immutable/chunks/{{hash}}.js",
+        "path": "/harness-rules/medians",
+        "severity": "fail",
+        "summary": "time-auth:rule-0590-medians: GET /_app/immutable/chunks/{{hash}}.js requested 23× on a, 24× on b"
+      },
+      {
+        "id": "network:GET_/_app/immutable/chunks/__hash__.js:37",
+        "artefact": "network",
+        "scope": "GET /_app/immutable/chunks/{{hash}}.js",
+        "path": "/harness-rules/calendar/byweek",
+        "severity": "fail",
+        "summary": "time-auth:rule-0590-calendar-byweek: GET /_app/immutable/chunks/{{hash}}.js requested 23× on a, 24× on b"
+      },
+      {
+        "id": "network:GET_/_app/immutable/chunks/__hash__.js:38",
+        "artefact": "network",
+        "scope": "GET /_app/immutable/chunks/{{hash}}.js",
+        "path": "/harness-rules/calendar/byday",
+        "severity": "fail",
+        "summary": "time-auth:rule-0590-calendar-byday: GET /_app/immutable/chunks/{{hash}}.js requested 23× on a, 24× on b"
+      },
+      {
+        "id": "network:GET_/_app/immutable/chunks/__hash__.js:39",
+        "artefact": "network",
+        "scope": "GET /_app/immutable/chunks/{{hash}}.js",
+        "path": "/harness-rules/lab/bylab",
+        "severity": "fail",
+        "summary": "time-auth:rule-0591-lab-bylab: GET /_app/immutable/chunks/{{hash}}.js requested 23× on a, 24× on b"
+      },
+      {
+        "id": "network:GET_/_app/immutable/chunks/__hash__.js:40",
+        "artefact": "network",
+        "scope": "GET /_app/immutable/chunks/{{hash}}.js",
+        "path": "/harness-rules/lab/bystep",
+        "severity": "fail",
+        "summary": "time-auth:rule-0591-lab-bystep: GET /_app/immutable/chunks/{{hash}}.js requested 23× on a, 24× on b"
+      },
+      {
+        "id": "network:GET_/_app/immutable/chunks/__hash__.js:41",
+        "artefact": "network",
+        "scope": "GET /_app/immutable/chunks/{{hash}}.js",
+        "path": "/harness-rules/lab/learning-records",
+        "severity": "fail",
+        "summary": "time-auth:rule-0591-learning-records: GET /_app/immutable/chunks/{{hash}}.js requested 21× on a, 22× on b"
+      },
+      {
+        "id": "network:GET_/_app/immutable/chunks/__hash__.js:42",
+        "artefact": "network",
+        "scope": "GET /_app/immutable/chunks/{{hash}}.js",
+        "path": "/harness-rules/harness-quiet",
+        "severity": "fail",
+        "summary": "time-auth:rule-0591-student: GET /_app/immutable/chunks/{{hash}}.js requested 23× on a, 24× on b"
+      },
+      {
+        "id": "network:GET_/whiteboard-lib/assets/Assistant-Bold-gm-uSS1B.woff2:43",
+        "artefact": "network",
+        "scope": "GET /whiteboard-lib/assets/Assistant-Bold-gm-uSS1B.woff2",
+        "path": "/whiteboard/harness-rules/unit-1/topic-01/whiteboard-01",
+        "severity": "fail",
+        "summary": "reader-auth:rule-0592-stroke-saved: new request on b: GET /whiteboard-lib/assets/Assistant-Bold-gm-uSS1B.woff2"
+      },
+      {
+        "id": "network:GET_/whiteboard-lib/assets/Assistant-Medium-DrcxCXg3.woff2:44",
+        "artefact": "network",
+        "scope": "GET /whiteboard-lib/assets/Assistant-Medium-DrcxCXg3.woff2",
+        "path": "/whiteboard/harness-rules/unit-1/topic-01/whiteboard-01",
+        "severity": "fail",
+        "summary": "reader-auth:rule-0592-stroke-saved: new request on b: GET /whiteboard-lib/assets/Assistant-Medium-DrcxCXg3.woff2"
+      },
+      {
+        "id": "network:GET_/whiteboard-lib/assets/Assistant-Regular-DVxZuzxb.woff2:45",
+        "artefact": "network",
+        "scope": "GET /whiteboard-lib/assets/Assistant-Regular-DVxZuzxb.woff2",
+        "path": "/whiteboard/harness-rules/unit-1/topic-01/whiteboard-01",
+        "severity": "fail",
+        "summary": "reader-auth:rule-0592-stroke-saved: new request on b: GET /whiteboard-lib/assets/Assistant-Regular-DVxZuzxb.woff2"
+      },
+      {
+        "id": "network:GET_/whiteboard-lib/chunks/directory-open-01563666-D4xXyWb_.js:46",
+        "artefact": "network",
+        "scope": "GET /whiteboard-lib/chunks/directory-open-01563666-D4xXyWb_.js",
+        "path": "/whiteboard/harness-rules/unit-1/topic-01/whiteboard-01",
+        "severity": "fail",
+        "summary": "reader-auth:rule-0592-stroke-saved: new request on b: GET /whiteboard-lib/chunks/directory-open-01563666-D4xXyWb_.js"
+      },
+      {
+        "id": "network:GET_/whiteboard-lib/chunks/en-B4ZKOASM-ChUJlyYI.js:47",
+        "artefact": "network",
+        "scope": "GET /whiteboard-lib/chunks/en-B4ZKOASM-ChUJlyYI.js",
+        "path": "/whiteboard/harness-rules/unit-1/topic-01/whiteboard-01",
+        "severity": "fail",
+        "summary": "reader-auth:rule-0592-stroke-saved: new request on b: GET /whiteboard-lib/chunks/en-B4ZKOASM-ChUJlyYI.js"
+      },
+      {
+        "id": "network:GET_/whiteboard-lib/chunks/file-open-7c801643-DZtJT5zp.js:48",
+        "artefact": "network",
+        "scope": "GET /whiteboard-lib/chunks/file-open-7c801643-DZtJT5zp.js",
+        "path": "/whiteboard/harness-rules/unit-1/topic-01/whiteboard-01",
+        "severity": "fail",
+        "summary": "reader-auth:rule-0592-stroke-saved: new request on b: GET /whiteboard-lib/chunks/file-open-7c801643-DZtJT5zp.js"
+      },
+      {
+        "id": "network:GET_/whiteboard-lib/chunks/file-save-3189631c-CO9S4HFW.js:49",
+        "artefact": "network",
+        "scope": "GET /whiteboard-lib/chunks/file-save-3189631c-CO9S4HFW.js",
+        "path": "/whiteboard/harness-rules/unit-1/topic-01/whiteboard-01",
+        "severity": "fail",
+        "summary": "reader-auth:rule-0592-stroke-saved: new request on b: GET /whiteboard-lib/chunks/file-save-3189631c-CO9S4HFW.js"
+      },
+      {
+        "id": "network:GET_/whiteboard-lib/chunks/prod--upHnhB8.js:50",
+        "artefact": "network",
+        "scope": "GET /whiteboard-lib/chunks/prod--upHnhB8.js",
+        "path": "/whiteboard/harness-rules/unit-1/topic-01/whiteboard-01",
+        "severity": "fail",
+        "summary": "reader-auth:rule-0592-stroke-saved: new request on b: GET /whiteboard-lib/chunks/prod--upHnhB8.js"
+      },
+      {
+        "id": "network:GET_/whiteboard-lib/chunks/rolldown-runtime-COiEfhsA.js:51",
+        "artefact": "network",
+        "scope": "GET /whiteboard-lib/chunks/rolldown-runtime-COiEfhsA.js",
+        "path": "/whiteboard/harness-rules/unit-1/topic-01/whiteboard-01",
+        "severity": "fail",
+        "summary": "reader-auth:rule-0592-stroke-saved: new request on b: GET /whiteboard-lib/chunks/rolldown-runtime-COiEfhsA.js"
+      },
+      {
+        "id": "network:GET_/whiteboard-lib/chunks/roundRect-D01gJrlt.js:52",
+        "artefact": "network",
+        "scope": "GET /whiteboard-lib/chunks/roundRect-D01gJrlt.js",
+        "path": "/whiteboard/harness-rules/unit-1/topic-01/whiteboard-01",
+        "severity": "fail",
+        "summary": "reader-auth:rule-0592-stroke-saved: new request on b: GET /whiteboard-lib/chunks/roundRect-D01gJrlt.js"
+      },
+      {
+        "id": "network:GET_/whiteboard-lib/editor.css:53",
+        "artefact": "network",
+        "scope": "GET /whiteboard-lib/editor.css",
+        "path": "/whiteboard/harness-rules/unit-1/topic-01/whiteboard-01",
+        "severity": "fail",
+        "summary": "reader-auth:rule-0592-stroke-saved: new request on b: GET /whiteboard-lib/editor.css"
+      },
+      {
+        "id": "network:GET_/whiteboard-lib/editor.js:54",
+        "artefact": "network",
+        "scope": "GET /whiteboard-lib/editor.js",
+        "path": "/whiteboard/harness-rules/unit-1/topic-01/whiteboard-01",
+        "severity": "fail",
+        "summary": "reader-auth:rule-0592-stroke-saved: new request on b: GET /whiteboard-lib/editor.js"
+      },
+      {
+        "id": "network:GET_/whiteboard-lib/viewer.js:55",
+        "artefact": "network",
+        "scope": "GET /whiteboard-lib/viewer.js",
+        "path": "/whiteboard/harness-rules/unit-1/topic-01/whiteboard-01",
+        "severity": "fail",
+        "summary": "reader-auth:rule-0592-stroke-saved: new request on b: GET /whiteboard-lib/viewer.js"
+      },
+      {
+        "id": "axe:reader-auth:course:56",
+        "artefact": "axe",
+        "scope": "reader-auth:course",
+        "path": "/course/harness-fixture",
+        "severity": "info",
+        "summary": "reader-auth:course: axe violation fixed on b: label-content-name-mismatch (serious)",
+        "detail": "#dialog\\:c12\\:trigger"
+      },
+      {
+        "id": "axe:reader-auth:rule-0588-lecturer-locked:57",
+        "artefact": "axe",
+        "scope": "reader-auth:rule-0588-lecturer-locked",
+        "path": "/course/harness-rules",
+        "severity": "info",
+        "summary": "reader-auth:rule-0588-lecturer-locked: axe violation fixed on b: color-contrast (serious)",
+        "detail": ".locked > .resource-body.svelte-1pj271i > .resource-link > .resource-heading.svelte-1pj271i > h3"
+      },
+      {
+        "id": "axe:reader-auth:rule-0588-lecturer-locked:58",
+        "artefact": "axe",
+        "scope": "reader-auth:rule-0588-lecturer-locked",
+        "path": "/course/harness-rules",
+        "severity": "info",
+        "summary": "reader-auth:rule-0588-lecturer-locked: axe violation fixed on b: color-contrast (serious)",
+        "detail": ".locked > .resource-body.svelte-1pj271i > .resource-summary.svelte-1pj271i > p"
+      },
+      {
+        "id": "axe:reader-auth:rule-0588-student-locked-card:59",
+        "artefact": "axe",
+        "scope": "reader-auth:rule-0588-student-locked-card",
+        "path": "/course/harness-rules",
+        "severity": "info",
+        "summary": "reader-auth:rule-0588-student-locked-card: axe violation fixed on b: color-contrast (serious)",
+        "detail": ".locked > .resource-body.svelte-1pj271i > .resource-link.svelte-1pj271i > .resource-heading.svelte-1pj271i > h3"
+      },
+      {
+        "id": "axe:reader-auth:rule-0588-student-locked-card:60",
+        "artefact": "axe",
+        "scope": "reader-auth:rule-0588-student-locked-card",
+        "path": "/course/harness-rules",
+        "severity": "info",
+        "summary": "reader-auth:rule-0588-student-locked-card: axe violation fixed on b: color-contrast (serious)",
+        "detail": ".locked > .resource-body.svelte-1pj271i > .resource-summary.svelte-1pj271i > p"
+      },
+      {
+        "id": "axe:reader-auth:rule-0582-course:61",
+        "artefact": "axe",
+        "scope": "reader-auth:rule-0582-course",
+        "path": "/course/harness-fixture",
+        "severity": "info",
+        "summary": "reader-auth:rule-0582-course: axe violation fixed on b: label-content-name-mismatch (serious)",
+        "detail": "#dialog\\:c12\\:trigger"
+      },
+      {
+        "id": "axe:reader-auth:rule-0583-profile-menu:62",
+        "artefact": "axe",
+        "scope": "reader-auth:rule-0583-profile-menu",
+        "path": "/course/harness-fixture",
+        "severity": "info",
+        "summary": "reader-auth:rule-0583-profile-menu: axe violation fixed on b: label-content-name-mismatch (serious)",
+        "detail": "#dialog\\:c12\\:trigger"
+      },
+      {
+        "id": "focus:time-auth:rule-0590-medians:63",
+        "artefact": "focus",
+        "scope": "time-auth:rule-0590-medians",
+        "path": "/harness-rules/medians",
+        "severity": "fail",
+        "summary": "time-auth:rule-0590-medians: keyboard order changed (12 stops on a, 12 on b)",
+        "detail": " a \"Learning records\"\n-a \"Assignments\"\n\\ No newline at end of file\n+a \"Change course\"\n\\ No newline at end of file"
+      },
+      {
+        "id": "focus:time-auth:rule-0590-calendar-byweek:64",
+        "artefact": "focus",
+        "scope": "time-auth:rule-0590-calendar-byweek",
+        "path": "/harness-rules/calendar/byweek",
+        "severity": "fail",
+        "summary": "time-auth:rule-0590-calendar-byweek: keyboard order changed (12 stops on a, 12 on b)",
+        "detail": " a \"Learning records\"\n-a \"Assignments\"\n\\ No newline at end of file\n+a \"Change course\"\n\\ No newline at end of file"
+      },
+      {
+        "id": "focus:time-auth:rule-0590-calendar-byday:65",
+        "artefact": "focus",
+        "scope": "time-auth:rule-0590-calendar-byday",
+        "path": "/harness-rules/calendar/byday",
+        "severity": "fail",
+        "summary": "time-auth:rule-0590-calendar-byday: keyboard order changed (12 stops on a, 12 on b)",
+        "detail": " a \"Learning records\"\n-a \"Assignments\"\n\\ No newline at end of file\n+a \"Change course\"\n\\ No newline at end of file"
+      },
+      {
+        "id": "focus:time-auth:rule-0591-lab-bylab:66",
+        "artefact": "focus",
+        "scope": "time-auth:rule-0591-lab-bylab",
+        "path": "/harness-rules/lab/bylab",
+        "severity": "fail",
+        "summary": "time-auth:rule-0591-lab-bylab: keyboard order changed (12 stops on a, 12 on b)",
+        "detail": " a \"Learning records\"\n-a \"Assignments\"\n\\ No newline at end of file\n+a \"Change course\"\n\\ No newline at end of file"
+      },
+      {
+        "id": "focus:time-auth:rule-0591-lab-bystep:67",
+        "artefact": "focus",
+        "scope": "time-auth:rule-0591-lab-bystep",
+        "path": "/harness-rules/lab/bystep",
+        "severity": "fail",
+        "summary": "time-auth:rule-0591-lab-bystep: keyboard order changed (12 stops on a, 12 on b)",
+        "detail": " a \"Learning records\"\n-a \"Assignments\"\n\\ No newline at end of file\n+a \"Change course\"\n\\ No newline at end of file"
+      },
+      {
+        "id": "focus:time-auth:rule-0591-learning-records:68",
+        "artefact": "focus",
+        "scope": "time-auth:rule-0591-learning-records",
+        "path": "/harness-rules/lab/learning-records",
+        "severity": "fail",
+        "summary": "time-auth:rule-0591-learning-records: keyboard order changed (12 stops on a, 12 on b)",
+        "detail": " a \"Learning records\"\n-a \"Assignments\"\n\\ No newline at end of file\n+a \"Change course\"\n\\ No newline at end of file"
+      },
+      {
+        "id": "focus:time-auth:rule-0591-student:69",
+        "artefact": "focus",
+        "scope": "time-auth:rule-0591-student",
+        "path": "/harness-rules/harness-quiet",
+        "severity": "fail",
+        "summary": "time-auth:rule-0591-student: keyboard order changed (12 stops on a, 12 on b)",
+        "detail": " a \"Learning records\"\n-a \"Assignments\"\n\\ No newline at end of file\n+a \"Change course\"\n\\ No newline at end of file"
+      },
+      {
+        "id": "sbom:reader/entities:70",
+        "artefact": "sbom",
+        "scope": "reader/entities",
+        "severity": "fail",
+        "summary": "reader: package bumped: entities 8.1.0 → 9.0.0"
+      },
+      {
+        "id": "sbom:reader/parse5:71",
+        "artefact": "sbom",
+        "scope": "reader/parse5",
+        "severity": "fail",
+        "summary": "reader: package bumped: parse5 8.0.1 → 8.1.1"
+      },
+      {
+        "id": "sbom:reader/tutors-reader:72",
+        "artefact": "sbom",
+        "scope": "reader/tutors-reader",
+        "severity": "fail",
+        "summary": "reader: package bumped: tutors-reader 18.1.0 → 18.2.0"
+      },
+      {
+        "id": "vulns:reader/GHSA-wp8c-jm64-5g84:73",
+        "artefact": "vulns",
+        "scope": "reader/GHSA-wp8c-jm64-5g84",
+        "severity": "info",
+        "summary": "reader: GHSA-wp8c-jm64-5g84 (High) is present on a and gone on b (fixed)"
+      },
+      {
+        "id": "sbom:catalogue/entities:74",
+        "artefact": "sbom",
+        "scope": "catalogue/entities",
+        "severity": "fail",
+        "summary": "catalogue: package bumped: entities 8.1.0 → 9.0.0"
+      },
+      {
+        "id": "sbom:catalogue/parse5:75",
+        "artefact": "sbom",
+        "scope": "catalogue/parse5",
+        "severity": "fail",
+        "summary": "catalogue: package bumped: parse5 8.0.1 → 8.1.1"
+      },
+      {
+        "id": "sbom:catalogue/tutors-catalogue:76",
+        "artefact": "sbom",
+        "scope": "catalogue/tutors-catalogue",
+        "severity": "fail",
+        "summary": "catalogue: package bumped: tutors-catalogue 18.1.0 → 18.2.0"
+      },
+      {
+        "id": "vulns:catalogue/GHSA-wp8c-jm64-5g84:77",
+        "artefact": "vulns",
+        "scope": "catalogue/GHSA-wp8c-jm64-5g84",
+        "severity": "info",
+        "summary": "catalogue: GHSA-wp8c-jm64-5g84 (High) is present on a and gone on b (fixed)"
+      },
+      {
+        "id": "sbom:live/entities:78",
+        "artefact": "sbom",
+        "scope": "live/entities",
+        "severity": "fail",
+        "summary": "live: package bumped: entities 8.1.0 → 9.0.0"
+      },
+      {
+        "id": "sbom:live/parse5:79",
+        "artefact": "sbom",
+        "scope": "live/parse5",
+        "severity": "fail",
+        "summary": "live: package bumped: parse5 8.0.1 → 8.1.1"
+      },
+      {
+        "id": "sbom:live/tutors-live:80",
+        "artefact": "sbom",
+        "scope": "live/tutors-live",
+        "severity": "fail",
+        "summary": "live: package bumped: tutors-live 18.1.0 → 18.2.0"
+      },
+      {
+        "id": "vulns:live/GHSA-wp8c-jm64-5g84:81",
+        "artefact": "vulns",
+        "scope": "live/GHSA-wp8c-jm64-5g84",
+        "severity": "info",
+        "summary": "live: GHSA-wp8c-jm64-5g84 (High) is present on a and gone on b (fixed)"
+      },
+      {
+        "id": "sbom:time/entities:82",
+        "artefact": "sbom",
+        "scope": "time/entities",
+        "severity": "fail",
+        "summary": "time: package bumped: entities 8.1.0 → 9.0.0"
+      },
+      {
+        "id": "sbom:time/parse5:83",
+        "artefact": "sbom",
+        "scope": "time/parse5",
+        "severity": "fail",
+        "summary": "time: package bumped: parse5 8.0.1 → 8.1.1"
+      },
+      {
+        "id": "sbom:time/tutors-time:84",
+        "artefact": "sbom",
+        "scope": "time/tutors-time",
+        "severity": "fail",
+        "summary": "time: package bumped: tutors-time 18.1.0 → 18.2.0"
+      },
+      {
+        "id": "vulns:time/GHSA-wp8c-jm64-5g84:85",
+        "artefact": "vulns",
+        "scope": "time/GHSA-wp8c-jm64-5g84",
+        "severity": "info",
+        "summary": "time: GHSA-wp8c-jm64-5g84 (High) is present on a and gone on b (fixed)"
+      },
+      {
+        "id": "runtime:runtime/summary:86",
+        "artefact": "runtime",
+        "scope": "runtime/summary",
+        "severity": "info",
+        "summary": "container posture collected for catalogue, live, reader, reader-auth, time on both sides (compose)",
+        "detail": "catalogue: a — uid 1001:0, caps none, root fs ro, /tmp rw, no-new-privileges, seccomp filter\n           b — uid 1001:0, caps none, root fs ro, /tmp rw, no-new-privileges, seccomp filter\nlive: a — uid 1001:0, caps none, root fs ro, /tmp rw, no-new-privileges, seccomp filter\n      b — uid 1001:0, caps none, root fs ro, /tmp rw, no-new-privileges, seccomp filter\nreader: a — uid 1001:0, caps none, root fs ro, /tmp rw, no-new-privileges, seccomp filter\n        b — uid 1001:0, caps none, root fs ro, /tmp rw, no-new-privileges, seccomp filter\nreader-auth: a — uid 1001:0, caps none, root fs ro, /tmp rw, no-new-privileges, seccomp filter\n             b — uid 1001:0, caps none, root fs ro, /tmp rw, no-new-privileges, seccomp filter\ntime: a — uid 1001:0, caps none, root fs ro, /tmp rw, no-new-privileges, seccomp filter\n      b — uid 1001:0, caps none, root fs ro, /tmp rw, no-new-privileges, seccomp filter"
+      },
+      {
+        "id": "startup:startup/summary:87",
+        "artefact": "startup",
+        "scope": "startup/summary",
+        "severity": "info",
+        "summary": "startup time collected on both sides (compose, 5 restart(s) per app)",
+        "detail": "catalogue: first healthy / 329 → 355 ms, ready 2337 → 2301 ms (median, a → b, n=5/5)\nlive: first healthy / 399 → 487 ms, ready 2445 → 2461 ms (median, a → b, n=5/5)\nreader: first healthy / 487 → 484 ms, ready 2337 → 2446 ms (median, a → b, n=5/5)\ntime: first healthy / 403 → 352 ms, ready 2399 → 2334 ms (median, a → b, n=5/5)"
+      },
+      {
+        "id": "image-hardening:reader/unrecorded-base:88",
+        "artefact": "image-hardening",
+        "scope": "reader/unrecorded-base",
+        "severity": "info",
+        "summary": "reader: records no base image (no org.opencontainers.image.base.name label), so a base that moved upstream reads as a rebuild no PR declared (production too)",
+        "level": "informing"
+      },
+      {
+        "id": "image-hardening:catalogue/unrecorded-base:89",
+        "artefact": "image-hardening",
+        "scope": "catalogue/unrecorded-base",
+        "severity": "info",
+        "summary": "catalogue: records no base image (no org.opencontainers.image.base.name label), so a base that moved upstream reads as a rebuild no PR declared (production too)",
+        "level": "informing"
+      },
+      {
+        "id": "image-hardening:live/unrecorded-base:90",
+        "artefact": "image-hardening",
+        "scope": "live/unrecorded-base",
+        "severity": "info",
+        "summary": "live: records no base image (no org.opencontainers.image.base.name label), so a base that moved upstream reads as a rebuild no PR declared (production too)",
+        "level": "informing"
+      },
+      {
+        "id": "image-hardening:time/unrecorded-base:91",
+        "artefact": "image-hardening",
+        "scope": "time/unrecorded-base",
+        "severity": "info",
+        "summary": "time: records no base image (no org.opencontainers.image.base.name label), so a base that moved upstream reads as a rebuild no PR declared (production too)",
+        "level": "informing"
+      },
+      {
+        "id": "build-provenance:reader/summary:92",
+        "artefact": "build-provenance",
+        "scope": "reader/summary",
+        "severity": "info",
+        "summary": "reader: build-provenance holds on b: SLSA provenance v1 by .github/workflows/image-build.yml@refs/tags/v18.2.0-rc.2"
+      },
+      {
+        "id": "build-provenance:catalogue/summary:93",
+        "artefact": "build-provenance",
+        "scope": "catalogue/summary",
+        "severity": "info",
+        "summary": "catalogue: build-provenance holds on b: SLSA provenance v1 by .github/workflows/image-build.yml@refs/tags/v18.2.0-rc.2"
+      },
+      {
+        "id": "build-provenance:live/summary:94",
+        "artefact": "build-provenance",
+        "scope": "live/summary",
+        "severity": "info",
+        "summary": "live: build-provenance holds on b: SLSA provenance v1 by .github/workflows/image-build.yml@refs/tags/v18.2.0-rc.2"
+      },
+      {
+        "id": "build-provenance:time/summary:95",
+        "artefact": "build-provenance",
+        "scope": "time/summary",
+        "severity": "info",
+        "summary": "time: build-provenance holds on b: SLSA provenance v1 by .github/workflows/image-build.yml@refs/tags/v18.2.0-rc.2"
+      },
+      {
+        "id": "vuln-ceiling:reader/CVE-2026-143945:96",
+        "artefact": "vuln-ceiling",
+        "scope": "reader/CVE-2026-143945",
+        "severity": "info",
+        "summary": "reader: CVE-2026-143945 (Critical) in node@26.15.0 has a fix: 26.15.1 (production too)",
+        "level": "informing"
+      },
+      {
+        "id": "vuln-ceiling:catalogue/CVE-2026-143945:97",
+        "artefact": "vuln-ceiling",
+        "scope": "catalogue/CVE-2026-143945",
+        "severity": "info",
+        "summary": "catalogue: CVE-2026-143945 (Critical) in node@26.15.0 has a fix: 26.15.1 (production too)",
+        "level": "informing"
+      },
+      {
+        "id": "vuln-ceiling:live/CVE-2026-143945:98",
+        "artefact": "vuln-ceiling",
+        "scope": "live/CVE-2026-143945",
+        "severity": "info",
+        "summary": "live: CVE-2026-143945 (Critical) in node@26.15.0 has a fix: 26.15.1 (production too)",
+        "level": "informing"
+      },
+      {
+        "id": "vuln-ceiling:time/CVE-2026-143945:99",
+        "artefact": "vuln-ceiling",
+        "scope": "time/CVE-2026-143945",
+        "severity": "info",
+        "summary": "time: CVE-2026-143945 (Critical) in node@26.15.0 has a fix: 26.15.1 (production too)",
+        "level": "informing"
+      },
+      {
+        "id": "asset-graph:reader:100",
+        "artefact": "asset-graph",
+        "scope": "reader",
+        "severity": "info",
+        "summary": "reader: the asset graph changed: 191 → 191 immutable requests (JS 160 → 160, CSS 31 → 31), 1.0 MB → 1.1 MB; 0 network and 0 headers difference(s) are this churn",
+        "level": "informing"
+      },
+      {
+        "id": "asset-graph:catalogue:101",
+        "artefact": "asset-graph",
+        "scope": "catalogue",
+        "severity": "info",
+        "summary": "catalogue: the asset graph changed: 20 → 20 immutable requests (JS 16 → 16, CSS 4 → 4), 317 KB → 323 KB; 0 network and 0 headers difference(s) are this churn",
+        "level": "informing"
+      },
+      {
+        "id": "asset-graph:live:102",
+        "artefact": "asset-graph",
+        "scope": "live",
+        "severity": "info",
+        "summary": "live: the asset graph changed: 24 → 24 immutable requests (JS 19 → 19, CSS 5 → 5), 328 KB → 334 KB; 0 network and 0 headers difference(s) are this churn",
+        "level": "informing"
+      },
+      {
+        "id": "asset-graph:reader-auth:103",
+        "artefact": "asset-graph",
+        "scope": "reader-auth",
+        "severity": "info",
+        "summary": "reader-auth: the asset graph changed: 1319 → 1319 immutable requests (JS 1146 → 1146, CSS 173 → 173), 10.1 MB → 10.2 MB; 0 network and 0 headers difference(s) are this churn",
+        "level": "informing"
+      },
+      {
+        "id": "asset-graph:reference:104",
+        "artefact": "asset-graph",
+        "scope": "reference",
+        "severity": "info",
+        "summary": "reference: the asset graph changed: 141 → 141 immutable requests (JS 119 → 119, CSS 22 → 22), 1.2 MB → 1.2 MB; 0 network and 0 headers difference(s) are this churn",
+        "level": "informing"
+      },
+      {
+        "id": "asset-graph:live-auth:105",
+        "artefact": "asset-graph",
+        "scope": "live-auth",
+        "severity": "info",
+        "summary": "live-auth: the asset graph changed: 196 → 196 immutable requests (JS 166 → 166, CSS 30 → 30), 1.3 MB → 1.3 MB; 0 network and 0 headers difference(s) are this churn",
+        "level": "informing"
+      },
+      {
+        "id": "asset-graph:time-auth:106",
+        "artefact": "asset-graph",
+        "scope": "time-auth",
+        "severity": "info",
+        "summary": "time-auth: the asset graph changed: 248 → 255 immutable requests (JS 214 → 221, CSS 34 → 34), 3.6 MB → 3.7 MB; 7 network and 0 headers difference(s) are this churn",
+        "level": "informing"
+      },
+      {
+        "id": "slo:reader-availability:107",
+        "artefact": "slo",
+        "scope": "reader-availability",
+        "severity": "info",
+        "summary": "reader-availability: 100.0% of 31 reader requests not 5xx on b (its /metrics across the journeys), objective 99.90% (harness floor; monorepo 99.50%): holds"
+      },
+      {
+        "id": "slo:reader-availability/load:108",
+        "artefact": "slo",
+        "scope": "reader-availability/load",
+        "severity": "info",
+        "summary": "reader-availability: 100.0% of 601 reader requests not 5xx on b (the k6 load leg), objective 99.90% (harness floor; monorepo 99.50%): holds"
+      },
+      {
+        "id": "slo:reader-latency:109",
+        "artefact": "slo",
+        "scope": "reader-latency",
+        "severity": "info",
+        "summary": "reader-latency: 100.0% of 31 reader requests under 1s on b (its /metrics across the journeys), objective 99.0% (harness floor; monorepo 95.0%): holds"
+      },
+      {
+        "id": "slo:reader-latency/load:110",
+        "artefact": "slo",
+        "scope": "reader-latency/load",
+        "severity": "info",
+        "summary": "reader-latency: 100.0% of 601 reader requests under 1s on b (the k6 load leg), objective 99.0% (harness floor; monorepo 95.0%): holds"
+      },
+      {
+        "id": "slo:catalogue-availability/not-evaluated:111",
+        "artefact": "slo",
+        "scope": "catalogue-availability/not-evaluated",
+        "severity": "info",
+        "summary": "catalogue-availability: not evaluated on b: 5 request(s) from its /metrics across the journeys, fewer than 20"
+      },
+      {
+        "id": "slo:catalogue-latency/not-evaluated:112",
+        "artefact": "slo",
+        "scope": "catalogue-latency/not-evaluated",
+        "severity": "info",
+        "summary": "catalogue-latency: not evaluated on b: 5 request(s) from its /metrics across the journeys, fewer than 20"
+      },
+      {
+        "id": "slo:live-availability/not-evaluated:113",
+        "artefact": "slo",
+        "scope": "live-availability/not-evaluated",
+        "severity": "info",
+        "summary": "live-availability: not evaluated on b: 5 request(s) from its /metrics across the journeys, fewer than 20"
+      },
+      {
+        "id": "slo:live-latency/not-evaluated:114",
+        "artefact": "slo",
+        "scope": "live-latency/not-evaluated",
+        "severity": "info",
+        "summary": "live-latency: not evaluated on b: 5 request(s) from its /metrics across the journeys, fewer than 20"
+      },
+      {
+        "id": "slo:time-availability/not-evaluated:115",
+        "artefact": "slo",
+        "scope": "time-availability/not-evaluated",
+        "severity": "info",
+        "summary": "time-availability: not evaluated on b: 0 request(s) from its /metrics across the journeys, fewer than 20"
+      },
+      {
+        "id": "slo:time-latency/not-evaluated:116",
+        "artefact": "slo",
+        "scope": "time-latency/not-evaluated",
+        "severity": "info",
+        "summary": "time-latency: not evaluated on b: 0 request(s) from its /metrics across the journeys, fewer than 20"
+      },
+      {
+        "id": "slo:reader-latency-tail:117",
+        "artefact": "slo",
+        "scope": "reader-latency-tail",
+        "severity": "info",
+        "summary": "reader-latency-tail: 100.0% of 31 reader requests under 2.5s on b (its /metrics across the journeys), objective 99.0%: holds"
+      },
+      {
+        "id": "slo:reader-latency-tail/load:118",
+        "artefact": "slo",
+        "scope": "reader-latency-tail/load",
+        "severity": "info",
+        "summary": "reader-latency-tail: 100.0% of 601 reader requests under 2.5s on b (the k6 load leg), objective 99.0%: holds"
+      },
+      {
+        "id": "secrets-in-response:reader-auth:course/body/PRIVATE_AUTH_GITHUB_ID:119",
+        "artefact": "secrets-in-response",
+        "scope": "reader-auth:course/body/PRIVATE_AUTH_GITHUB_ID",
+        "severity": "info",
+        "summary": "reader-auth:course: the a response body holds PRIVATE_AUTH_GITHUB_ID: the value of PRIVATE_AUTH_GITHUB_ID, which the stack sets as a server-only secret (production too)",
+        "path": "/course/harness-fixture",
+        "level": "informing"
+      },
+      {
+        "id": "secrets-in-response:reader-auth:course/url/PRIVATE_AUTH_GITHUB_ID:120",
+        "artefact": "secrets-in-response",
+        "scope": "reader-auth:course/url/PRIVATE_AUTH_GITHUB_ID",
+        "severity": "info",
+        "summary": "reader-auth:course: the a response URL holds PRIVATE_AUTH_GITHUB_ID: the value of PRIVATE_AUTH_GITHUB_ID, which the stack sets as a server-only secret (production too)",
+        "path": "/course/harness-fixture",
+        "level": "informing"
+      },
+      {
+        "id": "secrets-in-response:reader-auth:rule-0588-lecturer-locked/url/PRIVATE_AUTH_GITHUB_ID:121",
+        "artefact": "secrets-in-response",
+        "scope": "reader-auth:rule-0588-lecturer-locked/url/PRIVATE_AUTH_GITHUB_ID",
+        "severity": "info",
+        "summary": "reader-auth:rule-0588-lecturer-locked: the a response URL holds PRIVATE_AUTH_GITHUB_ID: the value of PRIVATE_AUTH_GITHUB_ID, which the stack sets as a server-only secret (production too)",
+        "path": "/course/harness-rules",
+        "level": "informing"
+      },
+      {
+        "id": "secrets-in-response:reader-auth:rule-0588-student-hidden/url/PRIVATE_AUTH_GITHUB_ID:122",
+        "artefact": "secrets-in-response",
+        "scope": "reader-auth:rule-0588-student-hidden/url/PRIVATE_AUTH_GITHUB_ID",
+        "severity": "info",
+        "summary": "reader-auth:rule-0588-student-hidden: the a response URL holds PRIVATE_AUTH_GITHUB_ID: the value of PRIVATE_AUTH_GITHUB_ID, which the stack sets as a server-only secret (production too)",
+        "path": "/course/harness-rules",
+        "level": "informing"
+      },
+      {
+        "id": "secrets-in-response:live-auth:rule-0589-courses/url/PRIVATE_AUTH_GITHUB_ID:123",
+        "artefact": "secrets-in-response",
+        "scope": "live-auth:rule-0589-courses/url/PRIVATE_AUTH_GITHUB_ID",
+        "severity": "info",
+        "summary": "live-auth:rule-0589-courses: the a response URL holds PRIVATE_AUTH_GITHUB_ID: the value of PRIVATE_AUTH_GITHUB_ID, which the stack sets as a server-only secret (production too)",
+        "path": "/",
+        "level": "informing"
+      },
+      {
+        "id": "secrets-in-response:reader-auth:rule-0582-course/body/PRIVATE_AUTH_GITHUB_ID:124",
+        "artefact": "secrets-in-response",
+        "scope": "reader-auth:rule-0582-course/body/PRIVATE_AUTH_GITHUB_ID",
+        "severity": "info",
+        "summary": "reader-auth:rule-0582-course: the a response body holds PRIVATE_AUTH_GITHUB_ID: the value of PRIVATE_AUTH_GITHUB_ID, which the stack sets as a server-only secret (production too)",
+        "path": "/course/harness-fixture",
+        "level": "informing"
+      },
+      {
+        "id": "secrets-in-response:reader-auth:rule-0582-course/url/PRIVATE_AUTH_GITHUB_ID:125",
+        "artefact": "secrets-in-response",
+        "scope": "reader-auth:rule-0582-course/url/PRIVATE_AUTH_GITHUB_ID",
+        "severity": "info",
+        "summary": "reader-auth:rule-0582-course: the a response URL holds PRIVATE_AUTH_GITHUB_ID: the value of PRIVATE_AUTH_GITHUB_ID, which the stack sets as a server-only secret (production too)",
+        "path": "/course/harness-fixture",
+        "level": "informing"
+      },
+      {
+        "id": "secrets-in-response:reader-auth:rule-0583-profile-menu/url/PRIVATE_AUTH_GITHUB_ID:126",
+        "artefact": "secrets-in-response",
+        "scope": "reader-auth:rule-0583-profile-menu/url/PRIVATE_AUTH_GITHUB_ID",
+        "severity": "info",
+        "summary": "reader-auth:rule-0583-profile-menu: the a response URL holds PRIVATE_AUTH_GITHUB_ID: the value of PRIVATE_AUTH_GITHUB_ID, which the stack sets as a server-only secret (production too)",
+        "path": "/course/harness-fixture",
+        "level": "informing"
+      },
+      {
+        "id": "secrets-in-response:reader-auth:rule-0584-talk-slide-2/body/PRIVATE_AUTH_GITHUB_ID:127",
+        "artefact": "secrets-in-response",
+        "scope": "reader-auth:rule-0584-talk-slide-2/body/PRIVATE_AUTH_GITHUB_ID",
+        "severity": "info",
+        "summary": "reader-auth:rule-0584-talk-slide-2: the a response body holds PRIVATE_AUTH_GITHUB_ID: the value of PRIVATE_AUTH_GITHUB_ID, which the stack sets as a server-only secret (production too)",
+        "path": "/talk/harness-rules/unit-1/topic-01/talk-01",
+        "level": "informing"
+      },
+      {
+        "id": "secrets-in-response:reader-auth:rule-0584-talk-slide-2/url/PRIVATE_AUTH_GITHUB_ID:128",
+        "artefact": "secrets-in-response",
+        "scope": "reader-auth:rule-0584-talk-slide-2/url/PRIVATE_AUTH_GITHUB_ID",
+        "severity": "info",
+        "summary": "reader-auth:rule-0584-talk-slide-2: the a response URL holds PRIVATE_AUTH_GITHUB_ID: the value of PRIVATE_AUTH_GITHUB_ID, which the stack sets as a server-only secret (production too)",
+        "path": "/talk/harness-rules/unit-1/topic-01/talk-01",
+        "level": "informing"
+      },
+      {
+        "id": "secrets-in-response:reader-auth:rule-0585-course-dark/body/PRIVATE_AUTH_GITHUB_ID:129",
+        "artefact": "secrets-in-response",
+        "scope": "reader-auth:rule-0585-course-dark/body/PRIVATE_AUTH_GITHUB_ID",
+        "severity": "info",
+        "summary": "reader-auth:rule-0585-course-dark: the a response body holds PRIVATE_AUTH_GITHUB_ID: the value of PRIVATE_AUTH_GITHUB_ID, which the stack sets as a server-only secret (production too)",
+        "path": "/course/harness-rules",
+        "level": "informing"
+      },
+      {
+        "id": "secrets-in-response:reader-auth:rule-0585-course-dark/url/PRIVATE_AUTH_GITHUB_ID:130",
+        "artefact": "secrets-in-response",
+        "scope": "reader-auth:rule-0585-course-dark/url/PRIVATE_AUTH_GITHUB_ID",
+        "severity": "info",
+        "summary": "reader-auth:rule-0585-course-dark: the a response URL holds PRIVATE_AUTH_GITHUB_ID: the value of PRIVATE_AUTH_GITHUB_ID, which the stack sets as a server-only secret (production too)",
+        "path": "/course/harness-rules",
+        "level": "informing"
+      },
+      {
+        "id": "secrets-in-response:reader-auth:rule-0586-turned-away/body/PRIVATE_AUTH_GITHUB_ID:131",
+        "artefact": "secrets-in-response",
+        "scope": "reader-auth:rule-0586-turned-away/body/PRIVATE_AUTH_GITHUB_ID",
+        "severity": "info",
+        "summary": "reader-auth:rule-0586-turned-away: the a response body holds PRIVATE_AUTH_GITHUB_ID: the value of PRIVATE_AUTH_GITHUB_ID, which the stack sets as a server-only secret (production too)",
+        "path": "/",
+        "level": "informing"
+      },
+      {
+        "id": "secrets-in-response:reader-auth:rule-0586-turned-away/url/PRIVATE_AUTH_GITHUB_ID:132",
+        "artefact": "secrets-in-response",
+        "scope": "reader-auth:rule-0586-turned-away/url/PRIVATE_AUTH_GITHUB_ID",
+        "severity": "info",
+        "summary": "reader-auth:rule-0586-turned-away: the a response URL holds PRIVATE_AUTH_GITHUB_ID: the value of PRIVATE_AUTH_GITHUB_ID, which the stack sets as a server-only secret (production too)",
+        "path": "/",
+        "level": "informing"
+      },
+      {
+        "id": "secrets-in-response:reader-auth:rule-0587-calendar-assessments/body/PRIVATE_AUTH_GITHUB_ID:133",
+        "artefact": "secrets-in-response",
+        "scope": "reader-auth:rule-0587-calendar-assessments/body/PRIVATE_AUTH_GITHUB_ID",
+        "severity": "info",
+        "summary": "reader-auth:rule-0587-calendar-assessments: the a response body holds PRIVATE_AUTH_GITHUB_ID: the value of PRIVATE_AUTH_GITHUB_ID, which the stack sets as a server-only secret (production too)",
+        "path": "/course/harness-rules",
+        "level": "informing"
+      },
+      {
+        "id": "secrets-in-response:reader-auth:rule-0587-calendar-assessments/url/PRIVATE_AUTH_GITHUB_ID:134",
+        "artefact": "secrets-in-response",
+        "scope": "reader-auth:rule-0587-calendar-assessments/url/PRIVATE_AUTH_GITHUB_ID",
+        "severity": "info",
+        "summary": "reader-auth:rule-0587-calendar-assessments: the a response URL holds PRIVATE_AUTH_GITHUB_ID: the value of PRIVATE_AUTH_GITHUB_ID, which the stack sets as a server-only secret (production too)",
+        "path": "/course/harness-rules",
+        "level": "informing"
+      },
+      {
+        "id": "secrets-in-response:reader-auth:rule-0592-stroke-saved/body/PRIVATE_AUTH_GITHUB_ID:135",
+        "artefact": "secrets-in-response",
+        "scope": "reader-auth:rule-0592-stroke-saved/body/PRIVATE_AUTH_GITHUB_ID",
+        "severity": "info",
+        "summary": "reader-auth:rule-0592-stroke-saved: the a response body holds PRIVATE_AUTH_GITHUB_ID: the value of PRIVATE_AUTH_GITHUB_ID, which the stack sets as a server-only secret (production too)",
+        "path": "/whiteboard/harness-rules/unit-1/topic-01/whiteboard-01",
+        "level": "informing"
+      },
+      {
+        "id": "secrets-in-response:reader-auth:rule-0592-stroke-saved/url/PRIVATE_AUTH_GITHUB_ID:136",
+        "artefact": "secrets-in-response",
+        "scope": "reader-auth:rule-0592-stroke-saved/url/PRIVATE_AUTH_GITHUB_ID",
+        "severity": "info",
+        "summary": "reader-auth:rule-0592-stroke-saved: the a response URL holds PRIVATE_AUTH_GITHUB_ID: the value of PRIVATE_AUTH_GITHUB_ID, which the stack sets as a server-only secret (production too)",
+        "path": "/whiteboard/harness-rules/unit-1/topic-01/whiteboard-01",
+        "level": "informing"
+      },
+      {
+        "id": "secrets-in-response:reader-auth:rule-0588-student-hidden/body/PRIVATE_AUTH_GITHUB_ID:137",
+        "artefact": "secrets-in-response",
+        "scope": "reader-auth:rule-0588-student-hidden/body/PRIVATE_AUTH_GITHUB_ID",
+        "severity": "info",
+        "summary": "reader-auth:rule-0588-student-hidden: the a response body holds PRIVATE_AUTH_GITHUB_ID: the value of PRIVATE_AUTH_GITHUB_ID, which the stack sets as a server-only secret (production too)",
+        "path": "/course/harness-rules",
+        "level": "informing"
+      },
+      {
+        "id": "secrets-in-response:live-auth:rule-0589-courses/body/PRIVATE_AUTH_GITHUB_ID:138",
+        "artefact": "secrets-in-response",
+        "scope": "live-auth:rule-0589-courses/body/PRIVATE_AUTH_GITHUB_ID",
+        "severity": "info",
+        "summary": "live-auth:rule-0589-courses: the a response body holds PRIVATE_AUTH_GITHUB_ID: the value of PRIVATE_AUTH_GITHUB_ID, which the stack sets as a server-only secret (production too)",
+        "path": "/",
+        "level": "informing"
+      },
+      {
+        "id": "secrets-in-response:reader-auth:rule-0583-profile-menu/body/PRIVATE_AUTH_GITHUB_ID:139",
+        "artefact": "secrets-in-response",
+        "scope": "reader-auth:rule-0583-profile-menu/body/PRIVATE_AUTH_GITHUB_ID",
+        "severity": "info",
+        "summary": "reader-auth:rule-0583-profile-menu: the a response body holds PRIVATE_AUTH_GITHUB_ID: the value of PRIVATE_AUTH_GITHUB_ID, which the stack sets as a server-only secret (production too)",
+        "path": "/course/harness-fixture",
+        "level": "informing"
+      },
+      {
+        "id": "secrets-in-response:reader-auth:rule-0588-lecturer-locked/body/PRIVATE_AUTH_GITHUB_ID:140",
+        "artefact": "secrets-in-response",
+        "scope": "reader-auth:rule-0588-lecturer-locked/body/PRIVATE_AUTH_GITHUB_ID",
+        "severity": "info",
+        "summary": "reader-auth:rule-0588-lecturer-locked: the a response body holds PRIVATE_AUTH_GITHUB_ID: the value of PRIVATE_AUTH_GITHUB_ID, which the stack sets as a server-only secret (production too)",
+        "path": "/course/harness-rules",
+        "level": "informing"
+      },
+      {
+        "id": "headers-policy:catalogue/strict-transport-security:141",
+        "artefact": "headers-policy",
+        "scope": "catalogue/strict-transport-security",
+        "path": "/",
+        "severity": "info",
+        "summary": "catalogue: catalogue:home sends no Strict-Transport-Security: Pins HTTPS for at least ~115 days. Browsers ignore it over plain HTTP, so sending it locally is harmless. (production too)",
+        "level": "informing"
+      },
+      {
+        "id": "headers-policy:catalogue/content-security-policy:142",
+        "artefact": "headers-policy",
+        "scope": "catalogue/content-security-policy",
+        "path": "/",
+        "severity": "info",
+        "summary": "catalogue: catalogue:home sends no Content-Security-Policy: Limits where scripts, frames and styles may load from; the main defence if course markdown ever renders unsafe HTML. (production too)",
+        "level": "informing"
+      },
+      {
+        "id": "headers-policy:live/strict-transport-security:143",
+        "artefact": "headers-policy",
+        "scope": "live/strict-transport-security",
+        "path": "/",
+        "severity": "info",
+        "summary": "live: live:home sends no Strict-Transport-Security: Pins HTTPS for at least ~115 days. Browsers ignore it over plain HTTP, so sending it locally is harmless. (production too)",
+        "level": "informing"
+      },
+      {
+        "id": "headers-policy:live/content-security-policy:144",
+        "artefact": "headers-policy",
+        "scope": "live/content-security-policy",
+        "path": "/",
+        "severity": "info",
+        "summary": "live: live:home sends no Content-Security-Policy: Limits where scripts, frames and styles may load from; the main defence if course markdown ever renders unsafe HTML. (production too)",
+        "level": "informing"
+      },
+      {
+        "id": "headers-policy:reader/strict-transport-security:145",
+        "artefact": "headers-policy",
+        "scope": "reader/strict-transport-security",
+        "path": "/",
+        "severity": "info",
+        "summary": "reader: reader:home sends no Strict-Transport-Security: Pins HTTPS for at least ~115 days. Browsers ignore it over plain HTTP, so sending it locally is harmless. (production too)",
+        "level": "informing"
+      },
+      {
+        "id": "headers-policy:reader/content-security-policy:146",
+        "artefact": "headers-policy",
+        "scope": "reader/content-security-policy",
+        "path": "/",
+        "severity": "info",
+        "summary": "reader: reader:home sends no Content-Security-Policy: Limits where scripts, frames and styles may load from; the main defence if course markdown ever renders unsafe HTML. (production too)",
+        "level": "informing"
+      },
+      {
+        "id": "headers-policy:time/strict-transport-security:147",
+        "artefact": "headers-policy",
+        "scope": "time/strict-transport-security",
+        "path": "/harness-rules/medians",
+        "severity": "info",
+        "summary": "time: time-auth:rule-0590-medians sends no Strict-Transport-Security: Pins HTTPS for at least ~115 days. Browsers ignore it over plain HTTP, so sending it locally is harmless. (production too)",
+        "level": "informing"
+      },
+      {
+        "id": "headers-policy:time/content-security-policy:148",
+        "artefact": "headers-policy",
+        "scope": "time/content-security-policy",
+        "path": "/harness-rules/medians",
+        "severity": "info",
+        "summary": "time: time-auth:rule-0590-medians sends no Content-Security-Policy: Limits where scripts, frames and styles may load from; the main defence if course markdown ever renders unsafe HTML. (production too)",
+        "level": "informing"
+      }
+    ],
+    "matches": [
+      {
+        "hunk": {
+          "id": "dom:time-auth:rule-0590-medians:1",
+          "artefact": "dom",
+          "scope": "time-auth:rule-0590-medians",
+          "path": "/harness-rules/medians",
+          "severity": "fail",
+          "summary": "time-auth:rule-0590-medians: semantic DOM differs (+0 −2 lines at line 28)",
+          "detail": "     - link \"Learning records\":\n       - /url: /harness-rules/lab/learning-records\n-    - link \"Assignments\":\n-      - /url: /harness-rules/assignments\n     - paragraph: Course\n     - link \"Change course\":"
+        },
+        "claim": {
+          "artefact": "dom",
+          "scope": "{reader-auth:rule-0585-preferences-after-reload,time-auth:rule-0590-calendar-byday,time-auth:rule-0590-calendar-byweek,time-auth:rule-0590-medians,time-auth:rule-0591-lab-bylab,time-auth:rule-0591-lab-bystep,time-auth:rule-0591-learning-records,time-auth:rule-0591-student}",
+          "reason": "PR #721 (refactor: retire the Moodle sync, Time's Assignments report and the Moodle and Common Cartridge imports (dom, network, persistence, logs)) and PR #757 (build(deps): SvelteKit 3.1.1 to 3.5.3 (none) (sbom)) made them, traced by the code: dom: semantic DOM differs (+# −# lines at line #)"
+        }
+      },
+      {
+        "hunk": {
+          "id": "dom:time-auth:rule-0590-calendar-byweek:2",
+          "artefact": "dom",
+          "scope": "time-auth:rule-0590-calendar-byweek",
+          "path": "/harness-rules/calendar/byweek",
+          "severity": "fail",
+          "summary": "time-auth:rule-0590-calendar-byweek: semantic DOM differs (+0 −2 lines at line 28)",
+          "detail": "     - link \"Learning records\":\n       - /url: /harness-rules/lab/learning-records\n-    - link \"Assignments\":\n-      - /url: /harness-rules/assignments\n     - paragraph: Course\n     - link \"Change course\":"
+        },
+        "claim": {
+          "artefact": "dom",
+          "scope": "{reader-auth:rule-0585-preferences-after-reload,time-auth:rule-0590-calendar-byday,time-auth:rule-0590-calendar-byweek,time-auth:rule-0590-medians,time-auth:rule-0591-lab-bylab,time-auth:rule-0591-lab-bystep,time-auth:rule-0591-learning-records,time-auth:rule-0591-student}",
+          "reason": "PR #721 (refactor: retire the Moodle sync, Time's Assignments report and the Moodle and Common Cartridge imports (dom, network, persistence, logs)) and PR #757 (build(deps): SvelteKit 3.1.1 to 3.5.3 (none) (sbom)) made them, traced by the code: dom: semantic DOM differs (+# −# lines at line #)"
+        }
+      },
+      {
+        "hunk": {
+          "id": "dom:time-auth:rule-0590-calendar-byday:3",
+          "artefact": "dom",
+          "scope": "time-auth:rule-0590-calendar-byday",
+          "path": "/harness-rules/calendar/byday",
+          "severity": "fail",
+          "summary": "time-auth:rule-0590-calendar-byday: semantic DOM differs (+0 −2 lines at line 28)",
+          "detail": "     - link \"Learning records\":\n       - /url: /harness-rules/lab/learning-records\n-    - link \"Assignments\":\n-      - /url: /harness-rules/assignments\n     - paragraph: Course\n     - link \"Change course\":"
+        },
+        "claim": {
+          "artefact": "dom",
+          "scope": "{reader-auth:rule-0585-preferences-after-reload,time-auth:rule-0590-calendar-byday,time-auth:rule-0590-calendar-byweek,time-auth:rule-0590-medians,time-auth:rule-0591-lab-bylab,time-auth:rule-0591-lab-bystep,time-auth:rule-0591-learning-records,time-auth:rule-0591-student}",
+          "reason": "PR #721 (refactor: retire the Moodle sync, Time's Assignments report and the Moodle and Common Cartridge imports (dom, network, persistence, logs)) and PR #757 (build(deps): SvelteKit 3.1.1 to 3.5.3 (none) (sbom)) made them, traced by the code: dom: semantic DOM differs (+# −# lines at line #)"
+        }
+      },
+      {
+        "hunk": {
+          "id": "dom:time-auth:rule-0591-lab-bylab:4",
+          "artefact": "dom",
+          "scope": "time-auth:rule-0591-lab-bylab",
+          "path": "/harness-rules/lab/bylab",
+          "severity": "fail",
+          "summary": "time-auth:rule-0591-lab-bylab: semantic DOM differs (+0 −2 lines at line 28)",
+          "detail": "     - link \"Learning records\":\n       - /url: /harness-rules/lab/learning-records\n-    - link \"Assignments\":\n-      - /url: /harness-rules/assignments\n     - paragraph: Course\n     - link \"Change course\":"
+        },
+        "claim": {
+          "artefact": "dom",
+          "scope": "{reader-auth:rule-0585-preferences-after-reload,time-auth:rule-0590-calendar-byday,time-auth:rule-0590-calendar-byweek,time-auth:rule-0590-medians,time-auth:rule-0591-lab-bylab,time-auth:rule-0591-lab-bystep,time-auth:rule-0591-learning-records,time-auth:rule-0591-student}",
+          "reason": "PR #721 (refactor: retire the Moodle sync, Time's Assignments report and the Moodle and Common Cartridge imports (dom, network, persistence, logs)) and PR #757 (build(deps): SvelteKit 3.1.1 to 3.5.3 (none) (sbom)) made them, traced by the code: dom: semantic DOM differs (+# −# lines at line #)"
+        }
+      },
+      {
+        "hunk": {
+          "id": "dom:time-auth:rule-0591-lab-bystep:5",
+          "artefact": "dom",
+          "scope": "time-auth:rule-0591-lab-bystep",
+          "path": "/harness-rules/lab/bystep",
+          "severity": "fail",
+          "summary": "time-auth:rule-0591-lab-bystep: semantic DOM differs (+0 −2 lines at line 28)",
+          "detail": "     - link \"Learning records\":\n       - /url: /harness-rules/lab/learning-records\n-    - link \"Assignments\":\n-      - /url: /harness-rules/assignments\n     - paragraph: Course\n     - link \"Change course\":"
+        },
+        "claim": {
+          "artefact": "dom",
+          "scope": "{reader-auth:rule-0585-preferences-after-reload,time-auth:rule-0590-calendar-byday,time-auth:rule-0590-calendar-byweek,time-auth:rule-0590-medians,time-auth:rule-0591-lab-bylab,time-auth:rule-0591-lab-bystep,time-auth:rule-0591-learning-records,time-auth:rule-0591-student}",
+          "reason": "PR #721 (refactor: retire the Moodle sync, Time's Assignments report and the Moodle and Common Cartridge imports (dom, network, persistence, logs)) and PR #757 (build(deps): SvelteKit 3.1.1 to 3.5.3 (none) (sbom)) made them, traced by the code: dom: semantic DOM differs (+# −# lines at line #)"
+        }
+      },
+      {
+        "hunk": {
+          "id": "dom:time-auth:rule-0591-learning-records:6",
+          "artefact": "dom",
+          "scope": "time-auth:rule-0591-learning-records",
+          "path": "/harness-rules/lab/learning-records",
+          "severity": "fail",
+          "summary": "time-auth:rule-0591-learning-records: semantic DOM differs (+0 −2 lines at line 28)",
+          "detail": "     - link \"Learning records\":\n       - /url: /harness-rules/lab/learning-records\n-    - link \"Assignments\":\n-      - /url: /harness-rules/assignments\n     - paragraph: Course\n     - link \"Change course\":"
+        },
+        "claim": {
+          "artefact": "dom",
+          "scope": "{reader-auth:rule-0585-preferences-after-reload,time-auth:rule-0590-calendar-byday,time-auth:rule-0590-calendar-byweek,time-auth:rule-0590-medians,time-auth:rule-0591-lab-bylab,time-auth:rule-0591-lab-bystep,time-auth:rule-0591-learning-records,time-auth:rule-0591-student}",
+          "reason": "PR #721 (refactor: retire the Moodle sync, Time's Assignments report and the Moodle and Common Cartridge imports (dom, network, persistence, logs)) and PR #757 (build(deps): SvelteKit 3.1.1 to 3.5.3 (none) (sbom)) made them, traced by the code: dom: semantic DOM differs (+# −# lines at line #)"
+        }
+      },
+      {
+        "hunk": {
+          "id": "dom:time-auth:rule-0591-student:7",
+          "artefact": "dom",
+          "scope": "time-auth:rule-0591-student",
+          "path": "/harness-rules/harness-quiet",
+          "severity": "fail",
+          "summary": "time-auth:rule-0591-student: semantic DOM differs (+0 −2 lines at line 28)",
+          "detail": "     - link \"Learning records\":\n       - /url: /harness-rules/lab/learning-records\n-    - link \"Assignments\":\n-      - /url: /harness-rules/assignments\n     - paragraph: Course\n     - link \"Change course\":"
+        },
+        "claim": {
+          "artefact": "dom",
+          "scope": "{reader-auth:rule-0585-preferences-after-reload,time-auth:rule-0590-calendar-byday,time-auth:rule-0590-calendar-byweek,time-auth:rule-0590-medians,time-auth:rule-0591-lab-bylab,time-auth:rule-0591-lab-bystep,time-auth:rule-0591-learning-records,time-auth:rule-0591-student}",
+          "reason": "PR #721 (refactor: retire the Moodle sync, Time's Assignments report and the Moodle and Common Cartridge imports (dom, network, persistence, logs)) and PR #757 (build(deps): SvelteKit 3.1.1 to 3.5.3 (none) (sbom)) made them, traced by the code: dom: semantic DOM differs (+# −# lines at line #)"
+        }
+      },
+      {
+        "hunk": {
+          "id": "dom:reader-auth:rule-0585-preferences-after-reload:8",
+          "artefact": "dom",
+          "scope": "reader-auth:rule-0585-preferences-after-reload",
+          "path": "/course/harness-rules",
+          "severity": "fail",
+          "summary": "reader-auth:rule-0585-preferences-after-reload: semantic DOM differs (+1 −0 lines at line 93)",
+          "detail": "       - option \"Español\"\n       - option \"Gaeilge\"\n+      - option \"हिन्दी\"\n   - button \"Start Tour\"\n\\ No newline at end of file"
+        },
+        "claim": {
+          "artefact": "dom",
+          "scope": "{reader-auth:rule-0585-preferences-after-reload,time-auth:rule-0590-calendar-byday,time-auth:rule-0590-calendar-byweek,time-auth:rule-0590-medians,time-auth:rule-0591-lab-bylab,time-auth:rule-0591-lab-bystep,time-auth:rule-0591-learning-records,time-auth:rule-0591-student}",
+          "reason": "PR #721 (refactor: retire the Moodle sync, Time's Assignments report and the Moodle and Common Cartridge imports (dom, network, persistence, logs)) and PR #757 (build(deps): SvelteKit 3.1.1 to 3.5.3 (none) (sbom)) made them, traced by the code: dom: semantic DOM differs (+# −# lines at line #)"
+        }
+      },
+      {
+        "hunk": {
+          "id": "screenshot:reader:course:9",
+          "artefact": "screenshot",
+          "scope": "reader:course",
+          "path": "/course/localhost:8080",
+          "severity": "fail",
+          "summary": "reader:course: 0.24% of pixels differ in 444×13 at (393, 747) (threshold 0.10%)",
+          "detail": "diff image: diff/anonymous-student-reads-course-1/reader_course.png"
+        },
+        "claim": {
+          "artefact": "screenshot",
+          "scope": "{catalogue:home,live:home,reader-auth:course,reader-auth:rule-0582-course,reader-auth:rule-0582-lab-step,reader-auth:rule-0582-lab-step-2,reader-auth:rule-0582-lab-step-back,reader-auth:rule-0583-online-list,reader-auth:rule-0583-profile-menu,reader-auth:rule-0584-notebook-cell-2,reader-auth:rule-0587-calendar-assessments,reader-auth:rule-0588-student-hidden,reader-auth:topic,reader:course,reader:lab-step,reader:lab-step-2,reader:topic,reference:lab}",
+          "reason": "CHANGELOG v18.2.0 release cut: the five apps move from 18.1.0 to 18.2.0; the footer's version strip at (393, 747) on these pages"
+        }
+      },
+      {
+        "hunk": {
+          "id": "screenshot:reader:topic:10",
+          "artefact": "screenshot",
+          "scope": "reader:topic",
+          "path": "/topic/localhost:8080/unit-1/topic-01",
+          "severity": "fail",
+          "summary": "reader:topic: 0.24% of pixels differ in 444×13 at (393, 747) (threshold 0.10%)",
+          "detail": "diff image: diff/anonymous-student-reads-course-1/reader_topic.png"
+        },
+        "claim": {
+          "artefact": "screenshot",
+          "scope": "{catalogue:home,live:home,reader-auth:course,reader-auth:rule-0582-course,reader-auth:rule-0582-lab-step,reader-auth:rule-0582-lab-step-2,reader-auth:rule-0582-lab-step-back,reader-auth:rule-0583-online-list,reader-auth:rule-0583-profile-menu,reader-auth:rule-0584-notebook-cell-2,reader-auth:rule-0587-calendar-assessments,reader-auth:rule-0588-student-hidden,reader-auth:topic,reader:course,reader:lab-step,reader:lab-step-2,reader:topic,reference:lab}",
+          "reason": "CHANGELOG v18.2.0 release cut: the five apps move from 18.1.0 to 18.2.0; the footer's version strip at (393, 747) on these pages"
+        }
+      },
+      {
+        "hunk": {
+          "id": "screenshot:reader:lab-step:11",
+          "artefact": "screenshot",
+          "scope": "reader:lab-step",
+          "path": "/lab/localhost:8080/unit-1/topic-01/book-lab-01",
+          "severity": "fail",
+          "summary": "reader:lab-step: 0.24% of pixels differ in 444×13 at (393, 747) (threshold 0.10%)",
+          "detail": "diff image: diff/anonymous-student-reads-course-1/reader_lab-step.png"
+        },
+        "claim": {
+          "artefact": "screenshot",
+          "scope": "{catalogue:home,live:home,reader-auth:course,reader-auth:rule-0582-course,reader-auth:rule-0582-lab-step,reader-auth:rule-0582-lab-step-2,reader-auth:rule-0582-lab-step-back,reader-auth:rule-0583-online-list,reader-auth:rule-0583-profile-menu,reader-auth:rule-0584-notebook-cell-2,reader-auth:rule-0587-calendar-assessments,reader-auth:rule-0588-student-hidden,reader-auth:topic,reader:course,reader:lab-step,reader:lab-step-2,reader:topic,reference:lab}",
+          "reason": "CHANGELOG v18.2.0 release cut: the five apps move from 18.1.0 to 18.2.0; the footer's version strip at (393, 747) on these pages"
+        }
+      },
+      {
+        "hunk": {
+          "id": "screenshot:reader:lab-step-2:12",
+          "artefact": "screenshot",
+          "scope": "reader:lab-step-2",
+          "path": "/lab/localhost:8080/unit-1/topic-01/book-lab-01/Step-01",
+          "severity": "fail",
+          "summary": "reader:lab-step-2: 0.24% of pixels differ in 444×13 at (393, 747) (threshold 0.10%)",
+          "detail": "diff image: diff/anonymous-student-reads-course-1/reader_lab-step-2.png"
+        },
+        "claim": {
+          "artefact": "screenshot",
+          "scope": "{catalogue:home,live:home,reader-auth:course,reader-auth:rule-0582-course,reader-auth:rule-0582-lab-step,reader-auth:rule-0582-lab-step-2,reader-auth:rule-0582-lab-step-back,reader-auth:rule-0583-online-list,reader-auth:rule-0583-profile-menu,reader-auth:rule-0584-notebook-cell-2,reader-auth:rule-0587-calendar-assessments,reader-auth:rule-0588-student-hidden,reader-auth:topic,reader:course,reader:lab-step,reader:lab-step-2,reader:topic,reference:lab}",
+          "reason": "CHANGELOG v18.2.0 release cut: the five apps move from 18.1.0 to 18.2.0; the footer's version strip at (393, 747) on these pages"
+        }
+      },
+      {
+        "hunk": {
+          "id": "screenshot:catalogue:home:13",
+          "artefact": "screenshot",
+          "scope": "catalogue:home",
+          "path": "/",
+          "severity": "fail",
+          "summary": "catalogue:home: 0.24% of pixels differ in 444×13 at (393, 747) (threshold 0.10%)",
+          "detail": "diff image: diff/catalogue-loads-1/catalogue_home.png"
+        },
+        "claim": {
+          "artefact": "screenshot",
+          "scope": "{catalogue:home,live:home,reader-auth:course,reader-auth:rule-0582-course,reader-auth:rule-0582-lab-step,reader-auth:rule-0582-lab-step-2,reader-auth:rule-0582-lab-step-back,reader-auth:rule-0583-online-list,reader-auth:rule-0583-profile-menu,reader-auth:rule-0584-notebook-cell-2,reader-auth:rule-0587-calendar-assessments,reader-auth:rule-0588-student-hidden,reader-auth:topic,reader:course,reader:lab-step,reader:lab-step-2,reader:topic,reference:lab}",
+          "reason": "CHANGELOG v18.2.0 release cut: the five apps move from 18.1.0 to 18.2.0; the footer's version strip at (393, 747) on these pages"
+        }
+      },
+      {
+        "hunk": {
+          "id": "screenshot:live:home:14",
+          "artefact": "screenshot",
+          "scope": "live:home",
+          "path": "/",
+          "severity": "fail",
+          "summary": "live:home: 0.24% of pixels differ in 444×13 at (393, 747) (threshold 0.10%)",
+          "detail": "diff image: diff/live-loads-1/live_home.png"
+        },
+        "claim": {
+          "artefact": "screenshot",
+          "scope": "{catalogue:home,live:home,reader-auth:course,reader-auth:rule-0582-course,reader-auth:rule-0582-lab-step,reader-auth:rule-0582-lab-step-2,reader-auth:rule-0582-lab-step-back,reader-auth:rule-0583-online-list,reader-auth:rule-0583-profile-menu,reader-auth:rule-0584-notebook-cell-2,reader-auth:rule-0587-calendar-assessments,reader-auth:rule-0588-student-hidden,reader-auth:topic,reader:course,reader:lab-step,reader:lab-step-2,reader:topic,reference:lab}",
+          "reason": "CHANGELOG v18.2.0 release cut: the five apps move from 18.1.0 to 18.2.0; the footer's version strip at (393, 747) on these pages"
+        }
+      },
+      {
+        "hunk": {
+          "id": "screenshot:reader-auth:course:15",
+          "artefact": "screenshot",
+          "scope": "reader-auth:course",
+          "path": "/course/harness-fixture",
+          "severity": "fail",
+          "summary": "reader-auth:course: 0.24% of pixels differ in 444×13 at (393, 747) (threshold 0.10%)",
+          "detail": "diff image: diff/student-signs-in-1/reader-auth_course.png"
+        },
+        "claim": {
+          "artefact": "screenshot",
+          "scope": "{catalogue:home,live:home,reader-auth:course,reader-auth:rule-0582-course,reader-auth:rule-0582-lab-step,reader-auth:rule-0582-lab-step-2,reader-auth:rule-0582-lab-step-back,reader-auth:rule-0583-online-list,reader-auth:rule-0583-profile-menu,reader-auth:rule-0584-notebook-cell-2,reader-auth:rule-0587-calendar-assessments,reader-auth:rule-0588-student-hidden,reader-auth:topic,reader:course,reader:lab-step,reader:lab-step-2,reader:topic,reference:lab}",
+          "reason": "CHANGELOG v18.2.0 release cut: the five apps move from 18.1.0 to 18.2.0; the footer's version strip at (393, 747) on these pages"
+        }
+      },
+      {
+        "hunk": {
+          "id": "screenshot:reader-auth:topic:16",
+          "artefact": "screenshot",
+          "scope": "reader-auth:topic",
+          "path": "/topic/harness-fixture/unit-1/topic-01",
+          "severity": "fail",
+          "summary": "reader-auth:topic: 0.24% of pixels differ in 444×13 at (393, 747) (threshold 0.10%)",
+          "detail": "diff image: diff/student-signs-in-1/reader-auth_topic.png"
+        },
+        "claim": {
+          "artefact": "screenshot",
+          "scope": "{catalogue:home,live:home,reader-auth:course,reader-auth:rule-0582-course,reader-auth:rule-0582-lab-step,reader-auth:rule-0582-lab-step-2,reader-auth:rule-0582-lab-step-back,reader-auth:rule-0583-online-list,reader-auth:rule-0583-profile-menu,reader-auth:rule-0584-notebook-cell-2,reader-auth:rule-0587-calendar-assessments,reader-auth:rule-0588-student-hidden,reader-auth:topic,reader:course,reader:lab-step,reader:lab-step-2,reader:topic,reference:lab}",
+          "reason": "CHANGELOG v18.2.0 release cut: the five apps move from 18.1.0 to 18.2.0; the footer's version strip at (393, 747) on these pages"
+        }
+      },
+      {
+        "hunk": {
+          "id": "screenshot:reference:lab:17",
+          "artefact": "screenshot",
+          "scope": "reference:lab",
+          "path": "/lab/reference-course/topic-07-reference/book-a",
+          "severity": "fail",
+          "summary": "reference:lab: 0.24% of pixels differ in 444×13 at (393, 747) (threshold 0.10%)",
+          "detail": "diff image: diff/reference-course-reads-1/reference_lab.png"
+        },
+        "claim": {
+          "artefact": "screenshot",
+          "scope": "{catalogue:home,live:home,reader-auth:course,reader-auth:rule-0582-course,reader-auth:rule-0582-lab-step,reader-auth:rule-0582-lab-step-2,reader-auth:rule-0582-lab-step-back,reader-auth:rule-0583-online-list,reader-auth:rule-0583-profile-menu,reader-auth:rule-0584-notebook-cell-2,reader-auth:rule-0587-calendar-assessments,reader-auth:rule-0588-student-hidden,reader-auth:topic,reader:course,reader:lab-step,reader:lab-step-2,reader:topic,reference:lab}",
+          "reason": "CHANGELOG v18.2.0 release cut: the five apps move from 18.1.0 to 18.2.0; the footer's version strip at (393, 747) on these pages"
+        }
+      },
+      {
+        "hunk": {
+          "id": "screenshot:reader-auth:rule-0588-lecturer-locked:18",
+          "artefact": "screenshot",
+          "scope": "reader-auth:rule-0588-lecturer-locked",
+          "path": "/course/harness-rules",
+          "severity": "fail",
+          "summary": "reader-auth:rule-0588-lecturer-locked: 0.32% of pixels differ in 571×486 at (393, 274) (threshold 0.10%)",
+          "detail": "diff image: diff/rule-0588-content-lock-1/reader-auth_rule-0588-lecturer-locked.png"
+        },
+        "claim": {
+          "artefact": "screenshot",
+          "scope": "{reader-auth:rule-0588-lecturer-locked,reader-auth:rule-0588-student-locked-card}",
+          "reason": "Rule 0952: a locked card's title and summary keep their full contrast, so its text is darker than in 18.1.0 (PR #751); and the release cut moves the footer's version from 18.1.0 to 18.2.0",
+          "rule": "0952",
+          "ruleTitle": "The reader shall draw the title and summary of a locked card at a contrast of at least 4.5:1."
+        }
+      },
+      {
+        "hunk": {
+          "id": "screenshot:reader-auth:rule-0588-student-hidden:19",
+          "artefact": "screenshot",
+          "scope": "reader-auth:rule-0588-student-hidden",
+          "path": "/course/harness-rules",
+          "severity": "fail",
+          "summary": "reader-auth:rule-0588-student-hidden: 0.24% of pixels differ in 444×13 at (393, 747) (threshold 0.10%)",
+          "detail": "diff image: diff/rule-0588-content-lock-1/reader-auth_rule-0588-student-hidden.png"
+        },
+        "claim": {
+          "artefact": "screenshot",
+          "scope": "{catalogue:home,live:home,reader-auth:course,reader-auth:rule-0582-course,reader-auth:rule-0582-lab-step,reader-auth:rule-0582-lab-step-2,reader-auth:rule-0582-lab-step-back,reader-auth:rule-0583-online-list,reader-auth:rule-0583-profile-menu,reader-auth:rule-0584-notebook-cell-2,reader-auth:rule-0587-calendar-assessments,reader-auth:rule-0588-student-hidden,reader-auth:topic,reader:course,reader:lab-step,reader:lab-step-2,reader:topic,reference:lab}",
+          "reason": "CHANGELOG v18.2.0 release cut: the five apps move from 18.1.0 to 18.2.0; the footer's version strip at (393, 747) on these pages"
+        }
+      },
+      {
+        "hunk": {
+          "id": "screenshot:reader-auth:rule-0588-student-locked-card:20",
+          "artefact": "screenshot",
+          "scope": "reader-auth:rule-0588-student-locked-card",
+          "path": "/course/harness-rules",
+          "severity": "fail",
+          "summary": "reader-auth:rule-0588-student-locked-card: 0.32% of pixels differ in 571×486 at (393, 274) (threshold 0.10%)",
+          "detail": "diff image: diff/rule-0588-content-lock-1/reader-auth_rule-0588-student-locked-card.png"
+        },
+        "claim": {
+          "artefact": "screenshot",
+          "scope": "{reader-auth:rule-0588-lecturer-locked,reader-auth:rule-0588-student-locked-card}",
+          "reason": "Rule 0952: a locked card's title and summary keep their full contrast, so its text is darker than in 18.1.0 (PR #751); and the release cut moves the footer's version from 18.1.0 to 18.2.0",
+          "rule": "0952",
+          "ruleTitle": "The reader shall draw the title and summary of a locked card at a contrast of at least 4.5:1."
+        }
+      },
+      {
+        "hunk": {
+          "id": "screenshot:time-auth:rule-0590-medians:21",
+          "artefact": "screenshot",
+          "scope": "time-auth:rule-0590-medians",
+          "path": "/harness-rules/medians",
+          "severity": "fail",
+          "summary": "time-auth:rule-0590-medians: 0.17% of pixels differ in 149×131 at (29, 513) (threshold 0.10%)",
+          "detail": "diff image: diff/rule-0590-time-calendar-1/time-auth_rule-0590-medians.png"
+        },
+        "claim": {
+          "artefact": "screenshot",
+          "scope": "time-auth:rule-{0590-calendar-byday,0590-calendar-byweek,0590-medians,0591-lab-bylab,0591-lab-bystep,0591-learning-records,0591-student}",
+          "reason": "PR #721 (refactor: retire the Moodle sync, Time's Assignments report and the Moodle and Common Cartridge imports (dom, network, persistence, logs)) made it, traced by the code: screenshot: #% of pixels differ in #×# at (#, #) (threshold #%)"
+        }
+      },
+      {
+        "hunk": {
+          "id": "screenshot:time-auth:rule-0590-calendar-byweek:22",
+          "artefact": "screenshot",
+          "scope": "time-auth:rule-0590-calendar-byweek",
+          "path": "/harness-rules/calendar/byweek",
+          "severity": "fail",
+          "summary": "time-auth:rule-0590-calendar-byweek: 0.17% of pixels differ in 149×131 at (29, 513) (threshold 0.10%)",
+          "detail": "diff image: diff/rule-0590-time-calendar-1/time-auth_rule-0590-calendar-byweek.png"
+        },
+        "claim": {
+          "artefact": "screenshot",
+          "scope": "time-auth:rule-{0590-calendar-byday,0590-calendar-byweek,0590-medians,0591-lab-bylab,0591-lab-bystep,0591-learning-records,0591-student}",
+          "reason": "PR #721 (refactor: retire the Moodle sync, Time's Assignments report and the Moodle and Common Cartridge imports (dom, network, persistence, logs)) made it, traced by the code: screenshot: #% of pixels differ in #×# at (#, #) (threshold #%)"
+        }
+      },
+      {
+        "hunk": {
+          "id": "screenshot:time-auth:rule-0590-calendar-byday:23",
+          "artefact": "screenshot",
+          "scope": "time-auth:rule-0590-calendar-byday",
+          "path": "/harness-rules/calendar/byday",
+          "severity": "fail",
+          "summary": "time-auth:rule-0590-calendar-byday: 0.17% of pixels differ in 149×131 at (29, 513) (threshold 0.10%)",
+          "detail": "diff image: diff/rule-0590-time-calendar-1/time-auth_rule-0590-calendar-byday.png"
+        },
+        "claim": {
+          "artefact": "screenshot",
+          "scope": "time-auth:rule-{0590-calendar-byday,0590-calendar-byweek,0590-medians,0591-lab-bylab,0591-lab-bystep,0591-learning-records,0591-student}",
+          "reason": "PR #721 (refactor: retire the Moodle sync, Time's Assignments report and the Moodle and Common Cartridge imports (dom, network, persistence, logs)) made it, traced by the code: screenshot: #% of pixels differ in #×# at (#, #) (threshold #%)"
+        }
+      },
+      {
+        "hunk": {
+          "id": "screenshot:time-auth:rule-0591-lab-bylab:24",
+          "artefact": "screenshot",
+          "scope": "time-auth:rule-0591-lab-bylab",
+          "path": "/harness-rules/lab/bylab",
+          "severity": "fail",
+          "summary": "time-auth:rule-0591-lab-bylab: 0.17% of pixels differ in 149×131 at (29, 513) (threshold 0.10%)",
+          "detail": "diff image: diff/rule-0591-time-labs-1/time-auth_rule-0591-lab-bylab.png"
+        },
+        "claim": {
+          "artefact": "screenshot",
+          "scope": "time-auth:rule-{0590-calendar-byday,0590-calendar-byweek,0590-medians,0591-lab-bylab,0591-lab-bystep,0591-learning-records,0591-student}",
+          "reason": "PR #721 (refactor: retire the Moodle sync, Time's Assignments report and the Moodle and Common Cartridge imports (dom, network, persistence, logs)) made it, traced by the code: screenshot: #% of pixels differ in #×# at (#, #) (threshold #%)"
+        }
+      },
+      {
+        "hunk": {
+          "id": "screenshot:time-auth:rule-0591-lab-bystep:25",
+          "artefact": "screenshot",
+          "scope": "time-auth:rule-0591-lab-bystep",
+          "path": "/harness-rules/lab/bystep",
+          "severity": "fail",
+          "summary": "time-auth:rule-0591-lab-bystep: 0.17% of pixels differ in 149×131 at (29, 513) (threshold 0.10%)",
+          "detail": "diff image: diff/rule-0591-time-labs-1/time-auth_rule-0591-lab-bystep.png"
+        },
+        "claim": {
+          "artefact": "screenshot",
+          "scope": "time-auth:rule-{0590-calendar-byday,0590-calendar-byweek,0590-medians,0591-lab-bylab,0591-lab-bystep,0591-learning-records,0591-student}",
+          "reason": "PR #721 (refactor: retire the Moodle sync, Time's Assignments report and the Moodle and Common Cartridge imports (dom, network, persistence, logs)) made it, traced by the code: screenshot: #% of pixels differ in #×# at (#, #) (threshold #%)"
+        }
+      },
+      {
+        "hunk": {
+          "id": "screenshot:time-auth:rule-0591-learning-records:26",
+          "artefact": "screenshot",
+          "scope": "time-auth:rule-0591-learning-records",
+          "path": "/harness-rules/lab/learning-records",
+          "severity": "fail",
+          "summary": "time-auth:rule-0591-learning-records: 0.17% of pixels differ in 149×131 at (29, 513) (threshold 0.10%)",
+          "detail": "diff image: diff/rule-0591-time-labs-1/time-auth_rule-0591-learning-records.png"
+        },
+        "claim": {
+          "artefact": "screenshot",
+          "scope": "time-auth:rule-{0590-calendar-byday,0590-calendar-byweek,0590-medians,0591-lab-bylab,0591-lab-bystep,0591-learning-records,0591-student}",
+          "reason": "PR #721 (refactor: retire the Moodle sync, Time's Assignments report and the Moodle and Common Cartridge imports (dom, network, persistence, logs)) made it, traced by the code: screenshot: #% of pixels differ in #×# at (#, #) (threshold #%)"
+        }
+      },
+      {
+        "hunk": {
+          "id": "screenshot:time-auth:rule-0591-student:27",
+          "artefact": "screenshot",
+          "scope": "time-auth:rule-0591-student",
+          "path": "/harness-rules/harness-quiet",
+          "severity": "fail",
+          "summary": "time-auth:rule-0591-student: 0.17% of pixels differ in 149×131 at (29, 513) (threshold 0.10%)",
+          "detail": "diff image: diff/rule-0591-time-labs-1/time-auth_rule-0591-student.png"
+        },
+        "claim": {
+          "artefact": "screenshot",
+          "scope": "time-auth:rule-{0590-calendar-byday,0590-calendar-byweek,0590-medians,0591-lab-bylab,0591-lab-bystep,0591-learning-records,0591-student}",
+          "reason": "PR #721 (refactor: retire the Moodle sync, Time's Assignments report and the Moodle and Common Cartridge imports (dom, network, persistence, logs)) made it, traced by the code: screenshot: #% of pixels differ in #×# at (#, #) (threshold #%)"
+        }
+      },
+      {
+        "hunk": {
+          "id": "screenshot:reader-auth:rule-0582-course:28",
+          "artefact": "screenshot",
+          "scope": "reader-auth:rule-0582-course",
+          "path": "/course/harness-fixture",
+          "severity": "fail",
+          "summary": "reader-auth:rule-0582-course: 0.24% of pixels differ in 444×13 at (393, 747) (threshold 0.10%)",
+          "detail": "diff image: diff/rule-0582-signed-in-lab-1/reader-auth_rule-0582-course.png"
+        },
+        "claim": {
+          "artefact": "screenshot",
+          "scope": "{catalogue:home,live:home,reader-auth:course,reader-auth:rule-0582-course,reader-auth:rule-0582-lab-step,reader-auth:rule-0582-lab-step-2,reader-auth:rule-0582-lab-step-back,reader-auth:rule-0583-online-list,reader-auth:rule-0583-profile-menu,reader-auth:rule-0584-notebook-cell-2,reader-auth:rule-0587-calendar-assessments,reader-auth:rule-0588-student-hidden,reader-auth:topic,reader:course,reader:lab-step,reader:lab-step-2,reader:topic,reference:lab}",
+          "reason": "CHANGELOG v18.2.0 release cut: the five apps move from 18.1.0 to 18.2.0; the footer's version strip at (393, 747) on these pages"
+        }
+      },
+      {
+        "hunk": {
+          "id": "screenshot:reader-auth:rule-0582-lab-step:29",
+          "artefact": "screenshot",
+          "scope": "reader-auth:rule-0582-lab-step",
+          "path": "/lab/harness-fixture/unit-1/topic-01/book-lab-01",
+          "severity": "fail",
+          "summary": "reader-auth:rule-0582-lab-step: 0.24% of pixels differ in 444×13 at (393, 747) (threshold 0.10%)",
+          "detail": "diff image: diff/rule-0582-signed-in-lab-1/reader-auth_rule-0582-lab-step.png"
+        },
+        "claim": {
+          "artefact": "screenshot",
+          "scope": "{catalogue:home,live:home,reader-auth:course,reader-auth:rule-0582-course,reader-auth:rule-0582-lab-step,reader-auth:rule-0582-lab-step-2,reader-auth:rule-0582-lab-step-back,reader-auth:rule-0583-online-list,reader-auth:rule-0583-profile-menu,reader-auth:rule-0584-notebook-cell-2,reader-auth:rule-0587-calendar-assessments,reader-auth:rule-0588-student-hidden,reader-auth:topic,reader:course,reader:lab-step,reader:lab-step-2,reader:topic,reference:lab}",
+          "reason": "CHANGELOG v18.2.0 release cut: the five apps move from 18.1.0 to 18.2.0; the footer's version strip at (393, 747) on these pages"
+        }
+      },
+      {
+        "hunk": {
+          "id": "screenshot:reader-auth:rule-0582-lab-step-2:30",
+          "artefact": "screenshot",
+          "scope": "reader-auth:rule-0582-lab-step-2",
+          "path": "/lab/harness-fixture/unit-1/topic-01/book-lab-01/Step-01",
+          "severity": "fail",
+          "summary": "reader-auth:rule-0582-lab-step-2: 0.24% of pixels differ in 444×13 at (393, 747) (threshold 0.10%)",
+          "detail": "diff image: diff/rule-0582-signed-in-lab-1/reader-auth_rule-0582-lab-step-2.png"
+        },
+        "claim": {
+          "artefact": "screenshot",
+          "scope": "{catalogue:home,live:home,reader-auth:course,reader-auth:rule-0582-course,reader-auth:rule-0582-lab-step,reader-auth:rule-0582-lab-step-2,reader-auth:rule-0582-lab-step-back,reader-auth:rule-0583-online-list,reader-auth:rule-0583-profile-menu,reader-auth:rule-0584-notebook-cell-2,reader-auth:rule-0587-calendar-assessments,reader-auth:rule-0588-student-hidden,reader-auth:topic,reader:course,reader:lab-step,reader:lab-step-2,reader:topic,reference:lab}",
+          "reason": "CHANGELOG v18.2.0 release cut: the five apps move from 18.1.0 to 18.2.0; the footer's version strip at (393, 747) on these pages"
+        }
+      },
+      {
+        "hunk": {
+          "id": "screenshot:reader-auth:rule-0582-lab-step-back:31",
+          "artefact": "screenshot",
+          "scope": "reader-auth:rule-0582-lab-step-back",
+          "path": "/lab/harness-fixture/unit-1/topic-01/book-lab-01/Setup",
+          "severity": "fail",
+          "summary": "reader-auth:rule-0582-lab-step-back: 0.24% of pixels differ in 444×13 at (393, 747) (threshold 0.10%)",
+          "detail": "diff image: diff/rule-0582-signed-in-lab-1/reader-auth_rule-0582-lab-step-back.png"
+        },
+        "claim": {
+          "artefact": "screenshot",
+          "scope": "{catalogue:home,live:home,reader-auth:course,reader-auth:rule-0582-course,reader-auth:rule-0582-lab-step,reader-auth:rule-0582-lab-step-2,reader-auth:rule-0582-lab-step-back,reader-auth:rule-0583-online-list,reader-auth:rule-0583-profile-menu,reader-auth:rule-0584-notebook-cell-2,reader-auth:rule-0587-calendar-assessments,reader-auth:rule-0588-student-hidden,reader-auth:topic,reader:course,reader:lab-step,reader:lab-step-2,reader:topic,reference:lab}",
+          "reason": "CHANGELOG v18.2.0 release cut: the five apps move from 18.1.0 to 18.2.0; the footer's version strip at (393, 747) on these pages"
+        }
+      },
+      {
+        "hunk": {
+          "id": "screenshot:reader-auth:rule-0583-profile-menu:32",
+          "artefact": "screenshot",
+          "scope": "reader-auth:rule-0583-profile-menu",
+          "path": "/course/harness-fixture",
+          "severity": "fail",
+          "summary": "reader-auth:rule-0583-profile-menu: 0.24% of pixels differ in 444×13 at (393, 747) (threshold 0.10%)",
+          "detail": "diff image: diff/rule-0583-presence-1/reader-auth_rule-0583-profile-menu.png"
+        },
+        "claim": {
+          "artefact": "screenshot",
+          "scope": "{catalogue:home,live:home,reader-auth:course,reader-auth:rule-0582-course,reader-auth:rule-0582-lab-step,reader-auth:rule-0582-lab-step-2,reader-auth:rule-0582-lab-step-back,reader-auth:rule-0583-online-list,reader-auth:rule-0583-profile-menu,reader-auth:rule-0584-notebook-cell-2,reader-auth:rule-0587-calendar-assessments,reader-auth:rule-0588-student-hidden,reader-auth:topic,reader:course,reader:lab-step,reader:lab-step-2,reader:topic,reference:lab}",
+          "reason": "CHANGELOG v18.2.0 release cut: the five apps move from 18.1.0 to 18.2.0; the footer's version strip at (393, 747) on these pages"
+        }
+      },
+      {
+        "hunk": {
+          "id": "screenshot:reader-auth:rule-0583-online-list:33",
+          "artefact": "screenshot",
+          "scope": "reader-auth:rule-0583-online-list",
+          "path": "/course/harness-fixture",
+          "severity": "fail",
+          "summary": "reader-auth:rule-0583-online-list: 0.21% of pixels differ in 443×13 at (394, 747) (threshold 0.10%)",
+          "detail": "diff image: diff/rule-0583-presence-1/reader-auth_rule-0583-online-list.png"
+        },
+        "claim": {
+          "artefact": "screenshot",
+          "scope": "{catalogue:home,live:home,reader-auth:course,reader-auth:rule-0582-course,reader-auth:rule-0582-lab-step,reader-auth:rule-0582-lab-step-2,reader-auth:rule-0582-lab-step-back,reader-auth:rule-0583-online-list,reader-auth:rule-0583-profile-menu,reader-auth:rule-0584-notebook-cell-2,reader-auth:rule-0587-calendar-assessments,reader-auth:rule-0588-student-hidden,reader-auth:topic,reader:course,reader:lab-step,reader:lab-step-2,reader:topic,reference:lab}",
+          "reason": "CHANGELOG v18.2.0 release cut: the five apps move from 18.1.0 to 18.2.0; the footer's version strip at (393, 747) on these pages"
+        }
+      },
+      {
+        "hunk": {
+          "id": "screenshot:reader-auth:rule-0584-notebook-cell-2:34",
+          "artefact": "screenshot",
+          "scope": "reader-auth:rule-0584-notebook-cell-2",
+          "path": "/notebook/harness-rules/unit-1/topic-01/notebook-01",
+          "severity": "fail",
+          "summary": "reader-auth:rule-0584-notebook-cell-2: 0.24% of pixels differ in 444×13 at (393, 747) (threshold 0.10%)",
+          "detail": "diff image: diff/rule-0584-quiz-notebook-talk-1/reader-auth_rule-0584-notebook-cell-2.png"
+        },
+        "claim": {
+          "artefact": "screenshot",
+          "scope": "{catalogue:home,live:home,reader-auth:course,reader-auth:rule-0582-course,reader-auth:rule-0582-lab-step,reader-auth:rule-0582-lab-step-2,reader-auth:rule-0582-lab-step-back,reader-auth:rule-0583-online-list,reader-auth:rule-0583-profile-menu,reader-auth:rule-0584-notebook-cell-2,reader-auth:rule-0587-calendar-assessments,reader-auth:rule-0588-student-hidden,reader-auth:topic,reader:course,reader:lab-step,reader:lab-step-2,reader:topic,reference:lab}",
+          "reason": "CHANGELOG v18.2.0 release cut: the five apps move from 18.1.0 to 18.2.0; the footer's version strip at (393, 747) on these pages"
+        }
+      },
+      {
+        "hunk": {
+          "id": "screenshot:reader-auth:rule-0587-calendar-assessments:35",
+          "artefact": "screenshot",
+          "scope": "reader-auth:rule-0587-calendar-assessments",
+          "path": "/course/harness-rules",
+          "severity": "fail",
+          "summary": "reader-auth:rule-0587-calendar-assessments: 0.21% of pixels differ in 443×13 at (394, 747) (threshold 0.10%)",
+          "detail": "diff image: diff/rule-0587-calendar-llm-1/reader-auth_rule-0587-calendar-assessments.png"
+        },
+        "claim": {
+          "artefact": "screenshot",
+          "scope": "{catalogue:home,live:home,reader-auth:course,reader-auth:rule-0582-course,reader-auth:rule-0582-lab-step,reader-auth:rule-0582-lab-step-2,reader-auth:rule-0582-lab-step-back,reader-auth:rule-0583-online-list,reader-auth:rule-0583-profile-menu,reader-auth:rule-0584-notebook-cell-2,reader-auth:rule-0587-calendar-assessments,reader-auth:rule-0588-student-hidden,reader-auth:topic,reader:course,reader:lab-step,reader:lab-step-2,reader:topic,reference:lab}",
+          "reason": "CHANGELOG v18.2.0 release cut: the five apps move from 18.1.0 to 18.2.0; the footer's version strip at (393, 747) on these pages"
+        }
+      },
+      {
+        "hunk": {
+          "id": "network:GET_/_app/immutable/chunks/__hash__.js:36",
+          "artefact": "network",
+          "scope": "GET /_app/immutable/chunks/{{hash}}.js",
+          "path": "/harness-rules/medians",
+          "severity": "fail",
+          "summary": "time-auth:rule-0590-medians: GET /_app/immutable/chunks/{{hash}}.js requested 23× on a, 24× on b"
+        },
+        "claim": {
+          "artefact": "network",
+          "scope": "GET /_app/immutable/chunks/\\{\\{hash\\}\\}.js",
+          "reason": "PR #721 (refactor: retire the Moodle sync, Time's Assignments report and the Moodle and Common Cartridge imports (dom, network, persistence, logs)) made it, declared in the CHANGELOG line: network: GET {{asset}} requested #× on a, #× on b"
+        }
+      },
+      {
+        "hunk": {
+          "id": "network:GET_/_app/immutable/chunks/__hash__.js:37",
+          "artefact": "network",
+          "scope": "GET /_app/immutable/chunks/{{hash}}.js",
+          "path": "/harness-rules/calendar/byweek",
+          "severity": "fail",
+          "summary": "time-auth:rule-0590-calendar-byweek: GET /_app/immutable/chunks/{{hash}}.js requested 23× on a, 24× on b"
+        },
+        "claim": {
+          "artefact": "network",
+          "scope": "GET /_app/immutable/chunks/\\{\\{hash\\}\\}.js",
+          "reason": "PR #721 (refactor: retire the Moodle sync, Time's Assignments report and the Moodle and Common Cartridge imports (dom, network, persistence, logs)) made it, declared in the CHANGELOG line: network: GET {{asset}} requested #× on a, #× on b"
+        }
+      },
+      {
+        "hunk": {
+          "id": "network:GET_/_app/immutable/chunks/__hash__.js:38",
+          "artefact": "network",
+          "scope": "GET /_app/immutable/chunks/{{hash}}.js",
+          "path": "/harness-rules/calendar/byday",
+          "severity": "fail",
+          "summary": "time-auth:rule-0590-calendar-byday: GET /_app/immutable/chunks/{{hash}}.js requested 23× on a, 24× on b"
+        },
+        "claim": {
+          "artefact": "network",
+          "scope": "GET /_app/immutable/chunks/\\{\\{hash\\}\\}.js",
+          "reason": "PR #721 (refactor: retire the Moodle sync, Time's Assignments report and the Moodle and Common Cartridge imports (dom, network, persistence, logs)) made it, declared in the CHANGELOG line: network: GET {{asset}} requested #× on a, #× on b"
+        }
+      },
+      {
+        "hunk": {
+          "id": "network:GET_/_app/immutable/chunks/__hash__.js:39",
+          "artefact": "network",
+          "scope": "GET /_app/immutable/chunks/{{hash}}.js",
+          "path": "/harness-rules/lab/bylab",
+          "severity": "fail",
+          "summary": "time-auth:rule-0591-lab-bylab: GET /_app/immutable/chunks/{{hash}}.js requested 23× on a, 24× on b"
+        },
+        "claim": {
+          "artefact": "network",
+          "scope": "GET /_app/immutable/chunks/\\{\\{hash\\}\\}.js",
+          "reason": "PR #721 (refactor: retire the Moodle sync, Time's Assignments report and the Moodle and Common Cartridge imports (dom, network, persistence, logs)) made it, declared in the CHANGELOG line: network: GET {{asset}} requested #× on a, #× on b"
+        }
+      },
+      {
+        "hunk": {
+          "id": "network:GET_/_app/immutable/chunks/__hash__.js:40",
+          "artefact": "network",
+          "scope": "GET /_app/immutable/chunks/{{hash}}.js",
+          "path": "/harness-rules/lab/bystep",
+          "severity": "fail",
+          "summary": "time-auth:rule-0591-lab-bystep: GET /_app/immutable/chunks/{{hash}}.js requested 23× on a, 24× on b"
+        },
+        "claim": {
+          "artefact": "network",
+          "scope": "GET /_app/immutable/chunks/\\{\\{hash\\}\\}.js",
+          "reason": "PR #721 (refactor: retire the Moodle sync, Time's Assignments report and the Moodle and Common Cartridge imports (dom, network, persistence, logs)) made it, declared in the CHANGELOG line: network: GET {{asset}} requested #× on a, #× on b"
+        }
+      },
+      {
+        "hunk": {
+          "id": "network:GET_/_app/immutable/chunks/__hash__.js:41",
+          "artefact": "network",
+          "scope": "GET /_app/immutable/chunks/{{hash}}.js",
+          "path": "/harness-rules/lab/learning-records",
+          "severity": "fail",
+          "summary": "time-auth:rule-0591-learning-records: GET /_app/immutable/chunks/{{hash}}.js requested 21× on a, 22× on b"
+        },
+        "claim": {
+          "artefact": "network",
+          "scope": "GET /_app/immutable/chunks/\\{\\{hash\\}\\}.js",
+          "reason": "PR #721 (refactor: retire the Moodle sync, Time's Assignments report and the Moodle and Common Cartridge imports (dom, network, persistence, logs)) made it, declared in the CHANGELOG line: network: GET {{asset}} requested #× on a, #× on b"
+        }
+      },
+      {
+        "hunk": {
+          "id": "network:GET_/_app/immutable/chunks/__hash__.js:42",
+          "artefact": "network",
+          "scope": "GET /_app/immutable/chunks/{{hash}}.js",
+          "path": "/harness-rules/harness-quiet",
+          "severity": "fail",
+          "summary": "time-auth:rule-0591-student: GET /_app/immutable/chunks/{{hash}}.js requested 23× on a, 24× on b"
+        },
+        "claim": {
+          "artefact": "network",
+          "scope": "GET /_app/immutable/chunks/\\{\\{hash\\}\\}.js",
+          "reason": "PR #721 (refactor: retire the Moodle sync, Time's Assignments report and the Moodle and Common Cartridge imports (dom, network, persistence, logs)) made it, declared in the CHANGELOG line: network: GET {{asset}} requested #× on a, #× on b"
+        }
+      },
+      {
+        "hunk": {
+          "id": "network:GET_/whiteboard-lib/assets/Assistant-Bold-gm-uSS1B.woff2:43",
+          "artefact": "network",
+          "scope": "GET /whiteboard-lib/assets/Assistant-Bold-gm-uSS1B.woff2",
+          "path": "/whiteboard/harness-rules/unit-1/topic-01/whiteboard-01",
+          "severity": "fail",
+          "summary": "reader-auth:rule-0592-stroke-saved: new request on b: GET /whiteboard-lib/assets/Assistant-Bold-gm-uSS1B.woff2"
+        },
+        "claim": {
+          "artefact": "network",
+          "scope": "GET /whiteboard-lib/assets/Assistant-Bold-gm-uSS1B.woff2",
+          "reason": "PR #836 (fix(reader): [security] serve the whiteboard's scripts from the reader (network, sbom)) made it, declared in the CHANGELOG line: network: new request on b: GET /whiteboard-lib/assets/Assistant-Bold-gm-uSS#B.woff#"
+        }
+      },
+      {
+        "hunk": {
+          "id": "network:GET_/whiteboard-lib/assets/Assistant-Medium-DrcxCXg3.woff2:44",
+          "artefact": "network",
+          "scope": "GET /whiteboard-lib/assets/Assistant-Medium-DrcxCXg3.woff2",
+          "path": "/whiteboard/harness-rules/unit-1/topic-01/whiteboard-01",
+          "severity": "fail",
+          "summary": "reader-auth:rule-0592-stroke-saved: new request on b: GET /whiteboard-lib/assets/Assistant-Medium-DrcxCXg3.woff2"
+        },
+        "claim": {
+          "artefact": "network",
+          "scope": "GET /whiteboard-lib/assets/Assistant-Medium-DrcxCXg3.woff2",
+          "reason": "PR #836 (fix(reader): [security] serve the whiteboard's scripts from the reader (network, sbom)) made it, declared in the CHANGELOG line: network: new request on b: GET /whiteboard-lib/assets/Assistant-Medium-DrcxCXg#.woff#"
+        }
+      },
+      {
+        "hunk": {
+          "id": "network:GET_/whiteboard-lib/assets/Assistant-Regular-DVxZuzxb.woff2:45",
+          "artefact": "network",
+          "scope": "GET /whiteboard-lib/assets/Assistant-Regular-DVxZuzxb.woff2",
+          "path": "/whiteboard/harness-rules/unit-1/topic-01/whiteboard-01",
+          "severity": "fail",
+          "summary": "reader-auth:rule-0592-stroke-saved: new request on b: GET /whiteboard-lib/assets/Assistant-Regular-DVxZuzxb.woff2"
+        },
+        "claim": {
+          "artefact": "network",
+          "scope": "GET /whiteboard-lib/assets/Assistant-Regular-DVxZuzxb.woff2",
+          "reason": "PR #836 (fix(reader): [security] serve the whiteboard's scripts from the reader (network, sbom)) made it, declared in the CHANGELOG line: network: new request on b: GET /whiteboard-lib/assets/Assistant-Regular-DVxZuzxb.woff#"
+        }
+      },
+      {
+        "hunk": {
+          "id": "network:GET_/whiteboard-lib/chunks/directory-open-01563666-D4xXyWb_.js:46",
+          "artefact": "network",
+          "scope": "GET /whiteboard-lib/chunks/directory-open-01563666-D4xXyWb_.js",
+          "path": "/whiteboard/harness-rules/unit-1/topic-01/whiteboard-01",
+          "severity": "fail",
+          "summary": "reader-auth:rule-0592-stroke-saved: new request on b: GET /whiteboard-lib/chunks/directory-open-01563666-D4xXyWb_.js"
+        },
+        "claim": {
+          "artefact": "network",
+          "scope": "GET /whiteboard-lib/chunks/directory-open-01563666-D4xXyWb_.js",
+          "reason": "PR #836 (fix(reader): [security] serve the whiteboard's scripts from the reader (network, sbom)) made it, declared in the CHANGELOG line: network: new request on b: GET /whiteboard-lib/chunks/directory-open-#-D#xXyWb_.js"
+        }
+      },
+      {
+        "hunk": {
+          "id": "network:GET_/whiteboard-lib/chunks/en-B4ZKOASM-ChUJlyYI.js:47",
+          "artefact": "network",
+          "scope": "GET /whiteboard-lib/chunks/en-B4ZKOASM-ChUJlyYI.js",
+          "path": "/whiteboard/harness-rules/unit-1/topic-01/whiteboard-01",
+          "severity": "fail",
+          "summary": "reader-auth:rule-0592-stroke-saved: new request on b: GET /whiteboard-lib/chunks/en-B4ZKOASM-ChUJlyYI.js"
+        },
+        "claim": {
+          "artefact": "network",
+          "scope": "GET /whiteboard-lib/chunks/en-B4ZKOASM-ChUJlyYI.js",
+          "reason": "PR #836 (fix(reader): [security] serve the whiteboard's scripts from the reader (network, sbom)) made it, declared in the CHANGELOG line: network: new request on b: GET /whiteboard-lib/chunks/en-B#ZKOASM-ChUJlyYI.js"
+        }
+      },
+      {
+        "hunk": {
+          "id": "network:GET_/whiteboard-lib/chunks/file-open-7c801643-DZtJT5zp.js:48",
+          "artefact": "network",
+          "scope": "GET /whiteboard-lib/chunks/file-open-7c801643-DZtJT5zp.js",
+          "path": "/whiteboard/harness-rules/unit-1/topic-01/whiteboard-01",
+          "severity": "fail",
+          "summary": "reader-auth:rule-0592-stroke-saved: new request on b: GET /whiteboard-lib/chunks/file-open-7c801643-DZtJT5zp.js"
+        },
+        "claim": {
+          "artefact": "network",
+          "scope": "GET /whiteboard-lib/chunks/file-open-7c801643-DZtJT5zp.js",
+          "reason": "PR #836 (fix(reader): [security] serve the whiteboard's scripts from the reader (network, sbom)) made it, declared in the CHANGELOG line: network: new request on b: GET /whiteboard-lib/chunks/file-open-#c#-DZtJT#zp.js"
+        }
+      },
+      {
+        "hunk": {
+          "id": "network:GET_/whiteboard-lib/chunks/file-save-3189631c-CO9S4HFW.js:49",
+          "artefact": "network",
+          "scope": "GET /whiteboard-lib/chunks/file-save-3189631c-CO9S4HFW.js",
+          "path": "/whiteboard/harness-rules/unit-1/topic-01/whiteboard-01",
+          "severity": "fail",
+          "summary": "reader-auth:rule-0592-stroke-saved: new request on b: GET /whiteboard-lib/chunks/file-save-3189631c-CO9S4HFW.js"
+        },
+        "claim": {
+          "artefact": "network",
+          "scope": "GET /whiteboard-lib/chunks/file-save-3189631c-CO9S4HFW.js",
+          "reason": "PR #836 (fix(reader): [security] serve the whiteboard's scripts from the reader (network, sbom)) made it, declared in the CHANGELOG line: network: new request on b: GET /whiteboard-lib/chunks/file-save-#c-CO#S#HFW.js"
+        }
+      },
+      {
+        "hunk": {
+          "id": "network:GET_/whiteboard-lib/chunks/prod--upHnhB8.js:50",
+          "artefact": "network",
+          "scope": "GET /whiteboard-lib/chunks/prod--upHnhB8.js",
+          "path": "/whiteboard/harness-rules/unit-1/topic-01/whiteboard-01",
+          "severity": "fail",
+          "summary": "reader-auth:rule-0592-stroke-saved: new request on b: GET /whiteboard-lib/chunks/prod--upHnhB8.js"
+        },
+        "claim": {
+          "artefact": "network",
+          "scope": "GET /whiteboard-lib/chunks/prod--upHnhB8.js",
+          "reason": "PR #836 (fix(reader): [security] serve the whiteboard's scripts from the reader (network, sbom)) made it, declared in the CHANGELOG line: network: new request on b: GET /whiteboard-lib/chunks/prod--upHnhB#.js"
+        }
+      },
+      {
+        "hunk": {
+          "id": "network:GET_/whiteboard-lib/chunks/rolldown-runtime-COiEfhsA.js:51",
+          "artefact": "network",
+          "scope": "GET /whiteboard-lib/chunks/rolldown-runtime-COiEfhsA.js",
+          "path": "/whiteboard/harness-rules/unit-1/topic-01/whiteboard-01",
+          "severity": "fail",
+          "summary": "reader-auth:rule-0592-stroke-saved: new request on b: GET /whiteboard-lib/chunks/rolldown-runtime-COiEfhsA.js"
+        },
+        "claim": {
+          "artefact": "network",
+          "scope": "GET /whiteboard-lib/chunks/rolldown-runtime-COiEfhsA.js",
+          "reason": "PR #836 (fix(reader): [security] serve the whiteboard's scripts from the reader (network, sbom)) made it, declared in the CHANGELOG line: network: new request on b: GET /whiteboard-lib/chunks/rolldown-runtime-COiEfhsA.js"
+        }
+      },
+      {
+        "hunk": {
+          "id": "network:GET_/whiteboard-lib/chunks/roundRect-D01gJrlt.js:52",
+          "artefact": "network",
+          "scope": "GET /whiteboard-lib/chunks/roundRect-D01gJrlt.js",
+          "path": "/whiteboard/harness-rules/unit-1/topic-01/whiteboard-01",
+          "severity": "fail",
+          "summary": "reader-auth:rule-0592-stroke-saved: new request on b: GET /whiteboard-lib/chunks/roundRect-D01gJrlt.js"
+        },
+        "claim": {
+          "artefact": "network",
+          "scope": "GET /whiteboard-lib/chunks/roundRect-D01gJrlt.js",
+          "reason": "PR #836 (fix(reader): [security] serve the whiteboard's scripts from the reader (network, sbom)) made it, declared in the CHANGELOG line: network: new request on b: GET /whiteboard-lib/chunks/roundRect-D#gJrlt.js"
+        }
+      },
+      {
+        "hunk": {
+          "id": "network:GET_/whiteboard-lib/editor.css:53",
+          "artefact": "network",
+          "scope": "GET /whiteboard-lib/editor.css",
+          "path": "/whiteboard/harness-rules/unit-1/topic-01/whiteboard-01",
+          "severity": "fail",
+          "summary": "reader-auth:rule-0592-stroke-saved: new request on b: GET /whiteboard-lib/editor.css"
+        },
+        "claim": {
+          "artefact": "network",
+          "scope": "GET /whiteboard-lib/editor.css",
+          "reason": "PR #836 (fix(reader): [security] serve the whiteboard's scripts from the reader (network, sbom)) made it, declared in the CHANGELOG line: network: new request on b: GET /whiteboard-lib/editor.css"
+        }
+      },
+      {
+        "hunk": {
+          "id": "network:GET_/whiteboard-lib/editor.js:54",
+          "artefact": "network",
+          "scope": "GET /whiteboard-lib/editor.js",
+          "path": "/whiteboard/harness-rules/unit-1/topic-01/whiteboard-01",
+          "severity": "fail",
+          "summary": "reader-auth:rule-0592-stroke-saved: new request on b: GET /whiteboard-lib/editor.js"
+        },
+        "claim": {
+          "artefact": "network",
+          "scope": "GET /whiteboard-lib/editor.js",
+          "reason": "PR #836 (fix(reader): [security] serve the whiteboard's scripts from the reader (network, sbom)) made it, declared in the CHANGELOG line: network: new request on b: GET /whiteboard-lib/editor.js"
+        }
+      },
+      {
+        "hunk": {
+          "id": "network:GET_/whiteboard-lib/viewer.js:55",
+          "artefact": "network",
+          "scope": "GET /whiteboard-lib/viewer.js",
+          "path": "/whiteboard/harness-rules/unit-1/topic-01/whiteboard-01",
+          "severity": "fail",
+          "summary": "reader-auth:rule-0592-stroke-saved: new request on b: GET /whiteboard-lib/viewer.js"
+        },
+        "claim": {
+          "artefact": "network",
+          "scope": "GET /whiteboard-lib/viewer.js",
+          "reason": "PR #836 (fix(reader): [security] serve the whiteboard's scripts from the reader (network, sbom)) made it, declared in the CHANGELOG line: network: new request on b: GET /whiteboard-lib/viewer.js"
+        }
+      },
+      {
+        "hunk": {
+          "id": "axe:reader-auth:course:56",
+          "artefact": "axe",
+          "scope": "reader-auth:course",
+          "path": "/course/harness-fixture",
+          "severity": "info",
+          "summary": "reader-auth:course: axe violation fixed on b: label-content-name-mismatch (serious)",
+          "detail": "#dialog\\:c12\\:trigger"
+        }
+      },
+      {
+        "hunk": {
+          "id": "axe:reader-auth:rule-0588-lecturer-locked:57",
+          "artefact": "axe",
+          "scope": "reader-auth:rule-0588-lecturer-locked",
+          "path": "/course/harness-rules",
+          "severity": "info",
+          "summary": "reader-auth:rule-0588-lecturer-locked: axe violation fixed on b: color-contrast (serious)",
+          "detail": ".locked > .resource-body.svelte-1pj271i > .resource-link > .resource-heading.svelte-1pj271i > h3"
+        }
+      },
+      {
+        "hunk": {
+          "id": "axe:reader-auth:rule-0588-lecturer-locked:58",
+          "artefact": "axe",
+          "scope": "reader-auth:rule-0588-lecturer-locked",
+          "path": "/course/harness-rules",
+          "severity": "info",
+          "summary": "reader-auth:rule-0588-lecturer-locked: axe violation fixed on b: color-contrast (serious)",
+          "detail": ".locked > .resource-body.svelte-1pj271i > .resource-summary.svelte-1pj271i > p"
+        }
+      },
+      {
+        "hunk": {
+          "id": "axe:reader-auth:rule-0588-student-locked-card:59",
+          "artefact": "axe",
+          "scope": "reader-auth:rule-0588-student-locked-card",
+          "path": "/course/harness-rules",
+          "severity": "info",
+          "summary": "reader-auth:rule-0588-student-locked-card: axe violation fixed on b: color-contrast (serious)",
+          "detail": ".locked > .resource-body.svelte-1pj271i > .resource-link.svelte-1pj271i > .resource-heading.svelte-1pj271i > h3"
+        }
+      },
+      {
+        "hunk": {
+          "id": "axe:reader-auth:rule-0588-student-locked-card:60",
+          "artefact": "axe",
+          "scope": "reader-auth:rule-0588-student-locked-card",
+          "path": "/course/harness-rules",
+          "severity": "info",
+          "summary": "reader-auth:rule-0588-student-locked-card: axe violation fixed on b: color-contrast (serious)",
+          "detail": ".locked > .resource-body.svelte-1pj271i > .resource-summary.svelte-1pj271i > p"
+        }
+      },
+      {
+        "hunk": {
+          "id": "axe:reader-auth:rule-0582-course:61",
+          "artefact": "axe",
+          "scope": "reader-auth:rule-0582-course",
+          "path": "/course/harness-fixture",
+          "severity": "info",
+          "summary": "reader-auth:rule-0582-course: axe violation fixed on b: label-content-name-mismatch (serious)",
+          "detail": "#dialog\\:c12\\:trigger"
+        }
+      },
+      {
+        "hunk": {
+          "id": "axe:reader-auth:rule-0583-profile-menu:62",
+          "artefact": "axe",
+          "scope": "reader-auth:rule-0583-profile-menu",
+          "path": "/course/harness-fixture",
+          "severity": "info",
+          "summary": "reader-auth:rule-0583-profile-menu: axe violation fixed on b: label-content-name-mismatch (serious)",
+          "detail": "#dialog\\:c12\\:trigger"
+        }
+      },
+      {
+        "hunk": {
+          "id": "focus:time-auth:rule-0590-medians:63",
+          "artefact": "focus",
+          "scope": "time-auth:rule-0590-medians",
+          "path": "/harness-rules/medians",
+          "severity": "fail",
+          "summary": "time-auth:rule-0590-medians: keyboard order changed (12 stops on a, 12 on b)",
+          "detail": " a \"Learning records\"\n-a \"Assignments\"\n\\ No newline at end of file\n+a \"Change course\"\n\\ No newline at end of file"
+        },
+        "claim": {
+          "artefact": "focus",
+          "scope": "time-auth:rule-{0590-calendar-byday,0590-calendar-byweek,0590-medians,0591-lab-bylab,0591-lab-bystep,0591-learning-records,0591-student}",
+          "reason": "PR #721 (refactor: retire the Moodle sync, Time's Assignments report and the Moodle and Common Cartridge imports (dom, network, persistence, logs)) made it, traced by the code: focus: keyboard order changed (# stops on a, # on b)"
+        }
+      },
+      {
+        "hunk": {
+          "id": "focus:time-auth:rule-0590-calendar-byweek:64",
+          "artefact": "focus",
+          "scope": "time-auth:rule-0590-calendar-byweek",
+          "path": "/harness-rules/calendar/byweek",
+          "severity": "fail",
+          "summary": "time-auth:rule-0590-calendar-byweek: keyboard order changed (12 stops on a, 12 on b)",
+          "detail": " a \"Learning records\"\n-a \"Assignments\"\n\\ No newline at end of file\n+a \"Change course\"\n\\ No newline at end of file"
+        },
+        "claim": {
+          "artefact": "focus",
+          "scope": "time-auth:rule-{0590-calendar-byday,0590-calendar-byweek,0590-medians,0591-lab-bylab,0591-lab-bystep,0591-learning-records,0591-student}",
+          "reason": "PR #721 (refactor: retire the Moodle sync, Time's Assignments report and the Moodle and Common Cartridge imports (dom, network, persistence, logs)) made it, traced by the code: focus: keyboard order changed (# stops on a, # on b)"
+        }
+      },
+      {
+        "hunk": {
+          "id": "focus:time-auth:rule-0590-calendar-byday:65",
+          "artefact": "focus",
+          "scope": "time-auth:rule-0590-calendar-byday",
+          "path": "/harness-rules/calendar/byday",
+          "severity": "fail",
+          "summary": "time-auth:rule-0590-calendar-byday: keyboard order changed (12 stops on a, 12 on b)",
+          "detail": " a \"Learning records\"\n-a \"Assignments\"\n\\ No newline at end of file\n+a \"Change course\"\n\\ No newline at end of file"
+        },
+        "claim": {
+          "artefact": "focus",
+          "scope": "time-auth:rule-{0590-calendar-byday,0590-calendar-byweek,0590-medians,0591-lab-bylab,0591-lab-bystep,0591-learning-records,0591-student}",
+          "reason": "PR #721 (refactor: retire the Moodle sync, Time's Assignments report and the Moodle and Common Cartridge imports (dom, network, persistence, logs)) made it, traced by the code: focus: keyboard order changed (# stops on a, # on b)"
+        }
+      },
+      {
+        "hunk": {
+          "id": "focus:time-auth:rule-0591-lab-bylab:66",
+          "artefact": "focus",
+          "scope": "time-auth:rule-0591-lab-bylab",
+          "path": "/harness-rules/lab/bylab",
+          "severity": "fail",
+          "summary": "time-auth:rule-0591-lab-bylab: keyboard order changed (12 stops on a, 12 on b)",
+          "detail": " a \"Learning records\"\n-a \"Assignments\"\n\\ No newline at end of file\n+a \"Change course\"\n\\ No newline at end of file"
+        },
+        "claim": {
+          "artefact": "focus",
+          "scope": "time-auth:rule-{0590-calendar-byday,0590-calendar-byweek,0590-medians,0591-lab-bylab,0591-lab-bystep,0591-learning-records,0591-student}",
+          "reason": "PR #721 (refactor: retire the Moodle sync, Time's Assignments report and the Moodle and Common Cartridge imports (dom, network, persistence, logs)) made it, traced by the code: focus: keyboard order changed (# stops on a, # on b)"
+        }
+      },
+      {
+        "hunk": {
+          "id": "focus:time-auth:rule-0591-lab-bystep:67",
+          "artefact": "focus",
+          "scope": "time-auth:rule-0591-lab-bystep",
+          "path": "/harness-rules/lab/bystep",
+          "severity": "fail",
+          "summary": "time-auth:rule-0591-lab-bystep: keyboard order changed (12 stops on a, 12 on b)",
+          "detail": " a \"Learning records\"\n-a \"Assignments\"\n\\ No newline at end of file\n+a \"Change course\"\n\\ No newline at end of file"
+        },
+        "claim": {
+          "artefact": "focus",
+          "scope": "time-auth:rule-{0590-calendar-byday,0590-calendar-byweek,0590-medians,0591-lab-bylab,0591-lab-bystep,0591-learning-records,0591-student}",
+          "reason": "PR #721 (refactor: retire the Moodle sync, Time's Assignments report and the Moodle and Common Cartridge imports (dom, network, persistence, logs)) made it, traced by the code: focus: keyboard order changed (# stops on a, # on b)"
+        }
+      },
+      {
+        "hunk": {
+          "id": "focus:time-auth:rule-0591-learning-records:68",
+          "artefact": "focus",
+          "scope": "time-auth:rule-0591-learning-records",
+          "path": "/harness-rules/lab/learning-records",
+          "severity": "fail",
+          "summary": "time-auth:rule-0591-learning-records: keyboard order changed (12 stops on a, 12 on b)",
+          "detail": " a \"Learning records\"\n-a \"Assignments\"\n\\ No newline at end of file\n+a \"Change course\"\n\\ No newline at end of file"
+        },
+        "claim": {
+          "artefact": "focus",
+          "scope": "time-auth:rule-{0590-calendar-byday,0590-calendar-byweek,0590-medians,0591-lab-bylab,0591-lab-bystep,0591-learning-records,0591-student}",
+          "reason": "PR #721 (refactor: retire the Moodle sync, Time's Assignments report and the Moodle and Common Cartridge imports (dom, network, persistence, logs)) made it, traced by the code: focus: keyboard order changed (# stops on a, # on b)"
+        }
+      },
+      {
+        "hunk": {
+          "id": "focus:time-auth:rule-0591-student:69",
+          "artefact": "focus",
+          "scope": "time-auth:rule-0591-student",
+          "path": "/harness-rules/harness-quiet",
+          "severity": "fail",
+          "summary": "time-auth:rule-0591-student: keyboard order changed (12 stops on a, 12 on b)",
+          "detail": " a \"Learning records\"\n-a \"Assignments\"\n\\ No newline at end of file\n+a \"Change course\"\n\\ No newline at end of file"
+        },
+        "claim": {
+          "artefact": "focus",
+          "scope": "time-auth:rule-{0590-calendar-byday,0590-calendar-byweek,0590-medians,0591-lab-bylab,0591-lab-bystep,0591-learning-records,0591-student}",
+          "reason": "PR #721 (refactor: retire the Moodle sync, Time's Assignments report and the Moodle and Common Cartridge imports (dom, network, persistence, logs)) made it, traced by the code: focus: keyboard order changed (# stops on a, # on b)"
+        }
+      },
+      {
+        "hunk": {
+          "id": "sbom:reader/entities:70",
+          "artefact": "sbom",
+          "scope": "reader/entities",
+          "severity": "fail",
+          "summary": "reader: package bumped: entities 8.1.0 → 9.0.0"
+        },
+        "claim": {
+          "artefact": "sbom",
+          "scope": "*/{entities,parse5}",
+          "reason": "PR #757 (build(deps): SvelteKit 3.1.1 to 3.5.3 (none) (sbom)) made it, declared in the CHANGELOG line: sbom: package bumped"
+        }
+      },
+      {
+        "hunk": {
+          "id": "sbom:reader/parse5:71",
+          "artefact": "sbom",
+          "scope": "reader/parse5",
+          "severity": "fail",
+          "summary": "reader: package bumped: parse5 8.0.1 → 8.1.1"
+        },
+        "claim": {
+          "artefact": "sbom",
+          "scope": "*/{entities,parse5}",
+          "reason": "PR #757 (build(deps): SvelteKit 3.1.1 to 3.5.3 (none) (sbom)) made it, declared in the CHANGELOG line: sbom: package bumped"
+        }
+      },
+      {
+        "hunk": {
+          "id": "sbom:reader/tutors-reader:72",
+          "artefact": "sbom",
+          "scope": "reader/tutors-reader",
+          "severity": "fail",
+          "summary": "reader: package bumped: tutors-reader 18.1.0 → 18.2.0"
+        },
+        "claim": {
+          "artefact": "sbom",
+          "scope": "{catalogue/tutors-catalogue,live/tutors-live,reader/tutors-reader,time/tutors-time}",
+          "reason": "CHANGELOG v18.2.0 release cut: the five apps move from 18.1.0 to 18.2.0, so each image's own package is bumped"
+        }
+      },
+      {
+        "hunk": {
+          "id": "vulns:reader/GHSA-wp8c-jm64-5g84:73",
+          "artefact": "vulns",
+          "scope": "reader/GHSA-wp8c-jm64-5g84",
+          "severity": "info",
+          "summary": "reader: GHSA-wp8c-jm64-5g84 (High) is present on a and gone on b (fixed)"
+        }
+      },
+      {
+        "hunk": {
+          "id": "sbom:catalogue/entities:74",
+          "artefact": "sbom",
+          "scope": "catalogue/entities",
+          "severity": "fail",
+          "summary": "catalogue: package bumped: entities 8.1.0 → 9.0.0"
+        },
+        "claim": {
+          "artefact": "sbom",
+          "scope": "*/{entities,parse5}",
+          "reason": "PR #757 (build(deps): SvelteKit 3.1.1 to 3.5.3 (none) (sbom)) made it, declared in the CHANGELOG line: sbom: package bumped"
+        }
+      },
+      {
+        "hunk": {
+          "id": "sbom:catalogue/parse5:75",
+          "artefact": "sbom",
+          "scope": "catalogue/parse5",
+          "severity": "fail",
+          "summary": "catalogue: package bumped: parse5 8.0.1 → 8.1.1"
+        },
+        "claim": {
+          "artefact": "sbom",
+          "scope": "*/{entities,parse5}",
+          "reason": "PR #757 (build(deps): SvelteKit 3.1.1 to 3.5.3 (none) (sbom)) made it, declared in the CHANGELOG line: sbom: package bumped"
+        }
+      },
+      {
+        "hunk": {
+          "id": "sbom:catalogue/tutors-catalogue:76",
+          "artefact": "sbom",
+          "scope": "catalogue/tutors-catalogue",
+          "severity": "fail",
+          "summary": "catalogue: package bumped: tutors-catalogue 18.1.0 → 18.2.0"
+        },
+        "claim": {
+          "artefact": "sbom",
+          "scope": "{catalogue/tutors-catalogue,live/tutors-live,reader/tutors-reader,time/tutors-time}",
+          "reason": "CHANGELOG v18.2.0 release cut: the five apps move from 18.1.0 to 18.2.0, so each image's own package is bumped"
+        }
+      },
+      {
+        "hunk": {
+          "id": "vulns:catalogue/GHSA-wp8c-jm64-5g84:77",
+          "artefact": "vulns",
+          "scope": "catalogue/GHSA-wp8c-jm64-5g84",
+          "severity": "info",
+          "summary": "catalogue: GHSA-wp8c-jm64-5g84 (High) is present on a and gone on b (fixed)"
+        }
+      },
+      {
+        "hunk": {
+          "id": "sbom:live/entities:78",
+          "artefact": "sbom",
+          "scope": "live/entities",
+          "severity": "fail",
+          "summary": "live: package bumped: entities 8.1.0 → 9.0.0"
+        },
+        "claim": {
+          "artefact": "sbom",
+          "scope": "*/{entities,parse5}",
+          "reason": "PR #757 (build(deps): SvelteKit 3.1.1 to 3.5.3 (none) (sbom)) made it, declared in the CHANGELOG line: sbom: package bumped"
+        }
+      },
+      {
+        "hunk": {
+          "id": "sbom:live/parse5:79",
+          "artefact": "sbom",
+          "scope": "live/parse5",
+          "severity": "fail",
+          "summary": "live: package bumped: parse5 8.0.1 → 8.1.1"
+        },
+        "claim": {
+          "artefact": "sbom",
+          "scope": "*/{entities,parse5}",
+          "reason": "PR #757 (build(deps): SvelteKit 3.1.1 to 3.5.3 (none) (sbom)) made it, declared in the CHANGELOG line: sbom: package bumped"
+        }
+      },
+      {
+        "hunk": {
+          "id": "sbom:live/tutors-live:80",
+          "artefact": "sbom",
+          "scope": "live/tutors-live",
+          "severity": "fail",
+          "summary": "live: package bumped: tutors-live 18.1.0 → 18.2.0"
+        },
+        "claim": {
+          "artefact": "sbom",
+          "scope": "{catalogue/tutors-catalogue,live/tutors-live,reader/tutors-reader,time/tutors-time}",
+          "reason": "CHANGELOG v18.2.0 release cut: the five apps move from 18.1.0 to 18.2.0, so each image's own package is bumped"
+        }
+      },
+      {
+        "hunk": {
+          "id": "vulns:live/GHSA-wp8c-jm64-5g84:81",
+          "artefact": "vulns",
+          "scope": "live/GHSA-wp8c-jm64-5g84",
+          "severity": "info",
+          "summary": "live: GHSA-wp8c-jm64-5g84 (High) is present on a and gone on b (fixed)"
+        }
+      },
+      {
+        "hunk": {
+          "id": "sbom:time/entities:82",
+          "artefact": "sbom",
+          "scope": "time/entities",
+          "severity": "fail",
+          "summary": "time: package bumped: entities 8.1.0 → 9.0.0"
+        },
+        "claim": {
+          "artefact": "sbom",
+          "scope": "*/{entities,parse5}",
+          "reason": "PR #757 (build(deps): SvelteKit 3.1.1 to 3.5.3 (none) (sbom)) made it, declared in the CHANGELOG line: sbom: package bumped"
+        }
+      },
+      {
+        "hunk": {
+          "id": "sbom:time/parse5:83",
+          "artefact": "sbom",
+          "scope": "time/parse5",
+          "severity": "fail",
+          "summary": "time: package bumped: parse5 8.0.1 → 8.1.1"
+        },
+        "claim": {
+          "artefact": "sbom",
+          "scope": "*/{entities,parse5}",
+          "reason": "PR #757 (build(deps): SvelteKit 3.1.1 to 3.5.3 (none) (sbom)) made it, declared in the CHANGELOG line: sbom: package bumped"
+        }
+      },
+      {
+        "hunk": {
+          "id": "sbom:time/tutors-time:84",
+          "artefact": "sbom",
+          "scope": "time/tutors-time",
+          "severity": "fail",
+          "summary": "time: package bumped: tutors-time 18.1.0 → 18.2.0"
+        },
+        "claim": {
+          "artefact": "sbom",
+          "scope": "{catalogue/tutors-catalogue,live/tutors-live,reader/tutors-reader,time/tutors-time}",
+          "reason": "CHANGELOG v18.2.0 release cut: the five apps move from 18.1.0 to 18.2.0, so each image's own package is bumped"
+        }
+      },
+      {
+        "hunk": {
+          "id": "vulns:time/GHSA-wp8c-jm64-5g84:85",
+          "artefact": "vulns",
+          "scope": "time/GHSA-wp8c-jm64-5g84",
+          "severity": "info",
+          "summary": "time: GHSA-wp8c-jm64-5g84 (High) is present on a and gone on b (fixed)"
+        }
+      },
+      {
+        "hunk": {
+          "id": "runtime:runtime/summary:86",
+          "artefact": "runtime",
+          "scope": "runtime/summary",
+          "severity": "info",
+          "summary": "container posture collected for catalogue, live, reader, reader-auth, time on both sides (compose)",
+          "detail": "catalogue: a — uid 1001:0, caps none, root fs ro, /tmp rw, no-new-privileges, seccomp filter\n           b — uid 1001:0, caps none, root fs ro, /tmp rw, no-new-privileges, seccomp filter\nlive: a — uid 1001:0, caps none, root fs ro, /tmp rw, no-new-privileges, seccomp filter\n      b — uid 1001:0, caps none, root fs ro, /tmp rw, no-new-privileges, seccomp filter\nreader: a — uid 1001:0, caps none, root fs ro, /tmp rw, no-new-privileges, seccomp filter\n        b — uid 1001:0, caps none, root fs ro, /tmp rw, no-new-privileges, seccomp filter\nreader-auth: a — uid 1001:0, caps none, root fs ro, /tmp rw, no-new-privileges, seccomp filter\n             b — uid 1001:0, caps none, root fs ro, /tmp rw, no-new-privileges, seccomp filter\ntime: a — uid 1001:0, caps none, root fs ro, /tmp rw, no-new-privileges, seccomp filter\n      b — uid 1001:0, caps none, root fs ro, /tmp rw, no-new-privileges, seccomp filter"
+        }
+      },
+      {
+        "hunk": {
+          "id": "startup:startup/summary:87",
+          "artefact": "startup",
+          "scope": "startup/summary",
+          "severity": "info",
+          "summary": "startup time collected on both sides (compose, 5 restart(s) per app)",
+          "detail": "catalogue: first healthy / 329 → 355 ms, ready 2337 → 2301 ms (median, a → b, n=5/5)\nlive: first healthy / 399 → 487 ms, ready 2445 → 2461 ms (median, a → b, n=5/5)\nreader: first healthy / 487 → 484 ms, ready 2337 → 2446 ms (median, a → b, n=5/5)\ntime: first healthy / 403 → 352 ms, ready 2399 → 2334 ms (median, a → b, n=5/5)"
+        }
+      },
+      {
+        "hunk": {
+          "id": "image-hardening:reader/unrecorded-base:88",
+          "artefact": "image-hardening",
+          "scope": "reader/unrecorded-base",
+          "severity": "info",
+          "summary": "reader: records no base image (no org.opencontainers.image.base.name label), so a base that moved upstream reads as a rebuild no PR declared (production too)",
+          "level": "informing"
+        }
+      },
+      {
+        "hunk": {
+          "id": "image-hardening:catalogue/unrecorded-base:89",
+          "artefact": "image-hardening",
+          "scope": "catalogue/unrecorded-base",
+          "severity": "info",
+          "summary": "catalogue: records no base image (no org.opencontainers.image.base.name label), so a base that moved upstream reads as a rebuild no PR declared (production too)",
+          "level": "informing"
+        }
+      },
+      {
+        "hunk": {
+          "id": "image-hardening:live/unrecorded-base:90",
+          "artefact": "image-hardening",
+          "scope": "live/unrecorded-base",
+          "severity": "info",
+          "summary": "live: records no base image (no org.opencontainers.image.base.name label), so a base that moved upstream reads as a rebuild no PR declared (production too)",
+          "level": "informing"
+        }
+      },
+      {
+        "hunk": {
+          "id": "image-hardening:time/unrecorded-base:91",
+          "artefact": "image-hardening",
+          "scope": "time/unrecorded-base",
+          "severity": "info",
+          "summary": "time: records no base image (no org.opencontainers.image.base.name label), so a base that moved upstream reads as a rebuild no PR declared (production too)",
+          "level": "informing"
+        }
+      },
+      {
+        "hunk": {
+          "id": "build-provenance:reader/summary:92",
+          "artefact": "build-provenance",
+          "scope": "reader/summary",
+          "severity": "info",
+          "summary": "reader: build-provenance holds on b: SLSA provenance v1 by .github/workflows/image-build.yml@refs/tags/v18.2.0-rc.2"
+        }
+      },
+      {
+        "hunk": {
+          "id": "build-provenance:catalogue/summary:93",
+          "artefact": "build-provenance",
+          "scope": "catalogue/summary",
+          "severity": "info",
+          "summary": "catalogue: build-provenance holds on b: SLSA provenance v1 by .github/workflows/image-build.yml@refs/tags/v18.2.0-rc.2"
+        }
+      },
+      {
+        "hunk": {
+          "id": "build-provenance:live/summary:94",
+          "artefact": "build-provenance",
+          "scope": "live/summary",
+          "severity": "info",
+          "summary": "live: build-provenance holds on b: SLSA provenance v1 by .github/workflows/image-build.yml@refs/tags/v18.2.0-rc.2"
+        }
+      },
+      {
+        "hunk": {
+          "id": "build-provenance:time/summary:95",
+          "artefact": "build-provenance",
+          "scope": "time/summary",
+          "severity": "info",
+          "summary": "time: build-provenance holds on b: SLSA provenance v1 by .github/workflows/image-build.yml@refs/tags/v18.2.0-rc.2"
+        }
+      },
+      {
+        "hunk": {
+          "id": "vuln-ceiling:reader/CVE-2026-143945:96",
+          "artefact": "vuln-ceiling",
+          "scope": "reader/CVE-2026-143945",
+          "severity": "info",
+          "summary": "reader: CVE-2026-143945 (Critical) in node@26.15.0 has a fix: 26.15.1 (production too)",
+          "level": "informing"
+        }
+      },
+      {
+        "hunk": {
+          "id": "vuln-ceiling:catalogue/CVE-2026-143945:97",
+          "artefact": "vuln-ceiling",
+          "scope": "catalogue/CVE-2026-143945",
+          "severity": "info",
+          "summary": "catalogue: CVE-2026-143945 (Critical) in node@26.15.0 has a fix: 26.15.1 (production too)",
+          "level": "informing"
+        }
+      },
+      {
+        "hunk": {
+          "id": "vuln-ceiling:live/CVE-2026-143945:98",
+          "artefact": "vuln-ceiling",
+          "scope": "live/CVE-2026-143945",
+          "severity": "info",
+          "summary": "live: CVE-2026-143945 (Critical) in node@26.15.0 has a fix: 26.15.1 (production too)",
+          "level": "informing"
+        }
+      },
+      {
+        "hunk": {
+          "id": "vuln-ceiling:time/CVE-2026-143945:99",
+          "artefact": "vuln-ceiling",
+          "scope": "time/CVE-2026-143945",
+          "severity": "info",
+          "summary": "time: CVE-2026-143945 (Critical) in node@26.15.0 has a fix: 26.15.1 (production too)",
+          "level": "informing"
+        }
+      },
+      {
+        "hunk": {
+          "id": "asset-graph:reader:100",
+          "artefact": "asset-graph",
+          "scope": "reader",
+          "severity": "info",
+          "summary": "reader: the asset graph changed: 191 → 191 immutable requests (JS 160 → 160, CSS 31 → 31), 1.0 MB → 1.1 MB; 0 network and 0 headers difference(s) are this churn",
+          "level": "informing"
+        }
+      },
+      {
+        "hunk": {
+          "id": "asset-graph:catalogue:101",
+          "artefact": "asset-graph",
+          "scope": "catalogue",
+          "severity": "info",
+          "summary": "catalogue: the asset graph changed: 20 → 20 immutable requests (JS 16 → 16, CSS 4 → 4), 317 KB → 323 KB; 0 network and 0 headers difference(s) are this churn",
+          "level": "informing"
+        }
+      },
+      {
+        "hunk": {
+          "id": "asset-graph:live:102",
+          "artefact": "asset-graph",
+          "scope": "live",
+          "severity": "info",
+          "summary": "live: the asset graph changed: 24 → 24 immutable requests (JS 19 → 19, CSS 5 → 5), 328 KB → 334 KB; 0 network and 0 headers difference(s) are this churn",
+          "level": "informing"
+        }
+      },
+      {
+        "hunk": {
+          "id": "asset-graph:reader-auth:103",
+          "artefact": "asset-graph",
+          "scope": "reader-auth",
+          "severity": "info",
+          "summary": "reader-auth: the asset graph changed: 1319 → 1319 immutable requests (JS 1146 → 1146, CSS 173 → 173), 10.1 MB → 10.2 MB; 0 network and 0 headers difference(s) are this churn",
+          "level": "informing"
+        }
+      },
+      {
+        "hunk": {
+          "id": "asset-graph:reference:104",
+          "artefact": "asset-graph",
+          "scope": "reference",
+          "severity": "info",
+          "summary": "reference: the asset graph changed: 141 → 141 immutable requests (JS 119 → 119, CSS 22 → 22), 1.2 MB → 1.2 MB; 0 network and 0 headers difference(s) are this churn",
+          "level": "informing"
+        }
+      },
+      {
+        "hunk": {
+          "id": "asset-graph:live-auth:105",
+          "artefact": "asset-graph",
+          "scope": "live-auth",
+          "severity": "info",
+          "summary": "live-auth: the asset graph changed: 196 → 196 immutable requests (JS 166 → 166, CSS 30 → 30), 1.3 MB → 1.3 MB; 0 network and 0 headers difference(s) are this churn",
+          "level": "informing"
+        }
+      },
+      {
+        "hunk": {
+          "id": "asset-graph:time-auth:106",
+          "artefact": "asset-graph",
+          "scope": "time-auth",
+          "severity": "info",
+          "summary": "time-auth: the asset graph changed: 248 → 255 immutable requests (JS 214 → 221, CSS 34 → 34), 3.6 MB → 3.7 MB; 7 network and 0 headers difference(s) are this churn",
+          "level": "informing"
+        }
+      },
+      {
+        "hunk": {
+          "id": "slo:reader-availability:107",
+          "artefact": "slo",
+          "scope": "reader-availability",
+          "severity": "info",
+          "summary": "reader-availability: 100.0% of 31 reader requests not 5xx on b (its /metrics across the journeys), objective 99.90% (harness floor; monorepo 99.50%): holds"
+        }
+      },
+      {
+        "hunk": {
+          "id": "slo:reader-availability/load:108",
+          "artefact": "slo",
+          "scope": "reader-availability/load",
+          "severity": "info",
+          "summary": "reader-availability: 100.0% of 601 reader requests not 5xx on b (the k6 load leg), objective 99.90% (harness floor; monorepo 99.50%): holds"
+        }
+      },
+      {
+        "hunk": {
+          "id": "slo:reader-latency:109",
+          "artefact": "slo",
+          "scope": "reader-latency",
+          "severity": "info",
+          "summary": "reader-latency: 100.0% of 31 reader requests under 1s on b (its /metrics across the journeys), objective 99.0% (harness floor; monorepo 95.0%): holds"
+        }
+      },
+      {
+        "hunk": {
+          "id": "slo:reader-latency/load:110",
+          "artefact": "slo",
+          "scope": "reader-latency/load",
+          "severity": "info",
+          "summary": "reader-latency: 100.0% of 601 reader requests under 1s on b (the k6 load leg), objective 99.0% (harness floor; monorepo 95.0%): holds"
+        }
+      },
+      {
+        "hunk": {
+          "id": "slo:catalogue-availability/not-evaluated:111",
+          "artefact": "slo",
+          "scope": "catalogue-availability/not-evaluated",
+          "severity": "info",
+          "summary": "catalogue-availability: not evaluated on b: 5 request(s) from its /metrics across the journeys, fewer than 20"
+        }
+      },
+      {
+        "hunk": {
+          "id": "slo:catalogue-latency/not-evaluated:112",
+          "artefact": "slo",
+          "scope": "catalogue-latency/not-evaluated",
+          "severity": "info",
+          "summary": "catalogue-latency: not evaluated on b: 5 request(s) from its /metrics across the journeys, fewer than 20"
+        }
+      },
+      {
+        "hunk": {
+          "id": "slo:live-availability/not-evaluated:113",
+          "artefact": "slo",
+          "scope": "live-availability/not-evaluated",
+          "severity": "info",
+          "summary": "live-availability: not evaluated on b: 5 request(s) from its /metrics across the journeys, fewer than 20"
+        }
+      },
+      {
+        "hunk": {
+          "id": "slo:live-latency/not-evaluated:114",
+          "artefact": "slo",
+          "scope": "live-latency/not-evaluated",
+          "severity": "info",
+          "summary": "live-latency: not evaluated on b: 5 request(s) from its /metrics across the journeys, fewer than 20"
+        }
+      },
+      {
+        "hunk": {
+          "id": "slo:time-availability/not-evaluated:115",
+          "artefact": "slo",
+          "scope": "time-availability/not-evaluated",
+          "severity": "info",
+          "summary": "time-availability: not evaluated on b: 0 request(s) from its /metrics across the journeys, fewer than 20"
+        }
+      },
+      {
+        "hunk": {
+          "id": "slo:time-latency/not-evaluated:116",
+          "artefact": "slo",
+          "scope": "time-latency/not-evaluated",
+          "severity": "info",
+          "summary": "time-latency: not evaluated on b: 0 request(s) from its /metrics across the journeys, fewer than 20"
+        }
+      },
+      {
+        "hunk": {
+          "id": "slo:reader-latency-tail:117",
+          "artefact": "slo",
+          "scope": "reader-latency-tail",
+          "severity": "info",
+          "summary": "reader-latency-tail: 100.0% of 31 reader requests under 2.5s on b (its /metrics across the journeys), objective 99.0%: holds"
+        }
+      },
+      {
+        "hunk": {
+          "id": "slo:reader-latency-tail/load:118",
+          "artefact": "slo",
+          "scope": "reader-latency-tail/load",
+          "severity": "info",
+          "summary": "reader-latency-tail: 100.0% of 601 reader requests under 2.5s on b (the k6 load leg), objective 99.0%: holds"
+        }
+      },
+      {
+        "hunk": {
+          "id": "secrets-in-response:reader-auth:course/body/PRIVATE_AUTH_GITHUB_ID:119",
+          "artefact": "secrets-in-response",
+          "scope": "reader-auth:course/body/PRIVATE_AUTH_GITHUB_ID",
+          "severity": "info",
+          "summary": "reader-auth:course: the a response body holds PRIVATE_AUTH_GITHUB_ID: the value of PRIVATE_AUTH_GITHUB_ID, which the stack sets as a server-only secret (production too)",
+          "path": "/course/harness-fixture",
+          "level": "informing"
+        }
+      },
+      {
+        "hunk": {
+          "id": "secrets-in-response:reader-auth:course/url/PRIVATE_AUTH_GITHUB_ID:120",
+          "artefact": "secrets-in-response",
+          "scope": "reader-auth:course/url/PRIVATE_AUTH_GITHUB_ID",
+          "severity": "info",
+          "summary": "reader-auth:course: the a response URL holds PRIVATE_AUTH_GITHUB_ID: the value of PRIVATE_AUTH_GITHUB_ID, which the stack sets as a server-only secret (production too)",
+          "path": "/course/harness-fixture",
+          "level": "informing"
+        }
+      },
+      {
+        "hunk": {
+          "id": "secrets-in-response:reader-auth:rule-0588-lecturer-locked/url/PRIVATE_AUTH_GITHUB_ID:121",
+          "artefact": "secrets-in-response",
+          "scope": "reader-auth:rule-0588-lecturer-locked/url/PRIVATE_AUTH_GITHUB_ID",
+          "severity": "info",
+          "summary": "reader-auth:rule-0588-lecturer-locked: the a response URL holds PRIVATE_AUTH_GITHUB_ID: the value of PRIVATE_AUTH_GITHUB_ID, which the stack sets as a server-only secret (production too)",
+          "path": "/course/harness-rules",
+          "level": "informing"
+        }
+      },
+      {
+        "hunk": {
+          "id": "secrets-in-response:reader-auth:rule-0588-student-hidden/url/PRIVATE_AUTH_GITHUB_ID:122",
+          "artefact": "secrets-in-response",
+          "scope": "reader-auth:rule-0588-student-hidden/url/PRIVATE_AUTH_GITHUB_ID",
+          "severity": "info",
+          "summary": "reader-auth:rule-0588-student-hidden: the a response URL holds PRIVATE_AUTH_GITHUB_ID: the value of PRIVATE_AUTH_GITHUB_ID, which the stack sets as a server-only secret (production too)",
+          "path": "/course/harness-rules",
+          "level": "informing"
+        }
+      },
+      {
+        "hunk": {
+          "id": "secrets-in-response:live-auth:rule-0589-courses/url/PRIVATE_AUTH_GITHUB_ID:123",
+          "artefact": "secrets-in-response",
+          "scope": "live-auth:rule-0589-courses/url/PRIVATE_AUTH_GITHUB_ID",
+          "severity": "info",
+          "summary": "live-auth:rule-0589-courses: the a response URL holds PRIVATE_AUTH_GITHUB_ID: the value of PRIVATE_AUTH_GITHUB_ID, which the stack sets as a server-only secret (production too)",
+          "path": "/",
+          "level": "informing"
+        }
+      },
+      {
+        "hunk": {
+          "id": "secrets-in-response:reader-auth:rule-0582-course/body/PRIVATE_AUTH_GITHUB_ID:124",
+          "artefact": "secrets-in-response",
+          "scope": "reader-auth:rule-0582-course/body/PRIVATE_AUTH_GITHUB_ID",
+          "severity": "info",
+          "summary": "reader-auth:rule-0582-course: the a response body holds PRIVATE_AUTH_GITHUB_ID: the value of PRIVATE_AUTH_GITHUB_ID, which the stack sets as a server-only secret (production too)",
+          "path": "/course/harness-fixture",
+          "level": "informing"
+        }
+      },
+      {
+        "hunk": {
+          "id": "secrets-in-response:reader-auth:rule-0582-course/url/PRIVATE_AUTH_GITHUB_ID:125",
+          "artefact": "secrets-in-response",
+          "scope": "reader-auth:rule-0582-course/url/PRIVATE_AUTH_GITHUB_ID",
+          "severity": "info",
+          "summary": "reader-auth:rule-0582-course: the a response URL holds PRIVATE_AUTH_GITHUB_ID: the value of PRIVATE_AUTH_GITHUB_ID, which the stack sets as a server-only secret (production too)",
+          "path": "/course/harness-fixture",
+          "level": "informing"
+        }
+      },
+      {
+        "hunk": {
+          "id": "secrets-in-response:reader-auth:rule-0583-profile-menu/url/PRIVATE_AUTH_GITHUB_ID:126",
+          "artefact": "secrets-in-response",
+          "scope": "reader-auth:rule-0583-profile-menu/url/PRIVATE_AUTH_GITHUB_ID",
+          "severity": "info",
+          "summary": "reader-auth:rule-0583-profile-menu: the a response URL holds PRIVATE_AUTH_GITHUB_ID: the value of PRIVATE_AUTH_GITHUB_ID, which the stack sets as a server-only secret (production too)",
+          "path": "/course/harness-fixture",
+          "level": "informing"
+        }
+      },
+      {
+        "hunk": {
+          "id": "secrets-in-response:reader-auth:rule-0584-talk-slide-2/body/PRIVATE_AUTH_GITHUB_ID:127",
+          "artefact": "secrets-in-response",
+          "scope": "reader-auth:rule-0584-talk-slide-2/body/PRIVATE_AUTH_GITHUB_ID",
+          "severity": "info",
+          "summary": "reader-auth:rule-0584-talk-slide-2: the a response body holds PRIVATE_AUTH_GITHUB_ID: the value of PRIVATE_AUTH_GITHUB_ID, which the stack sets as a server-only secret (production too)",
+          "path": "/talk/harness-rules/unit-1/topic-01/talk-01",
+          "level": "informing"
+        }
+      },
+      {
+        "hunk": {
+          "id": "secrets-in-response:reader-auth:rule-0584-talk-slide-2/url/PRIVATE_AUTH_GITHUB_ID:128",
+          "artefact": "secrets-in-response",
+          "scope": "reader-auth:rule-0584-talk-slide-2/url/PRIVATE_AUTH_GITHUB_ID",
+          "severity": "info",
+          "summary": "reader-auth:rule-0584-talk-slide-2: the a response URL holds PRIVATE_AUTH_GITHUB_ID: the value of PRIVATE_AUTH_GITHUB_ID, which the stack sets as a server-only secret (production too)",
+          "path": "/talk/harness-rules/unit-1/topic-01/talk-01",
+          "level": "informing"
+        }
+      },
+      {
+        "hunk": {
+          "id": "secrets-in-response:reader-auth:rule-0585-course-dark/body/PRIVATE_AUTH_GITHUB_ID:129",
+          "artefact": "secrets-in-response",
+          "scope": "reader-auth:rule-0585-course-dark/body/PRIVATE_AUTH_GITHUB_ID",
+          "severity": "info",
+          "summary": "reader-auth:rule-0585-course-dark: the a response body holds PRIVATE_AUTH_GITHUB_ID: the value of PRIVATE_AUTH_GITHUB_ID, which the stack sets as a server-only secret (production too)",
+          "path": "/course/harness-rules",
+          "level": "informing"
+        }
+      },
+      {
+        "hunk": {
+          "id": "secrets-in-response:reader-auth:rule-0585-course-dark/url/PRIVATE_AUTH_GITHUB_ID:130",
+          "artefact": "secrets-in-response",
+          "scope": "reader-auth:rule-0585-course-dark/url/PRIVATE_AUTH_GITHUB_ID",
+          "severity": "info",
+          "summary": "reader-auth:rule-0585-course-dark: the a response URL holds PRIVATE_AUTH_GITHUB_ID: the value of PRIVATE_AUTH_GITHUB_ID, which the stack sets as a server-only secret (production too)",
+          "path": "/course/harness-rules",
+          "level": "informing"
+        }
+      },
+      {
+        "hunk": {
+          "id": "secrets-in-response:reader-auth:rule-0586-turned-away/body/PRIVATE_AUTH_GITHUB_ID:131",
+          "artefact": "secrets-in-response",
+          "scope": "reader-auth:rule-0586-turned-away/body/PRIVATE_AUTH_GITHUB_ID",
+          "severity": "info",
+          "summary": "reader-auth:rule-0586-turned-away: the a response body holds PRIVATE_AUTH_GITHUB_ID: the value of PRIVATE_AUTH_GITHUB_ID, which the stack sets as a server-only secret (production too)",
+          "path": "/",
+          "level": "informing"
+        }
+      },
+      {
+        "hunk": {
+          "id": "secrets-in-response:reader-auth:rule-0586-turned-away/url/PRIVATE_AUTH_GITHUB_ID:132",
+          "artefact": "secrets-in-response",
+          "scope": "reader-auth:rule-0586-turned-away/url/PRIVATE_AUTH_GITHUB_ID",
+          "severity": "info",
+          "summary": "reader-auth:rule-0586-turned-away: the a response URL holds PRIVATE_AUTH_GITHUB_ID: the value of PRIVATE_AUTH_GITHUB_ID, which the stack sets as a server-only secret (production too)",
+          "path": "/",
+          "level": "informing"
+        }
+      },
+      {
+        "hunk": {
+          "id": "secrets-in-response:reader-auth:rule-0587-calendar-assessments/body/PRIVATE_AUTH_GITHUB_ID:133",
+          "artefact": "secrets-in-response",
+          "scope": "reader-auth:rule-0587-calendar-assessments/body/PRIVATE_AUTH_GITHUB_ID",
+          "severity": "info",
+          "summary": "reader-auth:rule-0587-calendar-assessments: the a response body holds PRIVATE_AUTH_GITHUB_ID: the value of PRIVATE_AUTH_GITHUB_ID, which the stack sets as a server-only secret (production too)",
+          "path": "/course/harness-rules",
+          "level": "informing"
+        }
+      },
+      {
+        "hunk": {
+          "id": "secrets-in-response:reader-auth:rule-0587-calendar-assessments/url/PRIVATE_AUTH_GITHUB_ID:134",
+          "artefact": "secrets-in-response",
+          "scope": "reader-auth:rule-0587-calendar-assessments/url/PRIVATE_AUTH_GITHUB_ID",
+          "severity": "info",
+          "summary": "reader-auth:rule-0587-calendar-assessments: the a response URL holds PRIVATE_AUTH_GITHUB_ID: the value of PRIVATE_AUTH_GITHUB_ID, which the stack sets as a server-only secret (production too)",
+          "path": "/course/harness-rules",
+          "level": "informing"
+        }
+      },
+      {
+        "hunk": {
+          "id": "secrets-in-response:reader-auth:rule-0592-stroke-saved/body/PRIVATE_AUTH_GITHUB_ID:135",
+          "artefact": "secrets-in-response",
+          "scope": "reader-auth:rule-0592-stroke-saved/body/PRIVATE_AUTH_GITHUB_ID",
+          "severity": "info",
+          "summary": "reader-auth:rule-0592-stroke-saved: the a response body holds PRIVATE_AUTH_GITHUB_ID: the value of PRIVATE_AUTH_GITHUB_ID, which the stack sets as a server-only secret (production too)",
+          "path": "/whiteboard/harness-rules/unit-1/topic-01/whiteboard-01",
+          "level": "informing"
+        }
+      },
+      {
+        "hunk": {
+          "id": "secrets-in-response:reader-auth:rule-0592-stroke-saved/url/PRIVATE_AUTH_GITHUB_ID:136",
+          "artefact": "secrets-in-response",
+          "scope": "reader-auth:rule-0592-stroke-saved/url/PRIVATE_AUTH_GITHUB_ID",
+          "severity": "info",
+          "summary": "reader-auth:rule-0592-stroke-saved: the a response URL holds PRIVATE_AUTH_GITHUB_ID: the value of PRIVATE_AUTH_GITHUB_ID, which the stack sets as a server-only secret (production too)",
+          "path": "/whiteboard/harness-rules/unit-1/topic-01/whiteboard-01",
+          "level": "informing"
+        }
+      },
+      {
+        "hunk": {
+          "id": "secrets-in-response:reader-auth:rule-0588-student-hidden/body/PRIVATE_AUTH_GITHUB_ID:137",
+          "artefact": "secrets-in-response",
+          "scope": "reader-auth:rule-0588-student-hidden/body/PRIVATE_AUTH_GITHUB_ID",
+          "severity": "info",
+          "summary": "reader-auth:rule-0588-student-hidden: the a response body holds PRIVATE_AUTH_GITHUB_ID: the value of PRIVATE_AUTH_GITHUB_ID, which the stack sets as a server-only secret (production too)",
+          "path": "/course/harness-rules",
+          "level": "informing"
+        }
+      },
+      {
+        "hunk": {
+          "id": "secrets-in-response:live-auth:rule-0589-courses/body/PRIVATE_AUTH_GITHUB_ID:138",
+          "artefact": "secrets-in-response",
+          "scope": "live-auth:rule-0589-courses/body/PRIVATE_AUTH_GITHUB_ID",
+          "severity": "info",
+          "summary": "live-auth:rule-0589-courses: the a response body holds PRIVATE_AUTH_GITHUB_ID: the value of PRIVATE_AUTH_GITHUB_ID, which the stack sets as a server-only secret (production too)",
+          "path": "/",
+          "level": "informing"
+        }
+      },
+      {
+        "hunk": {
+          "id": "secrets-in-response:reader-auth:rule-0583-profile-menu/body/PRIVATE_AUTH_GITHUB_ID:139",
+          "artefact": "secrets-in-response",
+          "scope": "reader-auth:rule-0583-profile-menu/body/PRIVATE_AUTH_GITHUB_ID",
+          "severity": "info",
+          "summary": "reader-auth:rule-0583-profile-menu: the a response body holds PRIVATE_AUTH_GITHUB_ID: the value of PRIVATE_AUTH_GITHUB_ID, which the stack sets as a server-only secret (production too)",
+          "path": "/course/harness-fixture",
+          "level": "informing"
+        }
+      },
+      {
+        "hunk": {
+          "id": "secrets-in-response:reader-auth:rule-0588-lecturer-locked/body/PRIVATE_AUTH_GITHUB_ID:140",
+          "artefact": "secrets-in-response",
+          "scope": "reader-auth:rule-0588-lecturer-locked/body/PRIVATE_AUTH_GITHUB_ID",
+          "severity": "info",
+          "summary": "reader-auth:rule-0588-lecturer-locked: the a response body holds PRIVATE_AUTH_GITHUB_ID: the value of PRIVATE_AUTH_GITHUB_ID, which the stack sets as a server-only secret (production too)",
+          "path": "/course/harness-rules",
+          "level": "informing"
+        }
+      },
+      {
+        "hunk": {
+          "id": "headers-policy:catalogue/strict-transport-security:141",
+          "artefact": "headers-policy",
+          "scope": "catalogue/strict-transport-security",
+          "path": "/",
+          "severity": "info",
+          "summary": "catalogue: catalogue:home sends no Strict-Transport-Security: Pins HTTPS for at least ~115 days. Browsers ignore it over plain HTTP, so sending it locally is harmless. (production too)",
+          "level": "informing"
+        }
+      },
+      {
+        "hunk": {
+          "id": "headers-policy:catalogue/content-security-policy:142",
+          "artefact": "headers-policy",
+          "scope": "catalogue/content-security-policy",
+          "path": "/",
+          "severity": "info",
+          "summary": "catalogue: catalogue:home sends no Content-Security-Policy: Limits where scripts, frames and styles may load from; the main defence if course markdown ever renders unsafe HTML. (production too)",
+          "level": "informing"
+        }
+      },
+      {
+        "hunk": {
+          "id": "headers-policy:live/strict-transport-security:143",
+          "artefact": "headers-policy",
+          "scope": "live/strict-transport-security",
+          "path": "/",
+          "severity": "info",
+          "summary": "live: live:home sends no Strict-Transport-Security: Pins HTTPS for at least ~115 days. Browsers ignore it over plain HTTP, so sending it locally is harmless. (production too)",
+          "level": "informing"
+        }
+      },
+      {
+        "hunk": {
+          "id": "headers-policy:live/content-security-policy:144",
+          "artefact": "headers-policy",
+          "scope": "live/content-security-policy",
+          "path": "/",
+          "severity": "info",
+          "summary": "live: live:home sends no Content-Security-Policy: Limits where scripts, frames and styles may load from; the main defence if course markdown ever renders unsafe HTML. (production too)",
+          "level": "informing"
+        }
+      },
+      {
+        "hunk": {
+          "id": "headers-policy:reader/strict-transport-security:145",
+          "artefact": "headers-policy",
+          "scope": "reader/strict-transport-security",
+          "path": "/",
+          "severity": "info",
+          "summary": "reader: reader:home sends no Strict-Transport-Security: Pins HTTPS for at least ~115 days. Browsers ignore it over plain HTTP, so sending it locally is harmless. (production too)",
+          "level": "informing"
+        }
+      },
+      {
+        "hunk": {
+          "id": "headers-policy:reader/content-security-policy:146",
+          "artefact": "headers-policy",
+          "scope": "reader/content-security-policy",
+          "path": "/",
+          "severity": "info",
+          "summary": "reader: reader:home sends no Content-Security-Policy: Limits where scripts, frames and styles may load from; the main defence if course markdown ever renders unsafe HTML. (production too)",
+          "level": "informing"
+        }
+      },
+      {
+        "hunk": {
+          "id": "headers-policy:time/strict-transport-security:147",
+          "artefact": "headers-policy",
+          "scope": "time/strict-transport-security",
+          "path": "/harness-rules/medians",
+          "severity": "info",
+          "summary": "time: time-auth:rule-0590-medians sends no Strict-Transport-Security: Pins HTTPS for at least ~115 days. Browsers ignore it over plain HTTP, so sending it locally is harmless. (production too)",
+          "level": "informing"
+        }
+      },
+      {
+        "hunk": {
+          "id": "headers-policy:time/content-security-policy:148",
+          "artefact": "headers-policy",
+          "scope": "time/content-security-policy",
+          "path": "/harness-rules/medians",
+          "severity": "info",
+          "summary": "time: time-auth:rule-0590-medians sends no Content-Security-Policy: Limits where scripts, frames and styles may load from; the main defence if course markdown ever renders unsafe HTML. (production too)",
+          "level": "informing"
+        }
+      }
+    ],
+    "unclaimed": [],
+    "staleClaims": [],
+    "broadUnapproved": []
+  },
+  "masksApplied": {
+    "response-date": 272,
+    "request-id": 272,
+    "etag": 272,
+    "metrics-process": 599,
+    "metrics-timing-histograms": 32,
+    "third-party-requests": 6253,
+    "persistence-stub-requests": 276,
+    "realtime-rest-fallback-warning": 0,
+    "oauth-callback-state": 110,
+    "media-range-status": 41,
+    "chromium-compute-pressure-policy": 0,
+    "course-media-http2-reset": 0,
+    "hashed-assets": 22171,
+    "csp-inline-script-hash": 0,
+    "footer-tutors-version": 844,
+    "transport-length": 272,
+    "transport-connection": 272,
+    "transport-encoding": 0,
+    "transport-transfer": 0,
+    "transport-keepalive": 272
+  },
+  "load": {
+    "a": {
+      "requests": 601,
+      "failed": 0,
+      "serverErrors": 0,
+      "p50": 1.12,
+      "p95": 1.68,
+      "p99": 2.36,
+      "rate": 20,
+      "duration": "30s"
+    },
+    "b": {
+      "requests": 601,
+      "failed": 0,
+      "serverErrors": 0,
+      "p50": 1.22,
+      "p95": 1.9,
+      "p99": 2.94,
+      "rate": 20,
+      "duration": "30s"
+    }
+  },
+  "claimHygiene": {
+    "claims": 21,
+    "claimedHunks": 74,
+    "hunksPerClaim": 3.52,
+    "maxHunksPerClaim": 18,
+    "threshold": 10,
+    "flagged": [
+      {
+        "claim": {
+          "artefact": "screenshot",
+          "scope": "{catalogue:home,live:home,reader-auth:course,reader-auth:rule-0582-course,reader-auth:rule-0582-lab-step,reader-auth:rule-0582-lab-step-2,reader-auth:rule-0582-lab-step-back,reader-auth:rule-0583-online-list,reader-auth:rule-0583-profile-menu,reader-auth:rule-0584-notebook-cell-2,reader-auth:rule-0587-calendar-assessments,reader-auth:rule-0588-student-hidden,reader-auth:topic,reader:course,reader:lab-step,reader:lab-step-2,reader:topic,reference:lab}",
+          "reason": "CHANGELOG v18.2.0 release cut: the five apps move from 18.1.0 to 18.2.0; the footer's version strip at (393, 747) on these pages"
+        },
+        "hunks": 18,
+        "flags": [
+          "covers-many-hunks"
+        ]
+      }
+    ]
+  },
+  "imageArtefacts": {
+    "a": {
+      "reader": {
+        "manifest": {
+          "collected": true,
+          "source": "docker image inspect",
+          "summary": "9 layers, 360.5 MB, USER 1001, ports 3000/tcp"
+        },
+        "sbom": {
+          "collected": true,
+          "source": "cosign attestation (signature verified)",
+          "summary": "144 distinct package(s)"
+        },
+        "vulns": {
+          "collected": true,
+          "source": "grype 0.119.0",
+          "summary": "126 advisories, db built 2027-01-02T06:18:27Z schema v6.1.11, OpenVEX openvex.json (0 statement(s)): none set aside"
+        }
+      },
+      "catalogue": {
+        "manifest": {
+          "collected": true,
+          "source": "docker image inspect",
+          "summary": "9 layers, 319.0 MB, USER 1001, ports 3000/tcp"
+        },
+        "sbom": {
+          "collected": true,
+          "source": "cosign attestation (signature verified)",
+          "summary": "135 distinct package(s)"
+        },
+        "vulns": {
+          "collected": true,
+          "source": "grype 0.119.0",
+          "summary": "126 advisories, db built 2027-01-02T06:18:27Z schema v6.1.11, OpenVEX openvex.json (0 statement(s)): none set aside"
+        }
+      },
+      "live": {
+        "manifest": {
+          "collected": true,
+          "source": "docker image inspect",
+          "summary": "9 layers, 319.2 MB, USER 1001, ports 3000/tcp"
+        },
+        "sbom": {
+          "collected": true,
+          "source": "cosign attestation (signature verified)",
+          "summary": "135 distinct package(s)"
+        },
+        "vulns": {
+          "collected": true,
+          "source": "grype 0.119.0",
+          "summary": "126 advisories, db built 2027-01-02T06:18:27Z schema v6.1.11, OpenVEX openvex.json (0 statement(s)): none set aside"
+        }
+      },
+      "time": {
+        "manifest": {
+          "collected": true,
+          "source": "docker image inspect",
+          "summary": "9 layers, 324.1 MB, USER 1001, ports 3000/tcp"
+        },
+        "sbom": {
+          "collected": true,
+          "source": "cosign attestation (signature verified)",
+          "summary": "135 distinct package(s)"
+        },
+        "vulns": {
+          "collected": true,
+          "source": "grype 0.119.0",
+          "summary": "126 advisories, db built 2027-01-02T06:18:27Z schema v6.1.11, OpenVEX openvex.json (0 statement(s)): none set aside"
+        }
+      }
+    },
+    "b": {
+      "reader": {
+        "manifest": {
+          "collected": true,
+          "source": "docker image inspect",
+          "summary": "9 layers, 385.5 MB, USER 1001, ports 3000/tcp"
+        },
+        "sbom": {
+          "collected": true,
+          "source": "cosign attestation (signature verified)",
+          "summary": "144 distinct package(s)"
+        },
+        "vulns": {
+          "collected": true,
+          "source": "grype 0.119.0",
+          "summary": "125 advisories, db built 2027-01-02T06:18:27Z schema v6.1.11, OpenVEX openvex.json (0 statement(s)): none set aside"
+        }
+      },
+      "catalogue": {
+        "manifest": {
+          "collected": true,
+          "source": "docker image inspect",
+          "summary": "9 layers, 319.2 MB, USER 1001, ports 3000/tcp"
+        },
+        "sbom": {
+          "collected": true,
+          "source": "cosign attestation (signature verified)",
+          "summary": "135 distinct package(s)"
+        },
+        "vulns": {
+          "collected": true,
+          "source": "grype 0.119.0",
+          "summary": "125 advisories, db built 2027-01-02T06:18:27Z schema v6.1.11, OpenVEX openvex.json (0 statement(s)): none set aside"
+        }
+      },
+      "live": {
+        "manifest": {
+          "collected": true,
+          "source": "docker image inspect",
+          "summary": "9 layers, 319.5 MB, USER 1001, ports 3000/tcp"
+        },
+        "sbom": {
+          "collected": true,
+          "source": "cosign attestation (signature verified)",
+          "summary": "135 distinct package(s)"
+        },
+        "vulns": {
+          "collected": true,
+          "source": "grype 0.119.0",
+          "summary": "125 advisories, db built 2027-01-02T06:18:27Z schema v6.1.11, OpenVEX openvex.json (0 statement(s)): none set aside"
+        }
+      },
+      "time": {
+        "manifest": {
+          "collected": true,
+          "source": "docker image inspect",
+          "summary": "9 layers, 324.4 MB, USER 1001, ports 3000/tcp"
+        },
+        "sbom": {
+          "collected": true,
+          "source": "cosign attestation (signature verified)",
+          "summary": "135 distinct package(s)"
+        },
+        "vulns": {
+          "collected": true,
+          "source": "grype 0.119.0",
+          "summary": "125 advisories, db built 2027-01-02T06:18:27Z schema v6.1.11, OpenVEX openvex.json (0 statement(s)): none set aside"
+        }
+      }
+    }
+  },
+  "clock": {
+    "a": {
+      "verdict": "no-evidence",
+      "samples": []
+    },
+    "b": {
+      "verdict": "no-evidence",
+      "samples": []
+    }
+  },
+  "levels": {
+    "dom": {
+      "level": "blocking"
+    },
+    "screenshot": {
+      "level": "blocking"
+    },
+    "network": {
+      "level": "blocking"
+    },
+    "console": {
+      "level": "blocking"
+    },
+    "headers": {
+      "level": "blocking"
+    },
+    "axe": {
+      "level": "blocking"
+    },
+    "focus": {
+      "level": "blocking"
+    },
+    "metrics": {
+      "level": "blocking"
+    },
+    "logs": {
+      "level": "blocking"
+    },
+    "timing": {
+      "level": "informing"
+    },
+    "persistence": {
+      "level": "blocking"
+    },
+    "bus": {
+      "level": "blocking"
+    },
+    "migration": {
+      "level": "blocking"
+    },
+    "upgrade": {
+      "level": "blocking"
+    },
+    "image-manifest": {
+      "level": "blocking"
+    },
+    "sbom": {
+      "level": "blocking"
+    },
+    "vulns": {
+      "level": "blocking"
+    },
+    "runtime": {
+      "level": "blocking"
+    },
+    "startup": {
+      "level": "blocking"
+    },
+    "image-hardening": {
+      "level": "informing"
+    },
+    "build-provenance": {
+      "level": "informing"
+    },
+    "vuln-ceiling": {
+      "level": "informing"
+    },
+    "timing-tolerance": {
+      "level": "informing"
+    },
+    "asset-graph": {
+      "level": "informing"
+    },
+    "replay": {
+      "level": "informing"
+    },
+    "slo": {
+      "level": "informing"
+    },
+    "realtime": {
+      "level": "informing"
+    },
+    "secrets-in-response": {
+      "level": "informing"
+    },
+    "headers-policy": {
+      "level": "informing"
+    }
+  },
+  "timingControl": {
+    "journeys": [
+      {
+        "journey": "anonymous-student-reads-course",
+        "a": [
+          9257,
+          3608,
+          3660,
+          3535,
+          3515
+        ],
+        "b": [
+          8520,
+          3619,
+          3684,
+          3600,
+          3656
+        ],
+        "limits": {
+          "n": 5,
+          "centre": 4715,
+          "mrBar": 1461.5,
+          "ucl": 8602.59,
+          "lcl": 827.41,
+          "provisional": true
+        },
+        "above": 0,
+        "below": 0
+      },
+      {
+        "journey": "anonymous-student-searches",
+        "a": [
+          4243,
+          1875,
+          1789,
+          1916,
+          2010
+        ],
+        "b": [
+          4098,
+          1952,
+          1848,
+          1806,
+          1914
+        ],
+        "limits": {
+          "n": 5,
+          "centre": 2366.6,
+          "mrBar": 668.75,
+          "ucl": 4145.48,
+          "lcl": 587.72,
+          "provisional": true
+        },
+        "above": 0,
+        "below": 0
+      },
+      {
+        "journey": "catalogue-loads",
+        "a": [
+          1959,
+          753,
+          795,
+          925,
+          918
+        ],
+        "b": [
+          1981,
+          849,
+          937,
+          880,
+          811
+        ],
+        "limits": {
+          "n": 5,
+          "centre": 1070,
+          "mrBar": 346.25,
+          "ucl": 1991.03,
+          "lcl": 148.97,
+          "provisional": true
+        },
+        "above": 0,
+        "below": 0
+      },
+      {
+        "journey": "live-loads",
+        "a": [
+          1933,
+          902,
+          955,
+          921,
+          929
+        ],
+        "b": [
+          1805,
+          928,
+          1005,
+          814,
+          937
+        ],
+        "limits": {
+          "n": 5,
+          "centre": 1128,
+          "mrBar": 281.5,
+          "ucl": 1876.79,
+          "lcl": 379.21,
+          "provisional": true
+        },
+        "above": 0,
+        "below": 0
+      },
+      {
+        "journey": "reference-course-reads",
+        "a": [
+          11034,
+          6454,
+          6444,
+          6504,
+          6410
+        ],
+        "b": [
+          11308,
+          6516,
+          6501,
+          6232,
+          6511
+        ],
+        "limits": {
+          "n": 5,
+          "centre": 7369.2,
+          "mrBar": 1186,
+          "ucl": 10523.96,
+          "lcl": 4214.44,
+          "provisional": true
+        },
+        "above": 1,
+        "below": 0
+      },
+      {
+        "journey": "replay-course-urls",
+        "a": [
+          5394
+        ],
+        "b": [
+          5344
+        ],
+        "above": 0,
+        "below": 0
+      },
+      {
+        "journey": "rule-0582-signed-in-lab",
+        "a": [
+          7183,
+          8413,
+          8556,
+          8097,
+          8555
+        ],
+        "b": [
+          7465,
+          8391,
+          8334,
+          8745,
+          8815
+        ],
+        "limits": {
+          "n": 5,
+          "centre": 8160.8,
+          "mrBar": 572.5,
+          "ucl": 9683.65,
+          "lcl": 6637.95,
+          "provisional": true
+        },
+        "above": 0,
+        "below": 0
+      },
+      {
+        "journey": "rule-0583-presence",
+        "a": [
+          4085,
+          2385,
+          2440,
+          2481,
+          2292
+        ],
+        "b": [
+          4291,
+          2435,
+          2467,
+          2385,
+          2395
+        ],
+        "limits": {
+          "n": 5,
+          "centre": 2736.6,
+          "mrBar": 496.25,
+          "ucl": 4056.63,
+          "lcl": 1416.57,
+          "provisional": true
+        },
+        "above": 1,
+        "below": 0
+      },
+      {
+        "journey": "rule-0584-quiz-notebook-talk",
+        "a": [
+          14354,
+          13646,
+          13604,
+          13300,
+          13420
+        ],
+        "b": [
+          15102,
+          13316,
+          13130,
+          13179,
+          13365
+        ],
+        "limits": {
+          "n": 5,
+          "centre": 13664.8,
+          "mrBar": 293.5,
+          "ucl": 14445.51,
+          "lcl": 12884.09,
+          "provisional": true
+        },
+        "above": 1,
+        "below": 0
+      },
+      {
+        "journey": "rule-0585-preferences",
+        "a": [
+          6197,
+          3992,
+          4760,
+          5095,
+          4424
+        ],
+        "b": [
+          6674,
+          4607,
+          4430,
+          4348,
+          4065
+        ],
+        "limits": {
+          "n": 5,
+          "centre": 4893.6,
+          "mrBar": 994.75,
+          "ucl": 7539.64,
+          "lcl": 2247.57,
+          "provisional": true
+        },
+        "above": 0,
+        "below": 0
+      },
+      {
+        "journey": "rule-0586-private-course",
+        "a": [
+          10605,
+          10823,
+          10363,
+          10010,
+          10512
+        ],
+        "b": [
+          10640,
+          10430,
+          10460,
+          10477,
+          10815
+        ],
+        "limits": {
+          "n": 5,
+          "centre": 10462.6,
+          "mrBar": 383.25,
+          "ucl": 11482.05,
+          "lcl": 9443.16,
+          "provisional": true
+        },
+        "above": 0,
+        "below": 0
+      },
+      {
+        "journey": "rule-0587-calendar-llm",
+        "a": [
+          4643,
+          3128,
+          3097,
+          2921,
+          2938
+        ],
+        "b": [
+          4732,
+          3117,
+          2756,
+          2737,
+          2817
+        ],
+        "limits": {
+          "n": 5,
+          "centre": 3345.4,
+          "mrBar": 434.75,
+          "ucl": 4501.84,
+          "lcl": 2188.97,
+          "provisional": true
+        },
+        "above": 1,
+        "below": 0
+      },
+      {
+        "journey": "rule-0588-content-lock",
+        "a": [
+          9283,
+          15006,
+          15239,
+          15605,
+          15382
+        ],
+        "b": [
+          8884,
+          15387,
+          15210,
+          15481,
+          15112
+        ],
+        "limits": {
+          "n": 5,
+          "centre": 14103,
+          "mrBar": 1636.25,
+          "ucl": 18455.43,
+          "lcl": 9750.58,
+          "provisional": true
+        },
+        "above": 0,
+        "below": 1
+      },
+      {
+        "journey": "rule-0589-live",
+        "a": [
+          11146,
+          2959,
+          3247,
+          3313,
+          3063
+        ],
+        "b": [
+          11659,
+          3206,
+          3241,
+          3017,
+          2957
+        ],
+        "limits": {
+          "n": 5,
+          "centre": 4745.6,
+          "mrBar": 2197.75,
+          "ucl": 10591.62,
+          "lcl": 0,
+          "provisional": true
+        },
+        "above": 1,
+        "below": 0
+      },
+      {
+        "journey": "rule-0590-time-calendar",
+        "a": [
+          10136,
+          14398,
+          14266,
+          14752,
+          14372
+        ],
+        "b": [
+          10563,
+          14634,
+          14508,
+          14572,
+          14282
+        ],
+        "limits": {
+          "n": 5,
+          "centre": 13584.8,
+          "mrBar": 1315,
+          "ucl": 17082.7,
+          "lcl": 10086.9,
+          "provisional": true
+        },
+        "above": 0,
+        "below": 0
+      },
+      {
+        "journey": "rule-0591-time-labs",
+        "a": [
+          13129,
+          6645,
+          6738,
+          7061,
+          6621
+        ],
+        "b": [
+          13294,
+          6910,
+          6742,
+          6370,
+          6261
+        ],
+        "limits": {
+          "n": 5,
+          "centre": 8038.8,
+          "mrBar": 1835,
+          "ucl": 12919.9,
+          "lcl": 3157.7,
+          "provisional": true
+        },
+        "above": 1,
+        "below": 0
+      },
+      {
+        "journey": "rule-0592-whiteboard",
+        "a": [
+          13287,
+          13763,
+          14107,
+          14278,
+          14439
+        ],
+        "b": [
+          13636,
+          13689,
+          13708,
+          13822,
+          13649
+        ],
+        "limits": {
+          "n": 5,
+          "centre": 13974.8,
+          "mrBar": 288,
+          "ucl": 14740.88,
+          "lcl": 13208.72,
+          "provisional": true
+        },
+        "above": 0,
+        "below": 0
+      },
+      {
+        "journey": "student-signs-in",
+        "a": [
+          5861,
+          2538,
+          2581,
+          2604,
+          2493
+        ],
+        "b": [
+          5551,
+          2651,
+          2729,
+          2553,
+          2579
+        ],
+        "limits": {
+          "n": 5,
+          "centre": 3215.4,
+          "mrBar": 875,
+          "ucl": 5542.9,
+          "lcl": 887.9,
+          "provisional": true
+        },
+        "above": 1,
+        "below": 0
+      }
+    ]
+  },
+  "causes": {
+    "unclaimed": 0,
+    "causes": [],
+    "together": []
+  }
+}

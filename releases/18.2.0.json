@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "candidate": "18.2.0-rc.2",
+  "release": "18.2.0",
+  "production": "18.1.0",
+  "recordedAt": "2027-01-02T17:32:15.000Z",
+  "harness": {
+    "version": "1.69.3",
+    "gitSha": "219e5e06c2715645384fe650f93db9be83a26c34",
+    "contractVersion": "1.69.2"
+  },
+  "verdict": "pass",
+  "overridden": false,
+  "pinned": true,
+  "verified": true,
+  "digests": {
+    "reader": "sha256:1a8f9cc046fd6a81ae64402aa1d03b763aa76b2ab3872858fc994868991b587a",
+    "catalogue": "sha256:1cf59b359a684be43f6be1ed756c21bc7918f288813dd8c2cb6016eda87efed9",
+    "live": "sha256:07d8d6150e11be4f9f3794a059e5545d89b0b6710b9ae1418b5d1e663bdf908c",
+    "time": "sha256:20992875349e1d683b5309e71e7f7a4b9887ef1a16f77c7ef7e27da6cd106532"
+  }
+}

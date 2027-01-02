@@ -1,0 +1,436 @@
+{
+  "schemaVersion": 1,
+  "mode": "release",
+  "ranAt": "2027-01-02T17:32:10.351Z",
+  "verdict": "pass",
+  "score": 97,
+  "grade": "A",
+  "deductions": [
+    {
+      "points": 3,
+      "why": "1 claim(s) covering many diffs at once"
+    }
+  ],
+  "normalness": {
+    "state": "normal",
+    "source": "noise-status",
+    "hunks": 0,
+    "ranAt": "2027-01-02T09:33:23.932Z"
+  },
+  "rules": [
+    {
+      "rule": "0952",
+      "title": "The reader shall draw the title and summary of a locked card at a contrast of at least 4.5:1.",
+      "hunks": 2,
+      "artefacts": [
+        "screenshot"
+      ],
+      "scopes": [
+        "/course/harness-rules"
+      ],
+      "prs": [
+        751
+      ],
+      "status": "covered"
+    },
+    {
+      "rule": null,
+      "title": "CHANGELOG v18.2.0 release cut: the five apps move from 18.1.0 to 18.2.0; the footer's version strip at (393, 747) on these pages",
+      "hunks": 18,
+      "artefacts": [
+        "screenshot"
+      ],
+      "scopes": [
+        "/course/localhost:8080",
+        "/topic/localhost:8080/unit-1/topic-01",
+        "/lab/localhost:8080/unit-1/topic-01/book-lab-01",
+        "/lab/localhost:8080/unit-1/topic-01/book-lab-01/Step-01",
+        "/",
+        "/course/harness-fixture",
+        "/topic/harness-fixture/unit-1/topic-01",
+        "/lab/reference-course/topic-07-reference/book-a",
+        "/course/harness-rules",
+        "/lab/harness-fixture/unit-1/topic-01/book-lab-01",
+        "/lab/harness-fixture/unit-1/topic-01/book-lab-01/Step-01",
+        "/lab/harness-fixture/unit-1/topic-01/book-lab-01/Setup",
+        "/notebook/harness-rules/unit-1/topic-01/notebook-01"
+      ],
+      "prs": [],
+      "status": "changelog"
+    },
+    {
+      "rule": null,
+      "title": "PR #721 (refactor: retire the Moodle sync, Time's Assignments report and the Moodle and Common Cartridge imports (dom, network, persistence, logs)) and PR #757 (build(deps): SvelteKit 3.1.1 to 3.5.3 (none) (sbom)) made them, traced by the code: dom: semantic DOM differs (+# −# lines at line #)",
+      "hunks": 8,
+      "artefacts": [
+        "dom"
+      ],
+      "scopes": [
+        "/harness-rules/medians",
+        "/harness-rules/calendar/byweek",
+        "/harness-rules/calendar/byday",
+        "/harness-rules/lab/bylab",
+        "/harness-rules/lab/bystep",
+        "/harness-rules/lab/learning-records",
+        "/harness-rules/harness-quiet",
+        "/course/harness-rules"
+      ],
+      "prs": [
+        721,
+        757
+      ],
+      "status": "changelog"
+    },
+    {
+      "rule": null,
+      "title": "PR #757 (build(deps): SvelteKit 3.1.1 to 3.5.3 (none) (sbom)) made it, declared in the CHANGELOG line: sbom: package bumped",
+      "hunks": 8,
+      "artefacts": [
+        "sbom"
+      ],
+      "scopes": [
+        "reader/entities",
+        "reader/parse5",
+        "catalogue/entities",
+        "catalogue/parse5",
+        "live/entities",
+        "live/parse5",
+        "time/entities",
+        "time/parse5"
+      ],
+      "prs": [
+        757
+      ],
+      "status": "changelog"
+    },
+    {
+      "rule": null,
+      "title": "PR #721 (refactor: retire the Moodle sync, Time's Assignments report and the Moodle and Common Cartridge imports (dom, network, persistence, logs)) made it, traced by the code: screenshot: #% of pixels differ in #×# at (#, #) (threshold #%)",
+      "hunks": 7,
+      "artefacts": [
+        "screenshot"
+      ],
+      "scopes": [
+        "/harness-rules/medians",
+        "/harness-rules/calendar/byweek",
+        "/harness-rules/calendar/byday",
+        "/harness-rules/lab/bylab",
+        "/harness-rules/lab/bystep",
+        "/harness-rules/lab/learning-records",
+        "/harness-rules/harness-quiet"
+      ],
+      "prs": [
+        721
+      ],
+      "status": "changelog"
+    },
+    {
+      "rule": null,
+      "title": "PR #721 (refactor: retire the Moodle sync, Time's Assignments report and the Moodle and Common Cartridge imports (dom, network, persistence, logs)) made it, declared in the CHANGELOG line: network: GET {{asset}} requested #× on a, #× on b",
+      "hunks": 7,
+      "artefacts": [
+        "network"
+      ],
+      "scopes": [
+        "/harness-rules/medians",
+        "/harness-rules/calendar/byweek",
+        "/harness-rules/calendar/byday",
+        "/harness-rules/lab/bylab",
+        "/harness-rules/lab/bystep",
+        "/harness-rules/lab/learning-records",
+        "/harness-rules/harness-quiet"
+      ],
+      "prs": [
+        721
+      ],
+      "status": "changelog"
+    },
+    {
+      "rule": null,
+      "title": "PR #721 (refactor: retire the Moodle sync, Time's Assignments report and the Moodle and Common Cartridge imports (dom, network, persistence, logs)) made it, traced by the code: focus: keyboard order changed (# stops on a, # on b)",
+      "hunks": 7,
+      "artefacts": [
+        "focus"
+      ],
+      "scopes": [
+        "/harness-rules/medians",
+        "/harness-rules/calendar/byweek",
+        "/harness-rules/calendar/byday",
+        "/harness-rules/lab/bylab",
+        "/harness-rules/lab/bystep",
+        "/harness-rules/lab/learning-records",
+        "/harness-rules/harness-quiet"
+      ],
+      "prs": [
+        721
+      ],
+      "status": "changelog"
+    },
+    {
+      "rule": null,
+      "title": "CHANGELOG v18.2.0 release cut: the five apps move from 18.1.0 to 18.2.0, so each image's own package is bumped",
+      "hunks": 4,
+      "artefacts": [
+        "sbom"
+      ],
+      "scopes": [
+        "reader/tutors-reader",
+        "catalogue/tutors-catalogue",
+        "live/tutors-live",
+        "time/tutors-time"
+      ],
+      "prs": [],
+      "status": "changelog"
+    },
+    {
+      "rule": null,
+      "title": "PR #836 (fix(reader): [security] serve the whiteboard's scripts from the reader (network, sbom)) made it, declared in the CHANGELOG line: network: new request on b: GET /whiteboard-lib/assets/Assistant-Bold-gm-uSS#B.woff#",
+      "hunks": 1,
+      "artefacts": [
+        "network"
+      ],
+      "scopes": [
+        "/whiteboard/harness-rules/unit-1/topic-01/whiteboard-01"
+      ],
+      "prs": [
+        836
+      ],
+      "status": "changelog"
+    },
+    {
+      "rule": null,
+      "title": "PR #836 (fix(reader): [security] serve the whiteboard's scripts from the reader (network, sbom)) made it, declared in the CHANGELOG line: network: new request on b: GET /whiteboard-lib/assets/Assistant-Medium-DrcxCXg#.woff#",
+      "hunks": 1,
+      "artefacts": [
+        "network"
+      ],
+      "scopes": [
+        "/whiteboard/harness-rules/unit-1/topic-01/whiteboard-01"
+      ],
+      "prs": [
+        836
+      ],
+      "status": "changelog"
+    },
+    {
+      "rule": null,
+      "title": "PR #836 (fix(reader): [security] serve the whiteboard's scripts from the reader (network, sbom)) made it, declared in the CHANGELOG line: network: new request on b: GET /whiteboard-lib/assets/Assistant-Regular-DVxZuzxb.woff#",
+      "hunks": 1,
+      "artefacts": [
+        "network"
+      ],
+      "scopes": [
+        "/whiteboard/harness-rules/unit-1/topic-01/whiteboard-01"
+      ],
+      "prs": [
+        836
+      ],
+      "status": "changelog"
+    },
+    {
+      "rule": null,
+      "title": "PR #836 (fix(reader): [security] serve the whiteboard's scripts from the reader (network, sbom)) made it, declared in the CHANGELOG line: network: new request on b: GET /whiteboard-lib/chunks/directory-open-#-D#xXyWb_.js",
+      "hunks": 1,
+      "artefacts": [
+        "network"
+      ],
+      "scopes": [
+        "/whiteboard/harness-rules/unit-1/topic-01/whiteboard-01"
+      ],
+      "prs": [
+        836
+      ],
+      "status": "changelog"
+    },
+    {
+      "rule": null,
+      "title": "PR #836 (fix(reader): [security] serve the whiteboard's scripts from the reader (network, sbom)) made it, declared in the CHANGELOG line: network: new request on b: GET /whiteboard-lib/chunks/en-B#ZKOASM-ChUJlyYI.js",
+      "hunks": 1,
+      "artefacts": [
+        "network"
+      ],
+      "scopes": [
+        "/whiteboard/harness-rules/unit-1/topic-01/whiteboard-01"
+      ],
+      "prs": [
+        836
+      ],
+      "status": "changelog"
+    },
+    {
+      "rule": null,
+      "title": "PR #836 (fix(reader): [security] serve the whiteboard's scripts from the reader (network, sbom)) made it, declared in the CHANGELOG line: network: new request on b: GET /whiteboard-lib/chunks/file-open-#c#-DZtJT#zp.js",
+      "hunks": 1,
+      "artefacts": [
+        "network"
+      ],
+      "scopes": [
+        "/whiteboard/harness-rules/unit-1/topic-01/whiteboard-01"
+      ],
+      "prs": [
+        836
+      ],
+      "status": "changelog"
+    },
+    {
+      "rule": null,
+      "title": "PR #836 (fix(reader): [security] serve the whiteboard's scripts from the reader (network, sbom)) made it, declared in the CHANGELOG line: network: new request on b: GET /whiteboard-lib/chunks/file-save-#c-CO#S#HFW.js",
+      "hunks": 1,
+      "artefacts": [
+        "network"
+      ],
+      "scopes": [
+        "/whiteboard/harness-rules/unit-1/topic-01/whiteboard-01"
+      ],
+      "prs": [
+        836
+      ],
+      "status": "changelog"
+    },
+    {
+      "rule": null,
+      "title": "PR #836 (fix(reader): [security] serve the whiteboard's scripts from the reader (network, sbom)) made it, declared in the CHANGELOG line: network: new request on b: GET /whiteboard-lib/chunks/prod--upHnhB#.js",
+      "hunks": 1,
+      "artefacts": [
+        "network"
+      ],
+      "scopes": [
+        "/whiteboard/harness-rules/unit-1/topic-01/whiteboard-01"
+      ],
+      "prs": [
+        836
+      ],
+      "status": "changelog"
+    },
+    {
+      "rule": null,
+      "title": "PR #836 (fix(reader): [security] serve the whiteboard's scripts from the reader (network, sbom)) made it, declared in the CHANGELOG line: network: new request on b: GET /whiteboard-lib/chunks/rolldown-runtime-COiEfhsA.js",
+      "hunks": 1,
+      "artefacts": [
+        "network"
+      ],
+      "scopes": [
+        "/whiteboard/harness-rules/unit-1/topic-01/whiteboard-01"
+      ],
+      "prs": [
+        836
+      ],
+      "status": "changelog"
+    },
+    {
+      "rule": null,
+      "title": "PR #836 (fix(reader): [security] serve the whiteboard's scripts from the reader (network, sbom)) made it, declared in the CHANGELOG line: network: new request on b: GET /whiteboard-lib/chunks/roundRect-D#gJrlt.js",
+      "hunks": 1,
+      "artefacts": [
+        "network"
+      ],
+      "scopes": [
+        "/whiteboard/harness-rules/unit-1/topic-01/whiteboard-01"
+      ],
+      "prs": [
+        836
+      ],
+      "status": "changelog"
+    },
+    {
+      "rule": null,
+      "title": "PR #836 (fix(reader): [security] serve the whiteboard's scripts from the reader (network, sbom)) made it, declared in the CHANGELOG line: network: new request on b: GET /whiteboard-lib/editor.css",
+      "hunks": 1,
+      "artefacts": [
+        "network"
+      ],
+      "scopes": [
+        "/whiteboard/harness-rules/unit-1/topic-01/whiteboard-01"
+      ],
+      "prs": [
+        836
+      ],
+      "status": "changelog"
+    },
+    {
+      "rule": null,
+      "title": "PR #836 (fix(reader): [security] serve the whiteboard's scripts from the reader (network, sbom)) made it, declared in the CHANGELOG line: network: new request on b: GET /whiteboard-lib/editor.js",
+      "hunks": 1,
+      "artefacts": [
+        "network"
+      ],
+      "scopes": [
+        "/whiteboard/harness-rules/unit-1/topic-01/whiteboard-01"
+      ],
+      "prs": [
+        836
+      ],
+      "status": "changelog"
+    },
+    {
+      "rule": null,
+      "title": "PR #836 (fix(reader): [security] serve the whiteboard's scripts from the reader (network, sbom)) made it, declared in the CHANGELOG line: network: new request on b: GET /whiteboard-lib/viewer.js",
+      "hunks": 1,
+      "artefacts": [
+        "network"
+      ],
+      "scopes": [
+        "/whiteboard/harness-rules/unit-1/topic-01/whiteboard-01"
+      ],
+      "prs": [
+        836
+      ],
+      "status": "changelog"
+    }
+  ],
+  "manual": [
+    {
+      "scope": "/course/harness-rules",
+      "path": "/course/harness-rules",
+      "artefacts": [
+        "dom",
+        "screenshot"
+      ],
+      "hunks": 5,
+      "rule": "0952",
+      "why": "intended change a person must see (dom)"
+    },
+    {
+      "scope": "/course/harness-fixture",
+      "path": "/course/harness-fixture",
+      "artefacts": [
+        "screenshot"
+      ],
+      "hunks": 4,
+      "why": "intended change a person must see (screenshot)"
+    },
+    {
+      "scope": "/harness-rules/calendar/byday",
+      "path": "/harness-rules/calendar/byday",
+      "artefacts": [
+        "dom",
+        "screenshot",
+        "focus"
+      ],
+      "hunks": 3,
+      "why": "intended change a person must see (dom)"
+    },
+    {
+      "scope": "/harness-rules/calendar/byweek",
+      "path": "/harness-rules/calendar/byweek",
+      "artefacts": [
+        "dom",
+        "screenshot",
+        "focus"
+      ],
+      "hunks": 3,
+      "why": "intended change a person must see (dom)"
+    },
+    {
+      "scope": "/harness-rules/harness-quiet",
+      "path": "/harness-rules/harness-quiet",
+      "artefacts": [
+        "dom",
+        "screenshot",
+        "focus"
+      ],
+      "hunks": 3,
+      "why": "intended change a person must see (dom)"
+    }
+  ]
+}
